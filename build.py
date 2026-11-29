@@ -17,7 +17,7 @@ from lab import LAB
 ROOT = os.path.dirname(os.path.abspath(__file__))
 V = "236"                       # cache-buster for css/js
 
-SITE = "https://khomeriki.design"
+SITE = "https://www.khomeriki.design"   # apex 307s to www, so www is canonical
 EMAIL = "contact@khomeriki.design"
 PHONE = "+995 99 460466"
 PHONE_HREF = "+99599460466"
@@ -361,6 +361,45 @@ def hero_media():
             f'\n  <canvas class="s1-hot" id="s1hot" aria-hidden="true"></canvas>')
 
 
+def person_ld():
+    """Person + WebSite structured data, home page only. sameAs lists the
+    profiles the site itself links to, so search engines can tie
+    "Nodari Khomeriki" queries to this site."""
+    data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Person",
+                "@id": SITE + "/#person",
+                "name": "Nodari Khomeriki",
+                "alternateName": "ნოდარ ხომერიკი",
+                "jobTitle": "Senior Product & UX Designer",
+                "url": SITE + "/",
+                "image": SITE + "/assets/og.jpg",
+                "email": "mailto:" + EMAIL,
+                "address": {"@type": "PostalAddress", "addressLocality": "Tbilisi", "addressCountry": "GE"},
+                "knowsAbout": ["Product design", "UX design", "UI design", "Design systems", "Fintech", "SaaS", "Data visualization"],
+                "sameAs": [
+                    "https://www.linkedin.com/in/nodari-khomeriki",
+                    "https://dribbble.com/SimpleVibes",
+                ],
+            },
+            {
+                "@type": "WebSite",
+                "@id": SITE + "/#website",
+                "url": SITE + "/",
+                "name": "Nodari Khomeriki — Product & UX Designer",
+                "alternateName": "Khomeriki Design",
+                "publisher": {"@id": SITE + "/#person"},
+                "inLanguage": "en",
+            },
+        ],
+    }
+    return ('<script type="application/ld+json">'
+            + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+            + '</script>\n')
+
+
 def head(title, desc, path, page):
     canon = SITE + path
     return f'''<!DOCTYPE html>
@@ -379,7 +418,7 @@ def head(title, desc, path, page):
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{SITE}/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
+{person_ld() if page == "home" else ""}<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/favicon.svg?v={V}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v={V}">
 <link rel="manifest" href="/site.webmanifest">
@@ -1552,6 +1591,22 @@ PAGES = {
     "404.html":              page_404,
 }
 
+def write_sitemap():
+    """sitemap.xml + robots.txt, generated so they can never miss a page."""
+    urls = []
+    for path in PAGES:
+        if path == "404.html":
+            continue
+        urls.append(SITE + "/" + path[:-len("index.html")])
+    body = "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + body + '</urlset>\n')
+    with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    print(f"  sitemap.xml                {len(urls):>7} urls")
+
 def main():
     for i, (slug, *_rest) in enumerate(PROJECTS):
         if slug in CASES:
@@ -1564,6 +1619,7 @@ def main():
         with open(full, "w", encoding="utf-8") as f:
             f.write(html)
         print(f"  {path:26} {len(html):>7,} bytes")
+    write_sitemap()
     print(f"\n{len(PAGES)} pages · {len(PROJECTS)} projects · {len(CASES)} case studies · assets v{V}")
 
 if __name__ == "__main__":
