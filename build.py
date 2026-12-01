@@ -9,7 +9,7 @@ never drift apart between pages.
 
     python3 build.py
 """
-import os, json, re, shutil, struct, sys, glob
+import os, json, re, shutil, struct, sys, glob, html
 from cases import CASES
 from cv import ROLES as CV_ROLES, EDUCATION, CERTS, LANGUAGES, TOOLS
 from lab import LAB
@@ -400,7 +400,39 @@ def person_ld():
             + '</script>\n')
 
 
-def head(title, desc, path, page):
+def case_ld(slug, name, desc, has_cover):
+    """CreativeWork + BreadcrumbList for one case study, tied to the Person
+    defined on the home page, so each project can surface for its own name
+    and for "Nodari Khomeriki <project>" searches."""
+    url = f"{SITE}/work/{slug}/"
+    work = {
+        "@type": "CreativeWork",
+        "@id": url + "#work",
+        "name": f"{name} — case study",
+        "about": name,
+        "description": desc,
+        "url": url,
+        "inLanguage": "en",
+        "author": {"@type": "Person", "@id": SITE + "/#person", "name": "Nodari Khomeriki", "url": SITE + "/"},
+        "isPartOf": {"@id": SITE + "/#website"},
+    }
+    if has_cover:
+        work["image"] = f"{SITE}/assets/projects/{slug}.jpg"
+    crumbs = {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Work", "item": SITE + "/work/"},
+            {"@type": "ListItem", "position": 3, "name": name, "item": url},
+        ],
+    }
+    data = {"@context": "https://schema.org", "@graph": [work, crumbs]}
+    return ('<script type="application/ld+json">'
+            + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+            + '</script>\n')
+
+
+def head(title, desc, path, page, ld=""):
     canon = SITE + path
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -418,7 +450,7 @@ def head(title, desc, path, page):
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{SITE}/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-{person_ld() if page == "home" else ""}<link rel="icon" href="/favicon.ico" sizes="32x32">
+{person_ld() if page == "home" else ""}{ld}<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/favicon.svg?v={V}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v={V}">
 <link rel="manifest" href="/site.webmanifest">
@@ -1537,10 +1569,12 @@ def page_case(idx):
     meta = "".join(f'<div><dt class="mono">{k}</dt><dd>{v}</dd></div>' for k, v in
                    [("Role", c["role"]), ("Timeline", c["timeline"]), ("Team", c["team"])])
 
+    case_desc = re.sub("<[^>]+>|&amp;", " ", c["sub"])[:158].strip()
     return head(
         f"{plain} — case study | Nodari Khomeriki",
-        re.sub("<[^>]+>|&amp;", " ", c["sub"])[:158].strip(),
-        f"/work/{slug}/", "work") + nav("work") + f'''
+        case_desc,
+        f"/work/{slug}/", "work",
+        case_ld(slug, html.unescape(plain), html.unescape(case_desc), bool(cover_dim))) + nav("work") + f'''
 <main>
 
 <section class="case-hero" id="overview">
