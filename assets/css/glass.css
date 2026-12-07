@@ -4204,6 +4204,9 @@ h1,h2,h3,h4,.h1,.h2,.h3,.gh1,.gh2,.gfill-h,.gpin-h,.gclients-h,.gcta-mark {
 .related-work > .wrap > div { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .related-work a { padding: 10px 16px; border: 1px solid var(--hair); border-radius: 999px; color: var(--paper); text-decoration: none; }
 .related-work a:hover { border-color: var(--ember); }
+.role-cases { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: calc(var(--s2) * -1); }
+.role-cases a { padding: 6px 12px; border: 1px solid var(--hair); border-radius: 999px; color: var(--paper-mute); text-decoration: none; }
+.role-cases a:hover, .role-cases a:focus-visible { border-color: var(--ember); color: var(--paper); }
 /* uppercase would turn Mkhedruli into Mtavruli, which most fonts lack */
 [lang="ka"] { text-transform: none; letter-spacing: normal; }
 

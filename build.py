@@ -15,7 +15,7 @@ from cv import ROLES as CV_ROLES, EDUCATION, CERTS, LANGUAGES, TOOLS
 from lab import LAB
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-V = "237"                       # cache-buster for css/js
+V = "238"                       # cache-buster for css/js
 
 SITE = "https://www.khomeriki.design"   # apex 307s to www, so www is canonical
 EMAIL = "contact@khomeriki.design"
@@ -1051,18 +1051,19 @@ def page_experience():
         }.get(co, [])
         project_by_slug = {p[0]: p[1] for p in PROJECTS}
         role_cases = ''.join(f'<a href="/work/{s}/">{project_by_slug[s]}</a>' for s in case_links if s in project_by_slug)
-        role_cases = f'<div class="role-cases mono">{role_cases}</div>' if role_cases else ""
+        role_cases = (f'\n        <nav class="role-cases mono" aria-label="Case studies from {co}">{role_cases}</nav>'
+                      if role_cases else "")
         cls = "xrow has-detail" if bullets else "xrow"
         rows += f'''
       <div class="{cls}"{' data-expand' if bullets else ''}>
         <div class="xhead">
           <div>
             <div class="xrole">{title}<span class="chip mono">{kind}</span></div>
-            <div class="xco mono">{co}</div>{role_cases}
+            <div class="xco mono">{co}</div>
             <div class="xmeta mono"><span>{place}</span><span>·</span><span>{live_span(dates, span)}</span></div>
           </div>
           <div class="xdate mono">{dates}{toggle}</div>
-        </div>
+        </div>{role_cases}
         {det}
       </div>'''
 
@@ -1118,9 +1119,9 @@ def page_experience():
       <div class="stat glass" data-glass-in><div class="n"><span data-count="{len(LANGUAGES)}">0</span></div><div class="k mono">Languages</div></div>
     </div>
 
-    <h2 class="h2" data-rise>Senior product designer: roles and projects</h2>
     <div class="slab mono tick" style="margin-top:clamp(56px,9vh,110px)">Roles</div>
-    <p class="lead" data-rise style="margin-bottom:clamp(24px,4vh,44px)">Open a role to see what the work actually involved.</p>
+    <h2 class="h2" data-rise>Senior product designer: roles and projects</h2>
+    <p class="lead" data-rise style="margin-top:20px;margin-bottom:clamp(24px,4vh,44px)">Open a role to see what the work actually involved.</p>
     <div class="xp">
 {rows}
     </div>
