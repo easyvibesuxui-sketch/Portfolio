@@ -6,6 +6,30 @@
     <atom:link href="https://www.khomeriki.design/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Longer notes on enterprise product design, design systems and building with AI — what was decided, why, and what it cost.</description>
     <language>en</language>
-
+    <lastBuildDate>Mon, 07 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <item>
+      <title>A B2B SaaS design system that holds</title>
+      <link>https://www.khomeriki.design/blog/b2b-saas-design-system/</link>
+      <guid isPermaLink="true">https://www.khomeriki.design/blog/b2b-saas-design-system/</guid>
+      <description>How I documented components, states and page patterns for a six-module B2B SaaS platform, so new requirements could join a shared system.</description>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 +0000</pubDate>
+      <author>contact@khomeriki.design (Nodari Khomeriki)</author><category>B2B SaaS</category><category>Design systems</category><category>Product design</category>
+    </item>
+    <item>
+      <title>Equipment rental software UX at the gate</title>
+      <link>https://www.khomeriki.design/blog/equipment-rental-software-ux/</link>
+      <guid isPermaLink="true">https://www.khomeriki.design/blog/equipment-rental-software-ux/</guid>
+      <description>How I designed rental software around overuse alerts, handover evidence and billing, the moments where equipment rental operations can lose money.</description>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 +0000</pubDate>
+      <author>contact@khomeriki.design (Nodari Khomeriki)</author><category>Equipment rental</category><category>B2B SaaS</category><category>UX design</category>
+    </item>
+    <item>
+      <title>Open banking consent UX</title>
+      <link>https://www.khomeriki.design/blog/open-banking-consent-ux/</link>
+      <guid isPermaLink="true">https://www.khomeriki.design/blog/open-banking-consent-ux/</guid>
+      <description>How I designed a bank consent flow around three clear data scopes, named institutions and individual account choices.</description>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 +0000</pubDate>
+      <author>contact@khomeriki.design (Nodari Khomeriki)</author><category>Open banking</category><category>Fintech UX</category><category>Consent design</category>
+    </item>
   </channel>
 </rss>

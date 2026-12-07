@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(sessionStorage.getItem('nk-seen')==='1')document.documentElement.classList.add('pre-seen')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open banking consent UX — Nodari Khomeriki</title>
+<meta name="description" content="How I designed a bank consent flow around three clear data scopes, named institutions and individual account choices.">
+<meta name="theme-color" content="#EBEBEB">
+
+<link rel="canonical" href="https://www.khomeriki.design/blog/open-banking-consent-ux/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.khomeriki.design/blog/open-banking-consent-ux/">
+<meta property="og:site_name" content="Nodari Khomeriki">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Open banking consent UX — Nodari Khomeriki">
+<meta property="og:description" content="How I designed a bank consent flow around three clear data scopes, named institutions and individual account choices.">
+<meta property="og:image" content="https://www.khomeriki.design/assets/og.jpg?v=240">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Open banking consent UX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Open banking consent UX — Nodari Khomeriki">
+<meta name="twitter:description" content="How I designed a bank consent flow around three clear data scopes, named institutions and individual account choices.">
+<meta name="twitter:image" content="https://www.khomeriki.design/assets/og.jpg?v=240">
+<meta name="author" content="Nodari Khomeriki">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://www.khomeriki.design/blog/open-banking-consent-ux/#article","mainEntityOfPage":"https://www.khomeriki.design/blog/open-banking-consent-ux/","url":"https://www.khomeriki.design/blog/open-banking-consent-ux/","headline":"Open banking consent UX","description":"How I designed a bank consent flow around three clear data scopes, named institutions and individual account choices.","datePublished":"2026-12-07","dateModified":"2026-12-07","author":{"@type":"Person","@id":"https://www.khomeriki.design/#person","name":"Nodari Khomeriki","url":"https://www.khomeriki.design/"},"publisher":{"@id":"https://www.khomeriki.design/#person"},"isPartOf":{"@id":"https://www.khomeriki.design/#website"},"keywords":"Open banking, Fintech UX, Consent design","wordCount":1108,"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.khomeriki.design/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.khomeriki.design/blog/"},{"@type":"ListItem","position":3,"name":"Open banking consent UX","item":"https://www.khomeriki.design/blog/open-banking-consent-ux/"}]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="Nodari Khomeriki — Blog" href="/blog/feed.xml">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:author" content="https://www.khomeriki.design/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg?v=240" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=240">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/assets/css/glass.css?v=240">
+</head>
+
+<body data-page="blog">
+
+
+<div class="aurora" aria-hidden="true"><canvas id="fieldbg" class="fieldcv"></canvas><canvas id="nebula"></canvas><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i><i class="a5"></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="marks" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div id="cur" aria-hidden="true"></div>
+<div id="ring" aria-hidden="true"><b></b></div>
+<div id="trans" aria-hidden="true"><span></span></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/" data-trans="Home"><span class="eye eye--brand" data-eye="d" data-reach="120" style="aspect-ratio:370/480" aria-hidden="true"></span>Nodari&nbsp;<span>Khomeriki</span></a>
+    <nav class="nav-links mono" aria-label="Primary">
+      <a href="/work/" class="nav-hide" data-trans="Work"><span class="swap"><span>Work</span><span>Work</span></span></a>
+      <a href="/lab/" class="nav-hide" data-trans="AI Lab"><span class="swap"><span>AI Lab</span><span>AI Lab</span></span></a>
+      <a href="/blog/" aria-current="page" class="nav-hide" data-trans="Blog"><span class="swap"><span>Blog</span><span>Blog</span></span></a>
+      <a href="/experience/" class="nav-hide" data-trans="Experience"><span class="swap"><span>Experience</span><span>Experience</span></span></a>
+      <a href="/contact/" class="nav-cta mono nav-hide" data-mag=".25" data-trans="Contact">Let's create</a>
+      <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+    </nav>
+  </div>
+</header>
+
+<div id="menu" aria-hidden="true">
+  <div class="mlinks">
+    <a href="/" data-trans="Home">Home</a>
+    <a href="/work/" data-trans="Work">Work</a>
+    <a href="/lab/" data-trans="AI Lab">AI Lab</a>
+    <a href="/blog/" aria-current="page" data-trans="Blog">Blog</a>
+    <a href="/experience/" data-trans="Experience">Experience</a>
+    <a href="/contact/" data-trans="Contact">Contact</a>
+  </div>
+  <div class="mfoot mono">
+    <span>contact@khomeriki.design</span>
+    <span>Tbilisi, Georgia</span>
+  </div>
+</div>
+
+<main>
+<article class="barticle" lang="en">
+  <header class="bhero">
+    <div class="wrap">
+      <div class="crumb mono">
+        <a href="/" data-trans="Home">Home</a> <span>/</span>
+        <a href="/blog/" data-trans="Blog" class="is-back">&larr;<span>Blog</span></a> <span>/</span>
+        <span aria-current="page">Open banking consent UX</span>
+      </div>
+      
+      <p class="bkicker mono tick">Open banking</p>
+      <h1 class="bh1">Open banking consent UX</h1>
+      <p class="bdek">How I designed a bank consent flow around three clear data scopes, named institutions and individual account choices.</p>
+      <p class="bmeta mono"><span class="bmeta-author">Nodari Khomeriki</span><span aria-hidden="true">·</span><time datetime="2026-12-07">Dec 7, 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
+    </div>
+  </header>
+  <div class="bbody">
+    <div class="wrap">
+      <div class="bprose">
+
+<p>Open banking consent UX asks a customer to decide what financial information another institution can access. I worked on a consent portal for Halyk Bank in 2021, where a customer could grant another bank access to selected accounts. The design challenge was to keep the choice specific enough to be meaningful without turning the screen into an unreadable wall of permissions. I organised the decision around three kinds of data, then let customers choose accounts within each kind.</p>
+<h2>Open banking consent UX needs a clear request</h2>
+<p>The consent flow in my case study involved a named requesting institution, TBC Bank, asking a Halyk customer to grant access to account information. The customer needed to know who was asking and what information they were choosing to share. A generic label such as “a third party” would hide the part of the decision that matters most.</p>
+<p>The request separated data into three scopes: balances, transactions and account details. These are different permissions. A customer might agree to share balances while declining transaction history. The design needed to preserve that distinction rather than presenting a single Allow button that granted everything or a flat list of checkboxes that made every detail look equally difficult.</p>
+<p>Regulation required the consent to be specific and revocable. “Specific” was the hard part: a customer with three accounts in three currencies is looking at nine possible grants per scope. The interface design focused on making the bank, the data and the choices visible before consent.</p>
+<h2>Group permissions by the kind of data</h2>
+<p>The first design decision was to make the three scopes visible as separate blocks. Each block listed the customer’s accounts and currencies, so the customer could decide about balances, transactions and account details independently.</p>
+<p>That structure turned a long grid into a smaller set of questions. Within each scope, the customer could select all accounts at once or choose them individually. A control at the top also let someone select everything. The shortcut made the common all-in choice more direct while preserving individual control for customers who wanted to be selective.</p>
+<p>Nothing was preselected. That matters because the screen should record an active decision, not a default the customer might miss. The consent action remained unavailable until the customer made a choice. The terms had their own link and a separate checkbox, so agreeing to terms did not get bundled invisibly with permission selection.</p>
+<p>Grouping did not remove the underlying choices. It changed how they were presented. A person could see the high-level scope first, then make an account-level decision within it. In this flow, hierarchy made granularity easier to scan.</p>
+<h2>Name the institution before showing permissions</h2>
+<p>The request named TBC Bank directly in the consent statement. A customer should not need to infer which organisation will receive access from a product name, an app icon or a vague reference to a third party.</p>
+<p>That choice also framed the decision honestly. The customer was authorising a named institution to access selected information held by Halyk. Naming the organisation did not make the decision for them; it gave them the information needed to decide.</p>
+<p>The identity of the requester appeared before the scope controls. That order helped the screen answer the first question before moving to the details of what would be shared. The screen could then show the three scopes and the account list under each one without obscuring who was asking.</p>
+<h2>Protect account details during sign-in</h2>
+<p>Before the consent options appeared, customers completed two authentication steps: username and password, followed by an SMS code. The account list included sensitive information, so the portal did not reveal IBANs to a visitor who had not completed both steps.</p>
+<p>The code entry appeared in place, with a resend control beside it. That kept the second factor within the sign-in flow rather than making it feel like a separate destination. The customer could see where the code had gone and continue once they received it.</p>
+<p>This sequence was part of the product experience, not a decorative prelude. Consent is only meaningful if the person making the decision is the account holder. The interface had to protect the information before presenting the choice, then make the choice readable once the customer was authenticated.</p>
+<h2>Keep commercial messages away from the decision</h2>
+<p>In my reflection on the project, I identified the promotional rail beside the consent panel as something I would challenge again. It showed a savings card and a “switch from another bank” offer near a permission decision. Those messages competed for attention at a moment when the customer needed to understand what they were authorising.</p>
+<p>A consent screen has a particular job. If another message does not help the customer assess the request, it can make the decision harder to read. I would argue for removing that promotional space before adding more explanatory content. The customer should be able to focus on the institution, the data scopes and the controls that express their choice.</p>
+<h2>What I would carry into another fintech flow</h2>
+<p>The first lesson I would take is to structure the decision around the meaning of the permission. Customers can reason about balances, transactions and account details more readily than an undifferentiated list of data fields. A good hierarchy can shorten the visual task without taking away control.</p>
+<p>The second is to name the organisation making the request. Consent copy should not conceal the party receiving access behind “the app” or “a third party” when the institution is known. A clear name gives the customer a concrete subject for the decision.</p>
+<p>The third is to separate the stages. Authenticate first, explain who is asking, then let the customer choose scopes and accounts. Terms should remain visible as part of the decision, rather than becoming an unrelated checkbox that appears after the choice.</p>
+<p>I would also test the complete task with customers, including the case where they want to share one kind of information but not another. I don’t have measured outcomes for this flow, so I would not claim a conversion improvement or a reduction in support calls without evidence. The test should tell the team whether people understand each scope and can complete the choice they intend.</p>
+<p>The <a href="/work/halyk-open-banking/">Halyk Open Banking case study</a> shows the permission flow in more detail. For a different kind of banking journey, see <a href="/work/halyk-onboarding/">Halyk onboarding</a> and the <a href="/work/halyk-bank/">deposit experience</a>.</p>
+<p>Open banking consent UX is not about making every option look effortless. It is about showing the customer what they are being asked to share, who will receive it and how to make a narrower choice. In this project, three scopes made that decision legible while preserving a choice at account level.</p>
+
+      </div>
+      <div class="btags wtags mono"><span class="wtag">Open banking</span><span class="wtag">Fintech UX</span><span class="wtag">Consent design</span></div>
+      <section class="bauthor" aria-labelledby="bauthor-h">
+        <div class="bauthor-eye" aria-hidden="true"><span class="eye eye--bauthor" data-eye="c" data-reach="120" style="aspect-ratio:425/480" aria-hidden="true"></span></div>
+        <div>
+          <h2 id="bauthor-h">Nodari Khomeriki</h2>
+          <p>Senior product and UX designer in Tbilisi, Georgia: B2B SaaS, fintech and design systems.</p>
+          <div class="bauthor-links mono">
+            <a href="/experience/" data-trans="Experience">Experience</a>
+            <a href="https://www.linkedin.com/in/nodari-khomeriki" target="_blank" rel="me noopener">LinkedIn</a>
+            <a href="/contact/" data-trans="Contact">Contact</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</article>
+
+<section class="pane brel" aria-labelledby="brel-h">
+  <div class="wrap">
+    <h2 class="slab mono tick" id="brel-h">Related case studies</h2>
+    <div class="wgrid">
+
+        <a class="wcard glass hoverable" href="/work/halyk-open-banking/" data-cur="view" data-trans="Halyk · Open Banking" data-tags="Fintech|Brand &amp; Web" style="--gf:#6e6c6a;--gt:#2a2a2c">
+          <i class="gslab" aria-hidden="true"></i>
+          <div class="wshot"><span class="widx mono">01</span><img src="/assets/projects/halyk-open-banking.jpg?v=240" alt="Halyk · Open Banking — Consent portal for inter-bank access" loading="lazy" width="800" height="600"><span class="wpeek" aria-hidden="true"><span class="eye eye--card" data-eye="c" data-reach="140" style="aspect-ratio:425/480" aria-hidden="true"></span></span></div>
+          <div class="wmeta"><h3 class="h3">Halyk · Open Banking</h3></div>
+          <p class="wnote">Consent portal for inter-bank access. Permission by scope, account and currency.</p>
+          <div class="wtags mono"><span class="wtag">Fintech</span><span class="wtag">Brand &amp; Web</span></div>
+        </a>
+
+        <a class="wcard glass hoverable" href="/work/halyk-onboarding/" data-cur="view" data-trans="Halyk · Onboarding" data-tags="Fintech|Mobile" style="--gf:#6e6c6a;--gt:#2a2a2c">
+          <i class="gslab" aria-hidden="true"></i>
+          <div class="wshot"><span class="widx mono">02</span><img src="/assets/projects/halyk-onboarding.jpg?v=240" alt="Halyk · Onboarding — Mobile app registration" loading="lazy" width="800" height="600"><span class="wpeek" aria-hidden="true"><span class="eye eye--card" data-eye="p1" data-reach="140" style="aspect-ratio:430/480" aria-hidden="true"></span></span></div>
+          <div class="wmeta"><h3 class="h3">Halyk · Onboarding</h3></div>
+          <p class="wnote">Mobile app registration. Three fields, two state lookups and seven ways it can end.</p>
+          <div class="wtags mono"><span class="wtag">Fintech</span><span class="wtag">Mobile</span></div>
+        </a>
+
+        <a class="wcard glass hoverable" href="/work/halyk-bank/" data-cur="view" data-trans="Halyk Bank Georgia" data-tags="Fintech|Brand &amp; Web" style="--gf:#6e6c6a;--gt:#2a2a2c">
+          <i class="gslab" aria-hidden="true"></i>
+          <div class="wshot"><span class="widx mono">03</span><img src="/assets/projects/halyk-bank.jpg?v=240" alt="Halyk Bank Georgia — Internet bank" loading="lazy" width="800" height="600"><span class="wpeek" aria-hidden="true"><span class="eye eye--card" data-eye="b" data-reach="140" style="aspect-ratio:644/480" aria-hidden="true"></span></span></div>
+          <div class="wmeta"><h3 class="h3">Halyk Bank Georgia</h3></div>
+          <p class="wnote">Internet bank. The deposit-opening flow, rebuilt around the choice rather than the form.</p>
+          <div class="wtags mono"><span class="wtag">Fintech</span><span class="wtag">Brand &amp; Web</span></div>
+        </a>
+    </div>
+  </div>
+</section>
+
+<nav class="pager bpager" aria-label="Article navigation">
+  <span class="pager-empty" aria-hidden="true"></span>
+  <a class="pager-up mono" href="/blog/" data-trans="Blog">All 3 articles</a>
+  <a class="glass hoverable next" href="/blog/equipment-rental-software-ux/" data-trans="Blog"><span class="k mono">Newer &rarr;</span><span class="t">Equipment rental software UX at the gate</span></a>
+</nav>
+
+<section class="pane cta">
+  <div class="wrap">
+    <div class="slab mono tick" style="justify-content:center">Contact</div>
+    <a class="big" href="/contact/" data-cur="write" data-trans="Contact">Let's build<br><em>something real.</em></a>
+    <div style="margin-top:44px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap" data-rise=".1">
+      <a class="btn mono" href="/contact/" data-mag=".25" data-trans="Contact">Start a project</a>
+      <a class="btn ghost mono" href="mailto:contact@khomeriki.design">contact@khomeriki.design</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="peek-row" aria-hidden="true"><span class="eye pk pk--1" data-eye="d" data-reach="160" style="aspect-ratio:370/480" aria-hidden="true"></span><span class="eye pk pk--2" data-eye="c" style="aspect-ratio:425/480" aria-hidden="true"></span><span class="eye pk pk--3" data-eye="p1" data-reach="260" style="aspect-ratio:430/480" aria-hidden="true"></span><span class="eye pk pk--4" data-eye="b" style="aspect-ratio:644/480" aria-hidden="true"></span></div>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h2 class="mono">Navigate</h2>
+        <ul class="mono">
+          <li><a href="/">Home</a></li>
+          <li><a href="/work/">Work</a></li>
+          <li><a href="/lab/">AI Lab</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/experience/">Experience</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="mono">Enquiry</h2>
+        <ul class="mono">
+          <li><a href="mailto:contact@khomeriki.design">contact@khomeriki.design</a></li>
+          <li><a href="tel:+99599460466">+995 99 460466</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="mono">Elsewhere</h2>
+        <ul class="mono">
+          <li><a href="https://www.linkedin.com/in/nodari-khomeriki" target="_blank" rel="me noopener">LinkedIn</a></li>
+          <li><a href="https://dribbble.com/SimpleVibes" target="_blank" rel="me noopener">Dribbble</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="mono">Based in</h2>
+        <ul class="mono"><li>Tbilisi, Georgia</li><li>Working globally</li><li>Open to work</li></ul>
+      </div>
+    </div>
+    <div class="fmark" aria-hidden="true">NK</div>
+    <div class="fbar mono">
+      <span>© 2026 Nodari Khomeriki · <span lang="ka">ნოდარი ხომერიკი</span></span>
+      <span>Designed &amp; built in Tbilisi</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/gsap.min.js"></script>
+<script src="/assets/js/ScrollTrigger.min.js"></script>
+<script src="/assets/js/lenis.min.js"></script>
+<script src="/assets/js/glass.js?v=240"></script>
+<script src="/assets/js/eyes.js?v=240" defer></script>
+<script src="/assets/js/nebula.js?v=240" defer></script>
+<script src="/assets/js/peek.js?v=240" defer></script>
+</body>
+</html>

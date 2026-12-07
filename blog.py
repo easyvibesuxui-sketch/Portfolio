@@ -29,6 +29,126 @@ Facts only: no invented metrics, clients or results (same rule as cases.py).
 import os
 
 POSTS = [
+    # Same-day posts keep this list order (the sort is stable).
+    {
+        "slug": 'b2b-saas-design-system',
+        "title": 'A B2B SaaS design system that holds',
+        "date": "2026-12-07",
+        "description": 'How I documented components, states and page patterns for a six-module B2B SaaS platform, so new requirements could join a shared system.',
+        "tags": ['B2B SaaS', 'Design systems', 'Product design'],
+        "cover": None,
+        "cover_alt": "",
+        "body": """
+<p>A B2B SaaS design system has to do more than make screens look related. I worked on one for syniotec’s Smart Asset Manager (SAM), a construction platform with six modules and eight object types. My task was to document the decisions that let those parts behave like one product as the platform grew. The library reached 42 pages in Figma. The useful measure was whether a new requirement could become another part of the system, rather than another exception.</p>
+<h2>Why a B2B SaaS design system needs to account for drift</h2>
+<p>SAM covers projects, equipment, personnel, crews, warehouses, dispatch and workshop. Different modules arrived over time, with different deadlines and work moving across product and engineering. Without shared rules, each new part could invent its own buttons, tables and status meanings.</p>
+<p>That kind of inconsistency costs more than visual polish. A dispatcher who learns where a filter sits on one screen should be able to find it in the next. A red status should mean the same thing in planning and workshop. When familiar controls move or change meaning, people have to stop and interpret the interface instead of carrying out the work they came to do.</p>
+<p>The system therefore needed to answer practical questions: Which colours can represent status? What does a focused input look like? How dense can a table become? Where does search sit on an administration page? If I left any of those undecided, a later screen would answer them differently.</p>
+<h2>Components are defined by their states</h2>
+<p>I use a component’s states as a test of whether its specification is complete. A button can look finished in its default state and still leave a developer guessing about focus, loading or disabled behaviour. Those gaps tend to become local decisions, and local decisions are how a shared interface starts to split.</p>
+<p>For SAM, buttons were documented across six states: default, hover, focus, focus hover, disabled and loading. The matrix also covered three sizes, three visual variants, and whether the button carried zero, one or two icons. That detail was useful because someone building a new flow could select a defined combination instead of interpreting a screenshot.</p>
+<p>Inputs had their own state rules. Large, default and small inputs included error, phone, text and number variants. Redlines showed spacing; notes specified type sizes and colour values. The border changed weight between resting and active states. This made focus visible through a consistent rule, rather than through an ad hoc colour choice.</p>
+<p>Status needed similar care. In a product that tracks requests, transport and inspections, colour alone is too easy to misuse. I documented status as a component with four sizes and seven states, alongside the colour-usage rules. The component names and the rules helped keep a pending state recognisable across modules.</p>
+<h2>Tables need a density rule, not a redesign</h2>
+<p>SAM is table-heavy. A planner may need to scan a long list, compare records and change filters without leaving the page. A table designed only for a roomy presentation view would not suit every workflow, while separate designs for every density would create another maintenance problem.</p>
+<p>The data sheet therefore had three densities: large rows at 56 pixels, default and small. The same component included a title and count, keyword search, filters, settings, sorting and zebra stripes. The layout could become denser when a screen needed it without changing the table’s basic language.</p>
+<p>Date controls also needed a domain-specific pattern. Construction teams plan around calendar weeks, represented in the library as a KW chooser, alongside date, time and date-time pickers. A generic calendar would miss how the product’s users organise schedules. Documenting week selection alongside standard date controls made the requirement visible to the next designer working on a planning screen.</p>
+<h2>A reusable page pattern reduces new decisions</h2>
+<p>A component library does not make an application coherent if every module arranges the components differently. I documented an administration page frame that each module could assemble from: a collapsible icon rail, page title, tabs, search, a secondary action, a create action, a list, an empty state and a count.</p>
+<p>That frame meant a new module did not need a fresh debate about where search belongs or how a list page begins. The module still had its own data and actions. Its basic structure remained familiar. In administrative software, that familiarity matters: people rarely use every module, and a consistent frame makes the less familiar ones easier to recognise.</p>
+<p>The Figma library reached 42 pages, covering colour, type, icons, controls, date pickers, data sheets, filters, notifications, maps and page layouts. The count is less important than having the rules close to the components. I wrote guidance beside the examples, so designers and developers could see both the part and its intended use in the same place.</p>
+<h2>What changed when the system was used</h2>
+<p>SAM’s modules could share parts rather than redrawing common controls for each new requirement. New needs became additional pages in the library instead of exceptions in the product. That helped the six modules and eight object types keep a common vocabulary.</p>
+<p>This system sat alongside the work on SAM, not apart from it. The product’s planning patterns and interface components had to support the same workflows. The <a href="/work/syniotec-sam/">SAM case study</a> explains how equipment, personnel and crews were planned together. The <a href="/work/syniotec-ds/">design system case study</a> shows how the library documented that shared language. For the mobile side, see <a href="/work/syniotec-sam-mobile/">SAM mobile</a>.</p>
+<p>A design system cannot guarantee consistency by existing in a file. People have to use it, maintain it and extend it when the product changes. The practical test is the next module: can a team add a real capability without inventing a second button language, table grammar or status palette?</p>
+<h2>What I would document first</h2>
+<p>For an enterprise product, I would begin with the patterns people repeat most: inputs, buttons, tables, statuses and page structures. I would record their meaningful states and sizes, then add domain-specific controls when the product requires them. This order keeps documentation tied to actual work rather than to an abstract catalogue.</p>
+<p>I would also keep each rule close to its example. In this project, putting the usage notes beside the component helped the library serve both design and implementation. A separate document may be useful for deeper rationale, but the everyday decision should not require hunting through another file.</p>
+<p>The part I would preserve is the discipline of drawing states nobody asks for. Focus hover, loading and disabled states are easy to skip when the deadline is attached to a happy path. They are also the states a team will improvise if the library leaves them blank.</p>
+<p>For me, a B2B SaaS design system earns its place when it removes repeated decisions without flattening the product’s domain. It gives the team a stable starting point, and it leaves room to add the next real requirement.</p>
+""",
+        "related": ['syniotec-ds', 'syniotec-sam', 'syniotec-sam-mobile'],
+    },
+    {
+        "slug": 'equipment-rental-software-ux',
+        "title": 'Equipment rental software UX at the gate',
+        "date": "2026-12-07",
+        "description": 'How I designed rental software around overuse alerts, handover evidence and billing, the moments where equipment rental operations can lose money.',
+        "tags": ['Equipment rental', 'B2B SaaS', 'UX design'],
+        "cover": None,
+        "cover_alt": "",
+        "body": """
+<p>Equipment rental software UX has to account for two moments that are easy to overlook in a planning dashboard: when a machine leaves the yard and when it comes back. I worked on Syniotec RAM, a rental platform for bookings, fleet, handovers and invoicing. The product problem was clear: teams need to know how equipment is used during a contract, and they need a record of its condition at both ends. I designed the experience around those points of exchange, where the information can affect what happens next.</p>
+<h2>Equipment rental software UX starts at the contract’s edges</h2>
+<p>A rental contract sets an agreed period and terms. A contract might say eight hours a day while the site runs the machine for twelve, while the actual use sat in a report that might be read too late. A returned machine could also arrive with damage or a low fuel level, leaving the rental company and customer with different recollections of its condition.</p>
+<p>Those problems have different causes, but both come down to delayed or incomplete information. A utilisation figure in a report does not help a planner act while the rental is active. A condition form filled in at a desk does not provide the same evidence as a record made beside the machine.</p>
+<p>So I focused on the two edges of the contract: monitoring use while it is under way, and capturing condition when equipment changes hands. The planning board still mattered, but the moments around dispatch and return carried the information that could support an operational or billing decision.</p>
+<h2>Overuse works better as an alert than as a report column</h2>
+<p>RAM compares contracted hours with actual machine hours. A number in a report asks someone to notice it, understand it and decide whether it needs action. If that happens after the useful moment, the data has not helped the person who could respond.</p>
+<p>I designed overuse as a notification when actual hours exceed the contract. The alert can give the rental team a reason to contact the customer while the rental is active. The same hours also help the depot anticipate servicing, since heavier use can bring a service interval forward.</p>
+<p>I did not treat the number as a guaranteed financial result. The interface presents information for people to assess and act on. In a rental workflow, the person handling the contract needs enough context to decide what to do, and a figure on its own cannot make that decision for them.</p>
+<p>The planning board provided the surrounding context. It put a calendar and map side by side, with availability visible and bookings that could be rearranged as plans changed. Reservations could hold a machine before it became a contract, and the board showed ongoing, planned and completed rentals. A planner could work through the week without switching between disconnected views.</p>
+<h2>A handover protocol is evidence, not paperwork</h2>
+<p>The handover protocol is a central document in the RAM case. It records equipment condition with photographs and a customer signature at the point of exchange. That timing matters: the person completing it is beside the asset, rather than trying to reconstruct its condition later from memory.</p>
+<p>The protocol goes to the customer for acceptance and signature, then stays stored centrally. Both parties can refer to the same record if a question about condition comes up. A signed document does not prevent every disagreement, but it gives the discussion a shared point of reference.</p>
+<p>The flow also uses image recognition to propose details such as tank level, soiling and visible damage from handover photographs. The operator confirms or corrects those suggestions. I wanted the model to take on repetitive observation while leaving the accountable choice with the person who signs the document. An AI suggestion should not turn into a record of fact without a human check.</p>
+<p>Capturing the protocol on a phone supports the place where handovers happen: the yard or the customer’s site. The digital form needs to work at that point, with the customer and the machine present. Otherwise, the team is asked to complete a record after the evidence has left their hands.</p>
+<h2>Rental software needs one model for different contracts</h2>
+<p>The product could not treat every booking as a machine rented in the same way. The RAM model covers five contract types: rent, rent-to-own, sub-rental, a machine with its operator and internal hire between a group’s own companies. It also covers four bookable product kinds: equipment, personnel, services and inventory.</p>
+<p>Those categories affect more than what a planner sees. Rates can change by rental length, items can join an equipment booking, and parts of a delivery can return while the rest remains on site. A machine can also go off-hire temporarily without ending the contract. Each state needs to make sense to the planner, the yard and the billing process.</p>
+<p>The design challenge was to represent those differences without creating a separate flow for every combination. A single rental model gave the team a consistent way to understand a contract while still allowing different products and terms. It also meant a planner could see the parts of a booking that needed to agree, rather than having to remember which screen owned each detail.</p>
+<h2>The invoice should follow the rental record</h2>
+<p>I designed billing information to come from the rental period and rates, with the customer’s enterprise resource planning (ERP) system handling the downstream accounting. This avoids entering the same rental details again in a separate billing step. RAM synchronises invoices to the accounting system and marks them as managed there, so teams do not edit the same document in two places.</p>
+<p>That connection matters in established rental businesses, which already run their own systems. The product uses open interfaces and AEMP 2.0, an equipment data exchange standard, to work with customers’ existing environments. The design has to make the hand-off clear without pretending the rental platform replaces every tool around it.</p>
+<p>HOCH runs more than 8,000 rental assets in RAM, a figure published by syniotec and HOCH. It describes the customer’s fleet in the product, not a result of my design work. The <a href="/work/syniotec-ram/">RAM case study</a> gives the product context, while <a href="/work/syniotec-ram-mobile/">RAM mobile</a> focuses on the experience used in the yard.</p>
+<h2>Design around the moment the work happens</h2>
+<p>Equipment rental software UX becomes clearer when the interface follows the sequence people already work through: plan a booking, dispatch the asset, record what happens during use, then capture its return. Each step should leave the next person with information they can trust.</p>
+<p>That principle shaped my decisions on RAM. The board gave planners a view of time and availability. Alerts brought overuse into view while a contract was still active. The handover protocol recorded condition with photos and a signature. The billing information followed the rental rather than asking staff to re-enter it.</p>
+<p>I would start a similar product by tracing the physical exchange of the asset and the business record attached to it. Who has the equipment? What condition did it leave in? What changed during the rental? Which system should receive the resulting invoice? Those questions expose the points where a screen can either preserve evidence or leave someone to reconstruct it later.</p>
+<p>The gate is not the whole product. Planning, inventory, rates and integrations all have to work together. But designing around the handover and the hours made the rest of the system answer to the events that matter to rental teams and customers.</p>
+""",
+        "related": ['syniotec-ram', 'syniotec-ram-mobile'],
+    },
+    {
+        "slug": 'open-banking-consent-ux',
+        "title": 'Open banking consent UX',
+        "date": "2026-12-07",
+        "description": 'How I designed a bank consent flow around three clear data scopes, named institutions and individual account choices.',
+        "tags": ['Open banking', 'Fintech UX', 'Consent design'],
+        "cover": None,
+        "cover_alt": "",
+        "body": """
+<p>Open banking consent UX asks a customer to decide what financial information another institution can access. I worked on a consent portal for Halyk Bank in 2021, where a customer could grant another bank access to selected accounts. The design challenge was to keep the choice specific enough to be meaningful without turning the screen into an unreadable wall of permissions. I organised the decision around three kinds of data, then let customers choose accounts within each kind.</p>
+<h2>Open banking consent UX needs a clear request</h2>
+<p>The consent flow in my case study involved a named requesting institution, TBC Bank, asking a Halyk customer to grant access to account information. The customer needed to know who was asking and what information they were choosing to share. A generic label such as “a third party” would hide the part of the decision that matters most.</p>
+<p>The request separated data into three scopes: balances, transactions and account details. These are different permissions. A customer might agree to share balances while declining transaction history. The design needed to preserve that distinction rather than presenting a single Allow button that granted everything or a flat list of checkboxes that made every detail look equally difficult.</p>
+<p>Regulation required the consent to be specific and revocable. “Specific” was the hard part: a customer with three accounts in three currencies is looking at nine possible grants per scope. The interface design focused on making the bank, the data and the choices visible before consent.</p>
+<h2>Group permissions by the kind of data</h2>
+<p>The first design decision was to make the three scopes visible as separate blocks. Each block listed the customer’s accounts and currencies, so the customer could decide about balances, transactions and account details independently.</p>
+<p>That structure turned a long grid into a smaller set of questions. Within each scope, the customer could select all accounts at once or choose them individually. A control at the top also let someone select everything. The shortcut made the common all-in choice more direct while preserving individual control for customers who wanted to be selective.</p>
+<p>Nothing was preselected. That matters because the screen should record an active decision, not a default the customer might miss. The consent action remained unavailable until the customer made a choice. The terms had their own link and a separate checkbox, so agreeing to terms did not get bundled invisibly with permission selection.</p>
+<p>Grouping did not remove the underlying choices. It changed how they were presented. A person could see the high-level scope first, then make an account-level decision within it. In this flow, hierarchy made granularity easier to scan.</p>
+<h2>Name the institution before showing permissions</h2>
+<p>The request named TBC Bank directly in the consent statement. A customer should not need to infer which organisation will receive access from a product name, an app icon or a vague reference to a third party.</p>
+<p>That choice also framed the decision honestly. The customer was authorising a named institution to access selected information held by Halyk. Naming the organisation did not make the decision for them; it gave them the information needed to decide.</p>
+<p>The identity of the requester appeared before the scope controls. That order helped the screen answer the first question before moving to the details of what would be shared. The screen could then show the three scopes and the account list under each one without obscuring who was asking.</p>
+<h2>Protect account details during sign-in</h2>
+<p>Before the consent options appeared, customers completed two authentication steps: username and password, followed by an SMS code. The account list included sensitive information, so the portal did not reveal IBANs to a visitor who had not completed both steps.</p>
+<p>The code entry appeared in place, with a resend control beside it. That kept the second factor within the sign-in flow rather than making it feel like a separate destination. The customer could see where the code had gone and continue once they received it.</p>
+<p>This sequence was part of the product experience, not a decorative prelude. Consent is only meaningful if the person making the decision is the account holder. The interface had to protect the information before presenting the choice, then make the choice readable once the customer was authenticated.</p>
+<h2>Keep commercial messages away from the decision</h2>
+<p>In my reflection on the project, I identified the promotional rail beside the consent panel as something I would challenge again. It showed a savings card and a “switch from another bank” offer near a permission decision. Those messages competed for attention at a moment when the customer needed to understand what they were authorising.</p>
+<p>A consent screen has a particular job. If another message does not help the customer assess the request, it can make the decision harder to read. I would argue for removing that promotional space before adding more explanatory content. The customer should be able to focus on the institution, the data scopes and the controls that express their choice.</p>
+<h2>What I would carry into another fintech flow</h2>
+<p>The first lesson I would take is to structure the decision around the meaning of the permission. Customers can reason about balances, transactions and account details more readily than an undifferentiated list of data fields. A good hierarchy can shorten the visual task without taking away control.</p>
+<p>The second is to name the organisation making the request. Consent copy should not conceal the party receiving access behind “the app” or “a third party” when the institution is known. A clear name gives the customer a concrete subject for the decision.</p>
+<p>The third is to separate the stages. Authenticate first, explain who is asking, then let the customer choose scopes and accounts. Terms should remain visible as part of the decision, rather than becoming an unrelated checkbox that appears after the choice.</p>
+<p>I would also test the complete task with customers, including the case where they want to share one kind of information but not another. I don’t have measured outcomes for this flow, so I would not claim a conversion improvement or a reduction in support calls without evidence. The test should tell the team whether people understand each scope and can complete the choice they intend.</p>
+<p>The <a href="/work/halyk-open-banking/">Halyk Open Banking case study</a> shows the permission flow in more detail. For a different kind of banking journey, see <a href="/work/halyk-onboarding/">Halyk onboarding</a> and the <a href="/work/halyk-bank/">deposit experience</a>.</p>
+<p>Open banking consent UX is not about making every option look effortless. It is about showing the customer what they are being asked to share, who will receive it and how to make a narrower choice. In this project, three scopes made that decision legible while preserving a choice at account level.</p>
+""",
+        "related": ['halyk-open-banking', 'halyk-onboarding', 'halyk-bank'],
+    },
     # Placeholder so the build has something to render in draft preview.
     # Not an article: replace it with an approved post (and drop this entry)
     # before publishing.

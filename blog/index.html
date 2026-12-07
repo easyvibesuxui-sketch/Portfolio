@@ -7,7 +7,7 @@
 <title>Blog — Nodari Khomeriki</title>
 <meta name="description" content="Longer notes on enterprise product design, design systems and building with AI — what was decided, why, and what it cost.">
 <meta name="theme-color" content="#EBEBEB">
-<meta name="robots" content="noindex">
+
 <link rel="canonical" href="https://www.khomeriki.design/blog/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.khomeriki.design/blog/">
@@ -24,6 +24,7 @@
 <meta name="twitter:description" content="Longer notes on enterprise product design, design systems and building with AI — what was decided, why, and what it cost.">
 <meta name="twitter:image" content="https://www.khomeriki.design/assets/og.jpg?v=240">
 <meta name="author" content="Nodari Khomeriki">
+<link rel="alternate" type="application/rss+xml" title="Nodari Khomeriki — Blog" href="/blog/feed.xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/favicon.svg?v=240" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=240">
@@ -88,20 +89,32 @@
 </section>
 
 <main>
-<section class="pane bindex">
+<section class="pane bindex" aria-labelledby="bindex-h">
   <div class="wrap">
-    <div class="bempty">
-      <div class="bempty-eye" aria-hidden="true"><span class="eye eye--bempty" data-eye="b" data-reach="200" style="aspect-ratio:644/480" aria-hidden="true"></span></div>
-      <div>
-        <h2>Nothing published yet</h2>
-        <p class="bempty-lede">The first articles are being written.</p>
-        <p>Until then, the case studies hold the detailed work: the problem, the decisions and what shipped.</p>
-        <div class="bempty-actions">
-          <a class="btn btn--fill mono" href="/work/" data-trans="Work">See the work</a>
-          <a class="btn ghost mono" href="/lab/" data-trans="AI Lab">AI Lab</a>
-        </div>
-      </div>
-    </div>
+    <h2 class="slab mono tick" id="bindex-h">3 articles</h2>
+    <ul class="blist" role="list">
+      <li class="bpost">
+        <a class="bpost-a" href="/blog/b2b-saas-design-system/" data-trans="Blog">
+          <span class="bpost-meta mono"><time datetime="2026-12-07">Dec 7, 2026</time><span>5 min read</span></span>
+          <span class="bpost-copy"><span class="bpost-title">A B2B SaaS design system that holds</span><span class="bpost-dek">How I documented components, states and page patterns for a six-module B2B SaaS platform, so new requirements could join a shared system.</span><span class="wtags mono"><span class="wtag">B2B SaaS</span><span class="wtag">Design systems</span><span class="wtag">Product design</span></span></span>
+          <span class="bpost-cover"></span>
+        </a>
+      </li>
+      <li class="bpost">
+        <a class="bpost-a" href="/blog/equipment-rental-software-ux/" data-trans="Blog">
+          <span class="bpost-meta mono"><time datetime="2026-12-07">Dec 7, 2026</time><span>6 min read</span></span>
+          <span class="bpost-copy"><span class="bpost-title">Equipment rental software UX at the gate</span><span class="bpost-dek">How I designed rental software around overuse alerts, handover evidence and billing, the moments where equipment rental operations can lose money.</span><span class="wtags mono"><span class="wtag">Equipment rental</span><span class="wtag">B2B SaaS</span><span class="wtag">UX design</span></span></span>
+          <span class="bpost-cover"></span>
+        </a>
+      </li>
+      <li class="bpost">
+        <a class="bpost-a" href="/blog/open-banking-consent-ux/" data-trans="Blog">
+          <span class="bpost-meta mono"><time datetime="2026-12-07">Dec 7, 2026</time><span>5 min read</span></span>
+          <span class="bpost-copy"><span class="bpost-title">Open banking consent UX</span><span class="bpost-dek">How I designed a bank consent flow around three clear data scopes, named institutions and individual account choices.</span><span class="wtags mono"><span class="wtag">Open banking</span><span class="wtag">Fintech UX</span><span class="wtag">Consent design</span></span></span>
+          <span class="bpost-cover"></span>
+        </a>
+      </li>
+    </ul>
   </div>
 </section>
 

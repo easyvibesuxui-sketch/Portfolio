@@ -26,14 +26,18 @@ def build(cwd, **env):
 
 
 def scratch_copy(publish=False):
-    """Copy the generator into a temp dir (assets symlinked, not copied)."""
+    """Copy the generator into a temp dir (assets symlinked, not copied).
+    The copy keeps only the draft placeholder, so these scenarios do not
+    depend on which real articles are published."""
     tmp = Path(tempfile.mkdtemp(prefix="blogtest-"))
     for py in ROOT.glob("*.py"):
         shutil.copy(py, tmp / py.name)
     (tmp / "assets").symlink_to(ROOT / "assets")
+    src = (tmp / "blog.py").read_text(encoding="utf-8")
+    src += '\nPOSTS = [p for p in POSTS if p["slug"] == "draft-placeholder"]\n'
     if publish:
-        src = (tmp / "blog.py").read_text(encoding="utf-8")
-        (tmp / "blog.py").write_text(src.replace('"draft": True', '"draft": False'), encoding="utf-8")
+        src = src.replace('"draft": True', '"draft": False')
+    (tmp / "blog.py").write_text(src, encoding="utf-8")
     return tmp
 
 
@@ -42,37 +46,41 @@ def ld_blocks(page):
 
 
 class PublicBuild(unittest.TestCase):
+    """The real repo build: every published post is live, drafts are not."""
     @classmethod
     def setUpClass(cls):
         build(ROOT)
+        from blog import published_posts
+        cls.posts = published_posts()
 
     def read(self, rel):
         return (ROOT / rel).read_text(encoding="utf-8")
 
-    def test_index_shows_empty_state_and_is_not_indexed_yet(self):
-        page = self.read("blog/index.html")
-        self.assertIn("The reasoning,", page)
-        self.assertIn("Nothing published yet", page)
-        self.assertIn(f'rel="canonical" href="{SITE}/blog/"', page)
-        self.assertIn('name="robots" content="noindex"', page)
-        self.assertNotIn('class="blist"', page)
-        self.assertIn('href="/blog/" aria-current="page"', page)
-
     def test_draft_is_not_built(self):
         from blog import POSTS
         drafts = [p for p in POSTS if p.get("draft")]
-        self.assertTrue(drafts)
         sitemap = self.read("sitemap.xml")
         for p in drafts:
             self.assertFalse((ROOT / "blog" / p["slug"]).exists())
             self.assertNotIn(f"/blog/{p['slug']}/", sitemap)
-        self.assertNotIn("/blog/", sitemap)  # empty index stays out too
 
-    def test_feed_is_valid_and_empty(self):
-        root = ET.parse(ROOT / "blog" / "feed.xml").getroot()
-        self.assertEqual(root.tag, "rss")
-        self.assertEqual(root.find("channel/link").text, f"{SITE}/blog/")
-        self.assertEqual(root.findall("channel/item"), [])
+    def test_published_posts_in_index_sitemap_and_feed(self):
+        index = self.read("blog/index.html")
+        sitemap = self.read("sitemap.xml")
+        links = [i.find("link").text for i in
+                 ET.parse(ROOT / "blog" / "feed.xml").getroot().findall("channel/item")]
+        self.assertEqual(links, [f"{SITE}/blog/{p['slug']}/" for p in self.posts])
+        if self.posts:
+            self.assertIn(f"{SITE}/blog/</loc>", sitemap)
+            self.assertNotIn('content="noindex"', index)
+        for p in self.posts:
+            self.assertIn(f'href="/blog/{p["slug"]}/"', index)
+            self.assertIn(f"{SITE}/blog/{p['slug']}/</loc>", sitemap)
+            page = self.read(f"blog/{p['slug']}/index.html")
+            self.assertEqual(page.count("<h1"), 1)
+            self.assertNotIn('content="noindex"', page)
+            for slug in p.get("related", []):
+                self.assertTrue((ROOT / "work" / slug / "index.html").exists(), slug)
 
     def test_nav_and_footer_link_on_every_page(self):
         for rel in ["index.html", "work/index.html", "lab/index.html", "experience/index.html",
@@ -80,6 +88,34 @@ class PublicBuild(unittest.TestCase):
             page = self.read(rel)
             self.assertIn('<a href="/blog/" class="nav-hide" data-trans="Blog">', page, rel)
             self.assertIn('<li><a href="/blog/">Blog</a></li>', page, rel)
+
+
+class EmptyBuild(unittest.TestCase):
+    """No published posts yet: empty state, noindex, out of sitemap."""
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = scratch_copy()
+        build(cls.tmp)
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp)
+
+    def test_index_shows_empty_state_and_is_not_indexed_yet(self):
+        page = (self.tmp / "blog/index.html").read_text(encoding="utf-8")
+        self.assertIn("The reasoning,", page)
+        self.assertIn("Nothing published yet", page)
+        self.assertIn(f'rel="canonical" href="{SITE}/blog/"', page)
+        self.assertIn('name="robots" content="noindex"', page)
+        self.assertNotIn('class="blist"', page)
+        self.assertIn('href="/blog/" aria-current="page"', page)
+        self.assertNotIn("/blog/", (self.tmp / "sitemap.xml").read_text(encoding="utf-8"))
+
+    def test_feed_is_valid_and_empty(self):
+        root = ET.parse(self.tmp / "blog" / "feed.xml").getroot()
+        self.assertEqual(root.tag, "rss")
+        self.assertEqual(root.find("channel/link").text, f"{SITE}/blog/")
+        self.assertEqual(root.findall("channel/item"), [])
 
 
 class DraftPreviewBuild(unittest.TestCase):

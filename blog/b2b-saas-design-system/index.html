@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(sessionStorage.getItem('nk-seen')==='1')document.documentElement.classList.add('pre-seen')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A B2B SaaS design system that holds — Nodari Khomeriki</title>
+<meta name="description" content="How I documented components, states and page patterns for a six-module B2B SaaS platform, so new requirements could join a shared system.">
+<meta name="theme-color" content="#EBEBEB">
+
+<link rel="canonical" href="https://www.khomeriki.design/blog/b2b-saas-design-system/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.khomeriki.design/blog/b2b-saas-design-system/">
+<meta property="og:site_name" content="Nodari Khomeriki">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="A B2B SaaS design system that holds — Nodari Khomeriki">
+<meta property="og:description" content="How I documented components, states and page patterns for a six-module B2B SaaS platform, so new requirements could join a shared system.">
+<meta property="og:image" content="https://www.khomeriki.design/assets/og.jpg?v=240">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A B2B SaaS design system that holds">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A B2B SaaS design system that holds — Nodari Khomeriki">
+<meta name="twitter:description" content="How I documented components, states and page patterns for a six-module B2B SaaS platform, so new requirements could join a shared system.">
+<meta name="twitter:image" content="https://www.khomeriki.design/assets/og.jpg?v=240">
+<meta name="author" content="Nodari Khomeriki">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://www.khomeriki.design/blog/b2b-saas-design-system/#article","mainEntityOfPage":"https://www.khomeriki.design/blog/b2b-saas-design-system/","url":"https://www.khomeriki.design/blog/b2b-saas-design-system/","headline":"A B2B SaaS design system that holds","description":"How I documented components, states and page patterns for a six-module B2B SaaS platform, so new requirements could join a shared system.","datePublished":"2026-12-07","dateModified":"2026-12-07","author":{"@type":"Person","@id":"https://www.khomeriki.design/#person","name":"Nodari Khomeriki","url":"https://www.khomeriki.design/"},"publisher":{"@id":"https://www.khomeriki.design/#person"},"isPartOf":{"@id":"https://www.khomeriki.design/#website"},"keywords":"B2B SaaS, Design systems, Product design","wordCount":1139,"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.khomeriki.design/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.khomeriki.design/blog/"},{"@type":"ListItem","position":3,"name":"A B2B SaaS design system that holds","item":"https://www.khomeriki.design/blog/b2b-saas-design-system/"}]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="Nodari Khomeriki — Blog" href="/blog/feed.xml">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:author" content="https://www.khomeriki.design/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg?v=240" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=240">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/assets/css/glass.css?v=240">
+</head>
+
+<body data-page="blog">
+
+
+<div class="aurora" aria-hidden="true"><canvas id="fieldbg" class="fieldcv"></canvas><canvas id="nebula"></canvas><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i><i class="a5"></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="marks" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div id="cur" aria-hidden="true"></div>
+<div id="ring" aria-hidden="true"><b></b></div>
+<div id="trans" aria-hidden="true"><span></span></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/" data-trans="Home"><span class="eye eye--brand" data-eye="d" data-reach="120" style="aspect-ratio:370/480" aria-hidden="true"></span>Nodari&nbsp;<span>Khomeriki</span></a>
+    <nav class="nav-links mono" aria-label="Primary">
+      <a href="/work/" class="nav-hide" data-trans="Work"><span class="swap"><span>Work</span><span>Work</span></span></a>
+      <a href="/lab/" class="nav-hide" data-trans="AI Lab"><span class="swap"><span>AI Lab</span><span>AI Lab</span></span></a>
+      <a href="/blog/" aria-current="page" class="nav-hide" data-trans="Blog"><span class="swap"><span>Blog</span><span>Blog</span></span></a>
+      <a href="/experience/" class="nav-hide" data-trans="Experience"><span class="swap"><span>Experience</span><span>Experience</span></span></a>
+      <a href="/contact/" class="nav-cta mono nav-hide" data-mag=".25" data-trans="Contact">Let's create</a>
+      <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+    </nav>
+  </div>
+</header>
+
+<div id="menu" aria-hidden="true">
+  <div class="mlinks">
+    <a href="/" data-trans="Home">Home</a>
+    <a href="/work/" data-trans="Work">Work</a>
+    <a href="/lab/" data-trans="AI Lab">AI Lab</a>
+    <a href="/blog/" aria-current="page" data-trans="Blog">Blog</a>
+    <a href="/experience/" data-trans="Experience">Experience</a>
+    <a href="/contact/" data-trans="Contact">Contact</a>
+  </div>
+  <div class="mfoot mono">
+    <span>contact@khomeriki.design</span>
+    <span>Tbilisi, Georgia</span>
+  </div>
+</div>
+
+<main>
+<article class="barticle" lang="en">
+  <header class="bhero">
+    <div class="wrap">
+      <div class="crumb mono">
+        <a href="/" data-trans="Home">Home</a> <span>/</span>
+        <a href="/blog/" data-trans="Blog" class="is-back">&larr;<span>Blog</span></a> <span>/</span>
+        <span aria-current="page">A B2B SaaS design system that holds</span>
+      </div>
+      
+      <p class="bkicker mono tick">B2B SaaS</p>
+      <h1 class="bh1">A B2B SaaS design system that holds</h1>
+      <p class="bdek">How I documented components, states and page patterns for a six-module B2B SaaS platform, so new requirements could join a shared system.</p>
+      <p class="bmeta mono"><span class="bmeta-author">Nodari Khomeriki</span><span aria-hidden="true">·</span><time datetime="2026-12-07">Dec 7, 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
+    </div>
+  </header>
+  <div class="bbody">
+    <div class="wrap">
+      <div class="bprose">
+
+<p>A B2B SaaS design system has to do more than make screens look related. I worked on one for syniotec’s Smart Asset Manager (SAM), a construction platform with six modules and eight object types. My task was to document the decisions that let those parts behave like one product as the platform grew. The library reached 42 pages in Figma. The useful measure was whether a new requirement could become another part of the system, rather than another exception.</p>
+<h2>Why a B2B SaaS design system needs to account for drift</h2>
+<p>SAM covers projects, equipment, personnel, crews, warehouses, dispatch and workshop. Different modules arrived over time, with different deadlines and work moving across product and engineering. Without shared rules, each new part could invent its own buttons, tables and status meanings.</p>
+<p>That kind of inconsistency costs more than visual polish. A dispatcher who learns where a filter sits on one screen should be able to find it in the next. A red status should mean the same thing in planning and workshop. When familiar controls move or change meaning, people have to stop and interpret the interface instead of carrying out the work they came to do.</p>
+<p>The system therefore needed to answer practical questions: Which colours can represent status? What does a focused input look like? How dense can a table become? Where does search sit on an administration page? If I left any of those undecided, a later screen would answer them differently.</p>
+<h2>Components are defined by their states</h2>
+<p>I use a component’s states as a test of whether its specification is complete. A button can look finished in its default state and still leave a developer guessing about focus, loading or disabled behaviour. Those gaps tend to become local decisions, and local decisions are how a shared interface starts to split.</p>
+<p>For SAM, buttons were documented across six states: default, hover, focus, focus hover, disabled and loading. The matrix also covered three sizes, three visual variants, and whether the button carried zero, one or two icons. That detail was useful because someone building a new flow could select a defined combination instead of interpreting a screenshot.</p>
+<p>Inputs had their own state rules. Large, default and small inputs included error, phone, text and number variants. Redlines showed spacing; notes specified type sizes and colour values. The border changed weight between resting and active states. This made focus visible through a consistent rule, rather than through an ad hoc colour choice.</p>
+<p>Status needed similar care. In a product that tracks requests, transport and inspections, colour alone is too easy to misuse. I documented status as a component with four sizes and seven states, alongside the colour-usage rules. The component names and the rules helped keep a pending state recognisable across modules.</p>
+<h2>Tables need a density rule, not a redesign</h2>
+<p>SAM is table-heavy. A planner may need to scan a long list, compare records and change filters without leaving the page. A table designed only for a roomy presentation view would not suit every workflow, while separate designs for every density would create another maintenance problem.</p>
+<p>The data sheet therefore had three densities: large rows at 56 pixels, default and small. The same component included a title and count, keyword search, filters, settings, sorting and zebra stripes. The layout could become denser when a screen needed it without changing the table’s basic language.</p>
+<p>Date controls also needed a domain-specific pattern. Construction teams plan around calendar weeks, represented in the library as a KW chooser, alongside date, time and date-time pickers. A generic calendar would miss how the product’s users organise schedules. Documenting week selection alongside standard date controls made the requirement visible to the next designer working on a planning screen.</p>
+<h2>A reusable page pattern reduces new decisions</h2>
+<p>A component library does not make an application coherent if every module arranges the components differently. I documented an administration page frame that each module could assemble from: a collapsible icon rail, page title, tabs, search, a secondary action, a create action, a list, an empty state and a count.</p>
+<p>That frame meant a new module did not need a fresh debate about where search belongs or how a list page begins. The module still had its own data and actions. Its basic structure remained familiar. In administrative software, that familiarity matters: people rarely use every module, and a consistent frame makes the less familiar ones easier to recognise.</p>
+<p>The Figma library reached 42 pages, covering colour, type, icons, controls, date pickers, data sheets, filters, notifications, maps and page layouts. The count is less important than having the rules close to the components. I wrote guidance beside the examples, so designers and developers could see both the part and its intended use in the same place.</p>
+<h2>What changed when the system was used</h2>
+<p>SAM’s modules could share parts rather than redrawing common controls for each new requirement. New needs became additional pages in the library instead of exceptions in the product. That helped the six modules and eight object types keep a common vocabulary.</p>
+<p>This system sat alongside the work on SAM, not apart from it. The product’s planning patterns and interface components had to support the same workflows. The <a href="/work/syniotec-sam/">SAM case study</a> explains how equipment, personnel and crews were planned together. The <a href="/work/syniotec-ds/">design system case study</a> shows how the library documented that shared language. For the mobile side, see <a href="/work/syniotec-sam-mobile/">SAM mobile</a>.</p>
+<p>A design system cannot guarantee consistency by existing in a file. People have to use it, maintain it and extend it when the product changes. The practical test is the next module: can a team add a real capability without inventing a second button language, table grammar or status palette?</p>
+<h2>What I would document first</h2>
+<p>For an enterprise product, I would begin with the patterns people repeat most: inputs, buttons, tables, statuses and page structures. I would record their meaningful states and sizes, then add domain-specific controls when the product requires them. This order keeps documentation tied to actual work rather than to an abstract catalogue.</p>
+<p>I would also keep each rule close to its example. In this project, putting the usage notes beside the component helped the library serve both design and implementation. A separate document may be useful for deeper rationale, but the everyday decision should not require hunting through another file.</p>
+<p>The part I would preserve is the discipline of drawing states nobody asks for. Focus hover, loading and disabled states are easy to skip when the deadline is attached to a happy path. They are also the states a team will improvise if the library leaves them blank.</p>
+<p>For me, a B2B SaaS design system earns its place when it removes repeated decisions without flattening the product’s domain. It gives the team a stable starting point, and it leaves room to add the next real requirement.</p>
+
+      </div>
+      <div class="btags wtags mono"><span class="wtag">B2B SaaS</span><span class="wtag">Design systems</span><span class="wtag">Product design</span></div>
+      <section class="bauthor" aria-labelledby="bauthor-h">
+        <div class="bauthor-eye" aria-hidden="true"><span class="eye eye--bauthor" data-eye="c" data-reach="120" style="aspect-ratio:425/480" aria-hidden="true"></span></div>
+        <div>
+          <h2 id="bauthor-h">Nodari Khomeriki</h2>
+          <p>Senior product and UX designer in Tbilisi, Georgia: B2B SaaS, fintech and design systems.</p>
+          <div class="bauthor-links mono">
+            <a href="/experience/" data-trans="Experience">Experience</a>
+            <a href="https://www.linkedin.com/in/nodari-khomeriki" target="_blank" rel="me noopener">LinkedIn</a>
+            <a href="/contact/" data-trans="Contact">Contact</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</article>
+
+<section class="pane brel" aria-labelledby="brel-h">
+  <div class="wrap">
+    <h2 class="slab mono tick" id="brel-h">Related case studies</h2>
+    <div class="wgrid">
+
+        <a class="wcard glass hoverable" href="/work/syniotec-ds/" data-cur="view" data-trans="Syniotec · Design System" data-tags="Design system|SaaS" style="--gf:#7a7876;--gt:#26262a">
+          <i class="gslab" aria-hidden="true"></i>
+          <div class="wshot"><span class="widx mono">01</span><img src="/assets/projects/syniotec-ds.jpg?v=240" alt="Syniotec · Design System — The Figma library behind SAM" loading="lazy" width="800" height="600"><span class="wpeek" aria-hidden="true"><span class="eye eye--card" data-eye="c" data-reach="140" style="aspect-ratio:425/480" aria-hidden="true"></span></span></div>
+          <div class="wmeta"><h3 class="h3">Syniotec · Design System</h3></div>
+          <p class="wnote">The Figma library behind SAM. 42 pages of foundations, components and page layouts.</p>
+          <div class="wtags mono"><span class="wtag">Design system</span><span class="wtag">SaaS</span></div>
+        </a>
+
+        <a class="wcard glass hoverable" href="/work/syniotec-sam/" data-cur="view" data-trans="Syniotec · SAM" data-tags="SaaS|Data viz|Design system" style="--gf:#7a7876;--gt:#232325">
+          <i class="gslab" aria-hidden="true"></i>
+          <div class="wshot"><span class="widx mono">02</span><img src="/assets/projects/syniotec-sam.jpg?v=240" alt="Syniotec · SAM — Platform for construction companies" loading="lazy" width="800" height="600"><span class="wpeek" aria-hidden="true"><span class="eye eye--card" data-eye="p1" data-reach="140" style="aspect-ratio:430/480" aria-hidden="true"></span></span></div>
+          <div class="wmeta"><h3 class="h3">Syniotec · SAM</h3></div>
+          <p class="wnote">Platform for construction companies. Equipment and people planned as one crew.</p>
+          <div class="wtags mono"><span class="wtag">SaaS</span><span class="wtag">Data viz</span><span class="wtag">Design system</span></div>
+        </a>
+
+        <a class="wcard glass hoverable" href="/work/syniotec-sam-mobile/" data-cur="view" data-trans="Syniotec · SAM Mobile" data-tags="Mobile|SaaS" style="--gf:#75736f;--gt:#1f1f21">
+          <i class="gslab" aria-hidden="true"></i>
+          <div class="wshot"><span class="widx mono">03</span><img src="/assets/projects/syniotec-sam-mobile.jpg?v=240" alt="Syniotec · SAM Mobile — Smart Asset Manager on site" loading="lazy" width="800" height="600"><span class="wpeek" aria-hidden="true"><span class="eye eye--card" data-eye="b" data-reach="140" style="aspect-ratio:644/480" aria-hidden="true"></span></span></div>
+          <div class="wmeta"><h3 class="h3">Syniotec · SAM Mobile</h3></div>
+          <p class="wnote">Smart Asset Manager on site. Shifts, transport, workshop and equipment.</p>
+          <div class="wtags mono"><span class="wtag">Mobile</span><span class="wtag">SaaS</span><span class="wtag is-sector">Field app</span></div>
+        </a>
+    </div>
+  </div>
+</section>
+
+<nav class="pager bpager" aria-label="Article navigation">
+  <a class="glass hoverable prev" href="/blog/equipment-rental-software-ux/" data-trans="Blog"><span class="k mono">&larr; Older</span><span class="t">Equipment rental software UX at the gate</span></a>
+  <a class="pager-up mono" href="/blog/" data-trans="Blog">All 3 articles</a>
+  <span class="pager-empty" aria-hidden="true"></span>
+</nav>
+
+<section class="pane cta">
+  <div class="wrap">
+    <div class="slab mono tick" style="justify-content:center">Contact</div>
+    <a class="big" href="/contact/" data-cur="write" data-trans="Contact">Let's build<br><em>something real.</em></a>
+    <div style="margin-top:44px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap" data-rise=".1">
+      <a class="btn mono" href="/contact/" data-mag=".25" data-trans="Contact">Start a project</a>
+      <a class="btn ghost mono" href="mailto:contact@khomeriki.design">contact@khomeriki.design</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="peek-row" aria-hidden="true"><span class="eye pk pk--1" data-eye="d" data-reach="160" style="aspect-ratio:370/480" aria-hidden="true"></span><span class="eye pk pk--2" data-eye="c" style="aspect-ratio:425/480" aria-hidden="true"></span><span class="eye pk pk--3" data-eye="p1" data-reach="260" style="aspect-ratio:430/480" aria-hidden="true"></span><span class="eye pk pk--4" data-eye="b" style="aspect-ratio:644/480" aria-hidden="true"></span></div>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h2 class="mono">Navigate</h2>
+        <ul class="mono">
+          <li><a href="/">Home</a></li>
+          <li><a href="/work/">Work</a></li>
+          <li><a href="/lab/">AI Lab</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/experience/">Experience</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="mono">Enquiry</h2>
+        <ul class="mono">
+          <li><a href="mailto:contact@khomeriki.design">contact@khomeriki.design</a></li>
+          <li><a href="tel:+99599460466">+995 99 460466</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="mono">Elsewhere</h2>
+        <ul class="mono">
+          <li><a href="https://www.linkedin.com/in/nodari-khomeriki" target="_blank" rel="me noopener">LinkedIn</a></li>
+          <li><a href="https://dribbble.com/SimpleVibes" target="_blank" rel="me noopener">Dribbble</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="mono">Based in</h2>
+        <ul class="mono"><li>Tbilisi, Georgia</li><li>Working globally</li><li>Open to work</li></ul>
+      </div>
+    </div>
+    <div class="fmark" aria-hidden="true">NK</div>
+    <div class="fbar mono">
+      <span>© 2026 Nodari Khomeriki · <span lang="ka">ნოდარი ხომერიკი</span></span>
+      <span>Designed &amp; built in Tbilisi</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/gsap.min.js"></script>
+<script src="/assets/js/ScrollTrigger.min.js"></script>
+<script src="/assets/js/lenis.min.js"></script>
+<script src="/assets/js/glass.js?v=240"></script>
+<script src="/assets/js/eyes.js?v=240" defer></script>
+<script src="/assets/js/nebula.js?v=240" defer></script>
+<script src="/assets/js/peek.js?v=240" defer></script>
+</body>
+</html>
