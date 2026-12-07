@@ -442,7 +442,7 @@ def case_ld(slug, name, desc, has_cover):
         "inLanguage": "en",
         "author": {"@type": "Person", "@id": SITE + "/#person", "name": "Nodari Khomeriki", "url": SITE + "/"},
         "creator": {"@id": SITE + "/#person"},
-        "keywords": next((p[3] for p in PROJECTS if p[0] == slug), ""),
+        "keywords": ", ".join(t.strip() for t in next((p[3] for p in PROJECTS if p[0] == slug), "").split("|") if t.strip()),
         "isPartOf": {"@id": SITE + "/#website"},
     }
     if has_cover:
@@ -1575,7 +1575,7 @@ def page_case(idx):
         decs += (f'<div class="decision" data-rise>'
                  f'<span class="pill mono">Design decision</span>'
                  f'<h3>{t}</h3><p class="sub">{sub}</p>{paras(body)}'
-                 f'{framed(nextpic(), plain + " — " + re.sub("&amp;", "and", t), i)}</div>')
+                 f'{framed(nextpic(), plain + ": " + re.sub("&amp;", "and", t), i)}</div>')
     solution = f'''
 <section class="csec" id="solution">
   <div class="wrap">
@@ -1620,13 +1620,14 @@ def page_case(idx):
     rest = list(pic)
     gallery = ""
     if rest:
+        extra = {u: f"{plain} — additional screen {n}" for n, u in enumerate(rest, 1)}
         # every leftover screen keeps its own frame, whole: phones in a row
         # of phones, desktop captures in windows two to a row. Cropping them
         # all to the same 4:3 tile cut phones in half and charts off mid-axis.
         if plain_shots:
             cells = "".join(
-                f'<figure data-glass-in><img src="{u}" alt="{plain} screen" loading="lazy"></figure>'
-                for u in rest)
+                f'<figure data-glass-in><img src="{u}" alt="{plain} — additional screen {n}" loading="lazy"></figure>'
+                for n, u in enumerate(rest, 1))
             grid = f'<div class="gal">{cells}</div>'
         else:
             phones = [u for u in rest if device_for(u) == "phone"]
@@ -1634,12 +1635,12 @@ def page_case(idx):
             grid = ""
             if phones:
                 grid += '<div class="galp">' + "".join(
-                    framed(u, f"{plain} screen", 99) for u in phones) + '</div>'
+                    framed(u, extra[u], 99) for u in phones) + '</div>'
             if len(wide) == 1:
-                grid += framed(wide[0], f"{plain} screen", 99)
+                grid += framed(wide[0], extra[wide[0]], 99)
             elif wide:
                 grid += '<div class="galb">' + "".join(
-                    framed(u, f"{plain} screen", 99) for u in wide) + '</div>'
+                    framed(u, extra[u], 99) for u in wide) + '</div>'
         gallery = f'''
 <section class="csec" style="padding-top:0">
   <div class="wrap"><div class="csec-label mono tick">More screens</div>
