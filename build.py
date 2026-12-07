@@ -15,7 +15,7 @@ from cv import ROLES as CV_ROLES, EDUCATION, CERTS, LANGUAGES, TOOLS
 from lab import LAB
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-V = "236"                       # cache-buster for css/js
+V = "237"                       # cache-buster for css/js
 
 SITE = "https://www.khomeriki.design"   # apex 307s to www, so www is canonical
 EMAIL = "contact@khomeriki.design"
