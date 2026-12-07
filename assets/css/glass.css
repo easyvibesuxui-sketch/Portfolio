@@ -3806,8 +3806,13 @@ h1,h2,h3,h4,.h1,.h2,.h3,.gh1,.gh2,.gfill-h,.gpin-h,.gclients-h,.gcta-mark {
 .dock-track {
   position: absolute; left: 0; right: 0; top: 0;
   z-index: 6; pointer-events: none;
+  overflow-x: clip;              /* the canvas may be wider than a phone */
 }
-.dock-eye { position: sticky; display: block; pointer-events: none; }
+/* max-width: none — on a narrow portrait screen the creature plus its
+   padding is wider than the viewport; the global canvas max-width:100%
+   would squeeze it (narrower, shifted left) and break the hand-off from
+   the preloader's last frame */
+.dock-eye { position: sticky; display: block; pointer-events: none; max-width: none; }
 
 /* the hero copy moves below the central creature */
 .has-eyes .s1-in {

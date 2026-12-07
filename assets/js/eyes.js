@@ -131,11 +131,17 @@
   addEventListener('blur', () => { mx = my = null; });
 
   /* ---- one creature ---------------------------------------------------- */
+  // the float and breath start from rest when the preloader is cut and
+  // ease in, so the hero's first frame is the video's last one exactly
+  // (the stage still has no float in it) rather than a few px off
+  let calm = document.getElementById('preload') ? Infinity : performance.now();
+  addEventListener('nk:preloaded', () => { calm = performance.now(); });
   function drawCreature(ctx, c, x, y, k, t, dt) {
     const g = c.geom, ir = g.iris, e = g.eye;
     // float and breathe — slow, and out of phase with each other
-    const bob = reduce ? 0 : Math.sin(t * 0.00055 + c.phase * 6.28) * 5 * S;
-    const br  = reduce ? 1 : 1 + 0.006 * Math.sin(t * 0.0009 + c.phase * 9.1);
+    const a = Math.min(1, Math.max(0, (t - calm) / 1600)), amp = a * a * (3 - 2 * a);
+    const bob = reduce ? 0 : Math.sin(t * 0.00055 + c.phase * 6.28) * 5 * S * amp;
+    const br  = reduce ? 1 : 1 + 0.006 * Math.sin(t * 0.0009 + c.phase * 9.1) * amp;
     const kk = k * br;
     const w = c.body.width * kk, h = c.body.height * kk;
     const ox = x + (c.body.width * k - w) / 2, oy = y + (c.body.height * k - h) / 2 + bob;
