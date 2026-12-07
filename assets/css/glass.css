@@ -1159,7 +1159,7 @@ a.glass:hover::before, .glass.hoverable:hover::before,
 .cert { padding: clamp(16px,1.8vw,22px); border-radius: var(--rad-sm); display: grid; gap: 8px;
         align-content: start; }
 .cert.is-out { display: none; }
-.cert h4 { font-weight: 500; font-size: .98rem; line-height: 1.28; letter-spacing: -.012em; }
+.cert h4, .cert h3 { font-weight: 500; font-size: .98rem; line-height: 1.28; letter-spacing: -.012em; }
 .cert .by { color: var(--amber); }
 .cert .on { color: var(--paper-faint); }
 
@@ -2134,7 +2134,7 @@ a.glass:hover::before, .glass.hoverable:hover::before,
 /* the mosaic wants the card image and the label band separated by a rule,
    not by a floating panel */
 .wcard { background: linear-gradient(180deg, rgba(255,255,255,.026), rgba(255,255,255,.012)); }
-.wcard .wmeta h3 { letter-spacing: -.02em; }
+.wcard .wmeta h3, .wcard .wmeta h2 { letter-spacing: -.02em; }
 
 /* paper band: the process list and the service cells need their own
    hairlines, and the numbers have to stop being amber on white */
@@ -4196,7 +4196,7 @@ h1,h2,h3,h4,.h1,.h2,.h3,.gh1,.gh2,.gfill-h,.gpin-h,.gclients-h,.gcta-mark {
 /* v236 · /experience tools: two groups of chips */
 .toolset { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,320px),1fr)); gap: var(--s4); margin-top: clamp(28px,4vh,52px); }
 .toolgrp { padding: clamp(20px,2.4vw,30px); border-radius: var(--rad); }
-.toolgrp h4 { color: var(--paper-faint); font-weight: 400; margin-bottom: 14px; }
+.toolgrp h4, .toolgrp h3 { color: var(--paper-faint); font-weight: 400; margin-bottom: 14px; }
 /* v237 · on-page SEO identity and related-work links */
 .s1 .eyebrow span { font-weight: 400; }
 /* the name made the line long enough to run under the right-hand creature */

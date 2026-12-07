@@ -15,7 +15,7 @@ from cv import ROLES as CV_ROLES, EDUCATION, CERTS, LANGUAGES, TOOLS
 from lab import LAB
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-V = "239"                       # cache-buster for css/js
+V = "240"                       # cache-buster for css/js
 
 SITE = "https://www.khomeriki.design"   # apex 307s to www, so www is canonical
 EMAIL = "contact@khomeriki.design"
@@ -462,6 +462,40 @@ def case_ld(slug, name, desc, has_cover):
             + '</script>\n')
 
 
+def listing_ld(page, title, desc, path):
+    """CollectionPage (/work/ with an ItemList of the case studies, /lab/)
+    or ContactPage (/contact/), tied to the Person and WebSite from the home
+    page. Name and description are the page's own <title> and meta text."""
+    url = SITE + path
+    person = {"@type": "Person", "@id": SITE + "/#person", "name": "Nodari Khomeriki", "url": SITE + "/"}
+    node = {
+        "@type": "ContactPage" if page == "contact" else "CollectionPage",
+        "@id": url + "#page",
+        "url": url,
+        "name": html.unescape(title),
+        "description": html.unescape(desc),
+        "inLanguage": "en",
+        "isPartOf": {"@id": SITE + "/#website"},
+    }
+    if page == "contact":
+        node["mainEntity"] = person
+    else:
+        node["author"] = person
+    if page == "work":
+        node["mainEntity"] = {
+            "@type": "ItemList",
+            "numberOfItems": len(PROJECTS),
+            "itemListElement": [
+                {"@type": "ListItem", "position": i, "name": html.unescape(title_),
+                 "url": f"{SITE}/work/{slug}/"}
+                for i, (slug, title_, _b, _t, _n) in enumerate(PROJECTS, 1)],
+        }
+    data = {"@context": "https://schema.org", **node}
+    return ('<script type="application/ld+json">'
+            + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+            + '</script>\n')
+
+
 def head(title, desc, path, page, ld="", og_image=None, og_alt=None, og_type="website", noindex=False, canonical=True):
     canon = SITE + path
     og_image = og_image or f"{SITE}/assets/og.jpg?v={V}"
@@ -470,6 +504,8 @@ def head(title, desc, path, page, ld="", og_image=None, og_alt=None, og_type="we
                     "@id": SITE + "/experience/#page", "url": SITE + "/experience/",
                     "name": "Experience & CV — Nodari Khomeriki", "mainEntity": person_node()}
         ld = '<script type="application/ld+json">' + json.dumps(profile, ensure_ascii=False, separators=(",", ":")) + '</script>\n' + ld
+    elif path in ("/work/", "/lab/", "/contact/"):
+        ld = listing_ld(page, title, desc, path) + ld
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -662,7 +698,7 @@ def cards(items, start=1, reveal=True):
         <a class="wcard glass hoverable" href="/work/{slug}/" data-cur="view" data-trans="{plain}" data-tags="{tags}" style="--gf:{gf};--gt:{gt}"{rv}>
           <i class="gslab" aria-hidden="true"></i>
           <div class="wshot"><span class="widx mono">{i:02d}</span>{img}<span class="wpeek" aria-hidden="true">{eye(("d","c","p1","b")[i % 4], "eye--card", 140)}</span></div>
-          <div class="wmeta"><h3 class="h3">{title}</h3></div>
+          <div class="wmeta"><h2 class="h3">{title}</h2></div>
           <p class="wnote">{note}</p>
           <div class="wtags mono">{card_chips(badge, tags)}</div>
         </a>''')
@@ -700,7 +736,7 @@ def page_home():
         plain = re.sub("&amp;", "and", title)
         if os.path.exists(os.path.join(ROOT, "assets", "projects", f"{slug}.jpg")):
             strip_items += (f'<a class="hs-item" href="/work/{slug}/" data-cur="view" data-trans="{plain}">'
-                            f'<img src="/assets/projects/{slug}.jpg?v={V}" alt="{plain}" loading="lazy">'
+                            f'<img src="/assets/projects/{slug}.jpg?v={V}" alt="" loading="lazy">'
                             f'<span class="hs-cap mono">{title}</span></a>')
 
     # §5 — selected work, on dark
@@ -708,7 +744,8 @@ def page_home():
     for i, (slug, title, badge, tags, note) in enumerate(PROJECTS[:6], 1):
         plain = re.sub("&amp;", "and", title)
         has = os.path.exists(os.path.join(ROOT, "assets", "projects", f"{slug}.jpg"))
-        img = (f'<img src="/assets/projects/{slug}.jpg?v={V}" alt="{plain}" loading="lazy">' if has else '')
+        # the card title sits right next to the image, so the image is decorative here
+        img = (f'<img src="/assets/projects/{slug}.jpg?v={V}" alt="" loading="lazy">' if has else '')
         sel += f'''
         <a class="selcard" href="/work/{slug}/" data-cur="view" data-trans="{plain}" data-rise=".{i}">
           <span class="selshot">{img}</span>
@@ -1082,7 +1119,7 @@ def page_experience():
         bar += f'<button type="button" data-cgroup="{g}" aria-pressed="false">{g} <i>{n}</i></button>'
 
     certs = "".join(
-        f'<div class="cert glass hoverable" data-cgroup="{g}"><h4>{name}</h4>'
+        f'<div class="cert glass hoverable" data-cgroup="{g}"><h3>{name}</h3>'
         f'<div class="by mono">{issuer}</div><div class="on mono">{date}</div></div>'
         for name, issuer, date, g in CERTS)
 
@@ -1152,7 +1189,7 @@ def page_experience():
   <div class="wrap">
     <div class="slab mono tick">Tools</div>
     <h2 class="h2" data-chars>Design tools, and the AI around them.</h2>
-    <div class="toolset">{"".join(f'<div class="toolgrp glass" data-glass-in><h4 class="mono">{g}</h4><div class="toolchips">' + "".join(f'<span class="wtag">{t}</span>' for t in ts) + '</div></div>' for g, ts in TOOLS)}</div>
+    <div class="toolset">{"".join(f'<div class="toolgrp glass" data-glass-in><h3 class="mono">{g}</h3><div class="toolchips">' + "".join(f'<span class="wtag">{t}</span>' for t in ts) + '</div></div>' for g, ts in TOOLS)}</div>
   </div>
 </section>
 
