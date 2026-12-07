@@ -15,7 +15,7 @@ from cv import ROLES as CV_ROLES, EDUCATION, CERTS, LANGUAGES, TOOLS
 from lab import LAB
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-V = "236"                       # cache-buster for css/js
+V = "237"                       # cache-buster for css/js
 
 SITE = "https://www.khomeriki.design"   # apex 307s to www, so www is canonical
 EMAIL = "contact@khomeriki.design"
@@ -361,43 +361,70 @@ def hero_media():
             f'\n  <canvas class="s1-hot" id="s1hot" aria-hidden="true"></canvas>')
 
 
+def person_node():
+    return {
+        "@type": "Person",
+        "@id": SITE + "/#person",
+        "name": "Nodari Khomeriki",
+        "givenName": "Nodari",
+        "familyName": "Khomeriki",
+        "alternateName": ["ნოდარი ხომერიკი", "ნოდარ ხომერიკი", "Nodar Khomeriki"],
+        "jobTitle": "Senior Product Designer",
+        "description": "Senior product and UX designer in Tbilisi, Georgia: B2B SaaS, fintech and design systems.",
+        "url": SITE + "/",
+        "image": SITE + "/assets/og.jpg?v=" + V,
+        "email": "mailto:" + EMAIL,
+        "address": {"@type": "PostalAddress", "addressLocality": "Tbilisi", "addressCountry": "GE"},
+        "worksFor": {"@type": "Organization", "name": "syniotec", "url": "https://syniotec.com/"},
+        "alumniOf": {"@type": "CollegeOrUniversity", "name": "Georgian Technical University", "url": "https://www.gtu.edu.ge/"},
+        "knowsLanguage": ["ka", "en", "ru", "de"],
+        "knowsAbout": ["Product design", "UX design", "UI design", "Design systems", "B2B SaaS", "Fintech", "Open banking", "Data visualisation", "Mobile app design", "Usability testing", "Figma", "AI product interfaces", "AI-assisted prototyping"],
+        "sameAs": ["https://www.linkedin.com/in/nodari-khomeriki", "https://dribbble.com/SimpleVibes"],
+    }
+
+
 def person_ld():
-    """Person + WebSite structured data, home page only. sameAs lists the
-    profiles the site itself links to, so search engines can tie
-    "Nodari Khomeriki" queries to this site."""
+    """Person + WebSite structured data, home page only."""
     data = {
         "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "Person",
-                "@id": SITE + "/#person",
-                "name": "Nodari Khomeriki",
-                "alternateName": "ნოდარ ხომერიკი",
-                "jobTitle": "Senior Product & UX Designer",
-                "url": SITE + "/",
-                "image": SITE + "/assets/og.jpg",
-                "email": "mailto:" + EMAIL,
-                "address": {"@type": "PostalAddress", "addressLocality": "Tbilisi", "addressCountry": "GE"},
-                "knowsAbout": ["Product design", "UX design", "UI design", "Design systems", "Fintech", "SaaS", "Data visualization"],
-                "sameAs": [
-                    "https://www.linkedin.com/in/nodari-khomeriki",
-                    "https://dribbble.com/SimpleVibes",
-                ],
-            },
-            {
-                "@type": "WebSite",
-                "@id": SITE + "/#website",
-                "url": SITE + "/",
-                "name": "Nodari Khomeriki — Product & UX Designer",
-                "alternateName": "Khomeriki Design",
-                "publisher": {"@id": SITE + "/#person"},
-                "inLanguage": "en",
-            },
-        ],
+        "@graph": [person_node(), {
+            "@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/",
+            "name": "Nodari Khomeriki",
+            "alternateName": ["khomeriki.design", "Khomeriki Design"],
+            "publisher": {"@id": SITE + "/#person"}, "inLanguage": "en",
+        }],
     }
     return ('<script type="application/ld+json">'
             + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
             + '</script>\n')
+
+
+def build_case_og(slug, title):
+    """Create a 1200×630 branded share card; Pillow remains optional."""
+    dest = os.path.join(ROOT, "assets", "og", f"{slug}.jpg")
+    source = os.path.join(ROOT, "assets", "projects", f"{slug}.jpg")
+    if os.path.exists(dest) or not os.path.exists(source):
+        return dest if os.path.exists(dest) else None
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+        canvas = Image.new("RGB", (1200, 630), "#EBEBEB")
+        image = Image.open(source).convert("RGB")
+        image.thumbnail((1080, 510), Image.Resampling.LANCZOS)
+        canvas.paste(image, ((1200-image.width)//2, (510-image.height)//2))
+        draw = ImageDraw.Draw(canvas)
+        draw.rectangle((0, 510, 1200, 630), fill="#EBEBEB")
+        try:
+            regular = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 23)
+            bold = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 24)
+        except OSError:
+            regular = bold = ImageFont.load_default()
+        draw.text((40, 550), html.unescape(title)[:56], font=bold, fill="#3F3F3F")
+        draw.text((40, 592), "Nodari Khomeriki · khomeriki.design", font=regular, fill="#3F3F3F")
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        canvas.save(dest, quality=88, optimize=True)
+        return dest
+    except Exception:
+        return None
 
 
 def case_ld(slug, name, desc, has_cover):
@@ -408,16 +435,19 @@ def case_ld(slug, name, desc, has_cover):
     work = {
         "@type": "CreativeWork",
         "@id": url + "#work",
-        "name": f"{name} — case study",
+        "name": name,
         "about": name,
         "description": desc,
         "url": url,
         "inLanguage": "en",
         "author": {"@type": "Person", "@id": SITE + "/#person", "name": "Nodari Khomeriki", "url": SITE + "/"},
+        "creator": {"@id": SITE + "/#person"},
+        "keywords": next((p[3] for p in PROJECTS if p[0] == slug), ""),
         "isPartOf": {"@id": SITE + "/#website"},
     }
     if has_cover:
-        work["image"] = f"{SITE}/assets/projects/{slug}.jpg"
+        og_path = os.path.join(ROOT, "assets", "og", f"{slug}.jpg")
+        work["image"] = f"{SITE}/assets/og/{slug}.jpg" if os.path.exists(og_path) else f"{SITE}/assets/projects/{slug}.jpg"
     crumbs = {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -432,8 +462,14 @@ def case_ld(slug, name, desc, has_cover):
             + '</script>\n')
 
 
-def head(title, desc, path, page, ld=""):
+def head(title, desc, path, page, ld="", og_image=None, og_alt=None, og_type="website", noindex=False, canonical=True):
     canon = SITE + path
+    og_image = og_image or f"{SITE}/assets/og.jpg?v={V}"
+    if page == "experience":
+        profile = {"@context": "https://schema.org", "@type": "ProfilePage",
+                    "@id": SITE + "/experience/#page", "url": SITE + "/experience/",
+                    "name": "Experience & CV — Nodari Khomeriki", "mainEntity": person_node()}
+        ld = '<script type="application/ld+json">' + json.dumps(profile, ensure_ascii=False, separators=(",", ":")) + '</script>\n' + ld
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -442,14 +478,24 @@ def head(title, desc, path, page, ld=""):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#0a0a0b">
-<link rel="canonical" href="{canon}">
-<meta property="og:type" content="website">
+<meta name="theme-color" content="#EBEBEB">
+{f'<meta name="robots" content="noindex">' if noindex else ''}
+{f'<link rel="canonical" href="{canon}">' if canonical else ''}
+<meta property="og:type" content="{og_type}">
 <meta property="og:url" content="{canon}">
+<meta property="og:site_name" content="Nodari Khomeriki">
+<meta property="og:locale" content="en_GB">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{SITE}/assets/og.jpg">
+<meta property="og:image" content="{og_image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{og_alt or 'Nodari Khomeriki — Senior Product Designer'}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{og_image}">
+<meta name="author" content="Nodari Khomeriki">
 {person_ld() if page == "home" else ""}{ld}<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/favicon.svg?v={V}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v={V}">
@@ -536,8 +582,8 @@ def footer(peek=True):
       <div>
         <h4 class="mono">Elsewhere</h4>
         <ul class="mono">
-          <li><a href="https://www.linkedin.com/in/nodari-khomeriki" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://dribbble.com/SimpleVibes" target="_blank" rel="noopener">Dribbble</a></li>
+          <li><a href="https://www.linkedin.com/in/nodari-khomeriki" target="_blank" rel="me noopener">LinkedIn</a></li>
+          <li><a href="https://dribbble.com/SimpleVibes" target="_blank" rel="me noopener">Dribbble</a></li>
         </ul>
       </div>
       <div>
@@ -547,7 +593,7 @@ def footer(peek=True):
     </div>
     <div class="fmark" aria-hidden="true">NK</div>
     <div class="fbar mono">
-      <span>© 2026 Nodari Khomeriki</span>
+      <span>© 2026 Nodari Khomeriki · <span lang="ka">ნოდარი ხომერიკი</span></span>
       <span>Designed &amp; built in Tbilisi</span>
     </div>
   </div>
@@ -610,7 +656,7 @@ def cards(items, start=1, reveal=True):
         # for a file that is not there gives a broken-image icon; the card's
         # own gradient is a better empty state than that.
         has_shot = os.path.exists(os.path.join(ROOT, "assets", "projects", f"{slug}.jpg"))
-        img = (f'<img src="/assets/projects/{slug}.jpg?v={V}" alt="{plain} — interface design"'
+        img = (f'<img src="/assets/projects/{slug}.jpg?v={V}" alt="{plain} — {note.split('.')[0]}"'
                f' loading="lazy" width="800" height="600">' if has_shot else '')
         out.append(f'''
         <a class="wcard glass hoverable" href="/work/{slug}/" data-cur="view" data-trans="{plain}" data-tags="{tags}" style="--gf:{gf};--gt:{gt}"{rv}>
@@ -646,7 +692,11 @@ def page_home():
 
     # §4 — the strip that carries on to the left
     strip_items = ""
-    for slug, title, badge, tags, note in PROJECTS[:5]:
+    for slug in FEATURED:
+        project = next((p for p in PROJECTS if p[0] == slug), None)
+        if not project:
+            continue
+        slug, title, badge, tags, note = project
         plain = re.sub("&amp;", "and", title)
         if os.path.exists(os.path.join(ROOT, "assets", "projects", f"{slug}.jpg")):
             strip_items += (f'<a class="hs-item" href="/work/{slug}/" data-cur="view" data-trans="{plain}">'
@@ -674,8 +724,8 @@ def page_home():
         return "".join(f'<span class="w"><i>{w}</i></span> ' for w in t.split(" "))
 
     return head(
-        "Nodari Khomeriki — Product &amp; UX Designer | Fintech, SaaS, AI",
-        "Senior product and UX designer in Tbilisi, Georgia. 8+ years across fintech, SaaS, AI and mobile for Deutsche Bank, Barclays, Halyk Bank and Syniotec.",
+        "Nodari Khomeriki — Senior Product Designer | B2B SaaS, Fintech",
+        "Nodari Khomeriki, senior product &amp; UX designer in Tbilisi. 8+ years in product design: B2B SaaS at syniotec, banking UX for Halyk Bank, design systems.",
         "/", "home") + f'''
 ''' + nav("home") + f'''
 
@@ -690,13 +740,8 @@ def page_home():
        variable here rather than a crossfade between two clips. -->
   {hero_media()}
   <div class="s1-in">
-    <!-- The hero is the film, a label and two ways in. The headline and the
-         summary that used to sit here were competing with the footage for
-         the same screen; both sentences still exist in the page — one as the
-         document h1 below, one in the footer — so nothing has been dropped,
-         it has stopped being shouted. -->
-    <h1 class="sr-only">Interfaces for money, data and machines. Eight years of product and UX design across banking, industrial SaaS and AI products — for teams in Bremen, London, Almaty and Tbilisi.</h1>
-    <p class="mono eyebrow" data-rise>Product &amp; UX design — Tbilisi, working globally</p>
+    <p class="sr-only">Interfaces for money, data and machines. Eight years of product and UX design across banking, industrial SaaS and AI products — for teams in Bremen, London, Almaty and Tbilisi.</p>
+    <h1 class="mono eyebrow" data-rise>Nodari Khomeriki <span>· Senior product &amp; UX designer — Tbilisi, working globally</span></h1>
     <div class="s1-cta" data-rise=".1">
       <a class="btn btn--fill mono" href="/work/" data-mag=".28" data-trans="Work">See the work</a>
       <a class="btn mono" href="/contact/" data-mag=".28" data-trans="Contact">Start a project</a>
@@ -802,14 +847,40 @@ def page_home():
 
 
 # ================================================================ WORK
+FEATURED = ["syniotec-sam", "syniotec-ram", "syniotec-ds", "halyk-open-banking", "ioka"]
+CASE_SEO_TITLES = {
+    "syniotec-sam": "Construction SaaS UX — Syniotec SAM | Nodari Khomeriki",
+    "syniotec-ram": "Equipment Rental SaaS UX — Syniotec RAM | Nodari Khomeriki",
+    "syniotec-ds": "B2B SaaS Design System — Syniotec | Nodari Khomeriki",
+    "syniotec-sam-mobile": "Construction Field App — SAM Mobile | Nodari Khomeriki",
+    "syniotec-ram-mobile": "Rental Fleet Mobile App — RAM Mobile | Nodari Khomeriki",
+    "halyk-bank": "Deposit Opening UX — Halyk Bank Georgia | Nodari Khomeriki",
+    "halyk-onboarding": "Mobile Banking Onboarding — Halyk Bank | Nodari Khomeriki",
+    "halyk-open-banking": "Open Banking Consent UX — Halyk Bank | Nodari Khomeriki",
+    "deutsche-bank": "Financial Chart System — Deutsche Bank | Nodari Khomeriki",
+    "barclays-bank": "Charting Tool UX — Barclays | Nodari Khomeriki",
+    "seu-student": "Student Portal UX — SEU Student | Nodari Khomeriki",
+    "seu-admin": "University Registry Console — SEU | Nodari Khomeriki",
+    "ioka": "Dubai Property Portal UX — IOKA | Nodari Khomeriki",
+}
+
+
+def meta_desc(text):
+    text = html.unescape(re.sub(r"<[^>]+>", "", text)).replace("&", "and")
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= 155:
+        return text
+    return text[:155].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+
+
 def page_work():
     tally = {}
     for _, _, _, tags, _ in PROJECTS:
         for t in tags.split("|"):
             tally[t] = tally.get(t, 0) + 1
     return head(
-        "Work — Nodari Khomeriki",
-        f"{len(PROJECTS)} shipped products across fintech, SaaS, AI, mobile and e-commerce. Filter by discipline.",
+        "Product Design Case Studies — Nodari Khomeriki",
+        f"{len(PROJECTS)} case studies by Nodari Khomeriki: construction and rental SaaS, banking and open banking, data visualisation, design systems and mobile apps.",
         "/work/", "work") + nav("work") + phead(
         "Work",
         "Products,", "not pages.",
@@ -869,7 +940,7 @@ def page_lab():
             has_shot = os.path.exists(os.path.join(ROOT, "assets", "lab", f'{e["slug"]}.jpg'))
             # ?v= like every other asset: /assets is served immutable for a
             # year, so a replaced screenshot never reached a returning visitor
-            img = (f'<img src="/assets/lab/{e["slug"]}.jpg?v={V}" alt="{e["title"]} — screenshot"'
+            img = (f'<img src="/assets/lab/{e["slug"]}.jpg?v={V}" alt="{e["title"]} ({e["kind"]}) live site shown in a laptop"'
                    f' loading="lazy" width="1200" height="600">' if has_shot else '')
             shot = f'<div class="labshot">{img}</div>' 
             # eleven entries at full height was a page nobody reaches the end
@@ -896,7 +967,7 @@ def page_lab():
                 shot = f'<div class="labshot">{img}{badges}</div>'
                 badges = ''
             blocks.append(f'''
-      <article class="labcard glass" data-glass-in data-tags="{"|".join(e.get("cats", []) + (["Live business"] if e.get("business") else []))}">
+      <article class="labcard glass" id="{e["slug"]}" data-glass-in data-tags="{"|".join(e.get("cats", []) + (["Live business"] if e.get("business") else []))}">
         {shot}
         <div class="labbody">
           {badges}
@@ -921,8 +992,8 @@ def page_lab():
     n = len(LAB)
     count = "one build" if n == 1 else f"{n} builds"
     return head(
-        "AI Lab — Nodari Khomeriki",
-        "Things built with AI: interfaces, tools and experiments shipped end to end — what worked, what did not, and what it is actually made of.",
+        "AI Lab: Products Built with AI — Nodari Khomeriki",
+        f"{len(LAB)} sites, tools and games Nodari Khomeriki designed and shipped with AI (Claude Code), from live businesses to SaaS prototypes, and what each is made of.",
         "/lab/", "lab") + nav("lab") + phead(
         "AI Lab",
         "Built with AI.", "Shipped anyway.",
@@ -973,13 +1044,21 @@ def page_experience():
             det = ('<div class="xdetail"><ul>'
                    + "".join(f"<li>{b}</li>" for b in bullets) + "</ul></div>")
             toggle = '<span class="xtoggle" aria-hidden="true">+</span>'
+        case_links = {
+            "syniotec": ["syniotec-sam", "syniotec-ram", "syniotec-sam-mobile", "syniotec-ram-mobile", "syniotec-ds"],
+            "Halyk Bank Georgia": ["halyk-bank", "halyk-onboarding", "halyk-open-banking", "halyk-cards"],
+            "LTD Marketcolor": ["marketcolor"], "LTD Mult Georgia": ["mult-georgia"],
+        }.get(co, [])
+        project_by_slug = {p[0]: p[1] for p in PROJECTS}
+        role_cases = ''.join(f'<a href="/work/{s}/">{project_by_slug[s]}</a>' for s in case_links if s in project_by_slug)
+        role_cases = f'<div class="role-cases mono">{role_cases}</div>' if role_cases else ""
         cls = "xrow has-detail" if bullets else "xrow"
         rows += f'''
       <div class="{cls}"{' data-expand' if bullets else ''}>
         <div class="xhead">
           <div>
             <div class="xrole">{title}<span class="chip mono">{kind}</span></div>
-            <div class="xco mono">{co}</div>
+            <div class="xco mono">{co}</div>{role_cases}
             <div class="xmeta mono"><span>{place}</span><span>·</span><span>{live_span(dates, span)}</span></div>
           </div>
           <div class="xdate mono">{dates}{toggle}</div>
@@ -1015,8 +1094,8 @@ def page_experience():
         for l, lvl, pct in LANGUAGES)
 
     return head(
-        "Experience — Nodari Khomeriki",
-        f"Eight years of design work across syniotec, Halyk Bank Georgia, Marketcolor London and LTD YIC Amsterdam, plus {len(CERTS)} certifications.",
+        "Experience &amp; CV — Nodari Khomeriki, Senior Product Designer",
+        f"Nodari Khomeriki's experience: senior UX designer at syniotec since 2021, UX consultant for Halyk Bank Georgia, {len(CERTS)} certifications. Download the CV as PDF.",
         "/experience/", "experience") + nav("experience") + phead(
         "Experience",
         "Eight years", "of craft.",
@@ -1039,6 +1118,7 @@ def page_experience():
       <div class="stat glass" data-glass-in><div class="n"><span data-count="{len(LANGUAGES)}">0</span></div><div class="k mono">Languages</div></div>
     </div>
 
+    <h2 class="h2" data-rise>Senior product designer: roles and projects</h2>
     <div class="slab mono tick" style="margin-top:clamp(56px,9vh,110px)">Roles</div>
     <p class="lead" data-rise style="margin-bottom:clamp(24px,4vh,44px)">Open a role to see what the work actually involved.</p>
     <div class="xp">
@@ -1108,8 +1188,8 @@ def page_experience():
 # ================================================================ CONTACT
 def page_contact():
     return head(
-        "Contact — Nodari Khomeriki",
-        f"Get in touch about product design, design systems or fintech work. {EMAIL} · Tbilisi, Georgia.",
+        "Contact Nodari Khomeriki — Product Designer, Tbilisi",
+        f"Hire or contact Nodari Khomeriki, senior product &amp; UX designer in Tbilisi, Georgia. Email, phone, LinkedIn, plus the CV and portfolio as PDF.",
         "/contact/", "contact") + nav("contact") + phead(
         "Contact",
         "Let's build", "something real.",
@@ -1132,13 +1212,13 @@ def page_contact():
         <div class="v">{PHONE}</div>
         <div class="m mono">Tbilisi · GMT+4</div>
       </a>
-      <a class="ccard glass hoverable" href="https://www.linkedin.com/in/nodari-khomeriki" target="_blank" rel="noopener" data-glass-in>
+      <a class="ccard glass hoverable" href="https://www.linkedin.com/in/nodari-khomeriki" target="_blank" rel="me noopener" data-glass-in>
         <img class="cico" src="/assets/contact/linkedin.webp?v={V}" alt="" width="88" height="88" loading="lazy">
         <h4 class="mono">LinkedIn</h4>
         <div class="v">nodari-khomeriki</div>
         <div class="m mono">Roles and referrals</div>
       </a>
-      <a class="ccard glass hoverable" href="https://dribbble.com/SimpleVibes" target="_blank" rel="noopener" data-glass-in>
+      <a class="ccard glass hoverable" href="https://dribbble.com/SimpleVibes" target="_blank" rel="me noopener" data-glass-in>
         <img class="cico" src="/assets/contact/dribbble.webp?v={V}" alt="" width="88" height="88" loading="lazy">
         <h4 class="mono">Dribbble</h4>
         <div class="v">SimpleVibes</div>
@@ -1213,7 +1293,7 @@ def page_contact():
 def page_404():
     return head("Page not found — Nodari Khomeriki",
                 "That page doesn't exist. Head back to the portfolio.",
-                "/404.html", "notfound") + nav("") + '''
+                "/404.html", "notfound", noindex=True, canonical=False) + nav("") + '''
 <main class="nf">
   <div class="scrim" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,9,.80),var(--ink))" aria-hidden="true"></div>
   <div class="inner glass">
@@ -1312,7 +1392,7 @@ def page_case(idx):
     host = re.sub(r"^https?://(www\.)?", "", c["live"]).split("/")[0] if c.get("live") else None
     if c.get("live"):
         livebtn = (f'<div class="caselive" data-rise=".1">'
-                   f'<a class="btn mono" href="{c["live"]}" target="_blank" rel="noopener"'
+                   f'<a class="btn mono" href="{c["live"]}" target="_blank" rel="me noopener"'
                    f' data-mag=".26">Visit {host} &rarr;</a></div>')
 
     def nextpic():
@@ -1569,12 +1649,27 @@ def page_case(idx):
     meta = "".join(f'<div><dt class="mono">{k}</dt><dd>{v}</dd></div>' for k, v in
                    [("Role", c["role"]), ("Timeline", c["timeline"]), ("Team", c["team"])])
 
-    case_desc = re.sub("<[^>]+>|&amp;", " ", c["sub"])[:158].strip()
+    related_groups = [
+        {"syniotec-sam", "syniotec-ram", "syniotec-sam-mobile", "syniotec-ram-mobile", "syniotec-ds"},
+        {"halyk-bank", "halyk-onboarding", "halyk-open-banking", "halyk-cards"},
+        {"deutsche-bank", "barclays-bank", "veon", "barlepie"},
+        {"seu", "seu-student", "seu-admin"},
+    ]
+    related_slugs = next((group for group in related_groups if slug in group), set())
+    related = [p for p in PROJECTS if p[0] in related_slugs and p[0] != slug]
+    related_html = ''.join(f'<a href="/work/{p[0]}/">{p[1]}</a>' for p in related)
+
+    seo_title = CASE_SEO_TITLES.get(slug, f"{plain} — {badge} case study | Nodari Khomeriki")
+    seo_name = seo_title.rsplit(" | Nodari Khomeriki", 1)[0]
+    case_desc = meta_desc(c.get("seo_desc") or c["sub"])
+    case_og_path = build_case_og(slug, plain)
+    case_og = f"{SITE}/assets/og/{slug}.jpg?v={V}" if case_og_path else None
     return head(
-        f"{plain} — case study | Nodari Khomeriki",
+        seo_title,
         case_desc,
         f"/work/{slug}/", "work",
-        case_ld(slug, html.unescape(plain), html.unescape(case_desc), bool(cover_dim))) + nav("work") + f'''
+        case_ld(slug, html.unescape(seo_name), html.unescape(case_desc), bool(cover_dim)),
+        og_image=case_og, og_alt=f"{plain} case study by Nodari Khomeriki", og_type="article") + nav("work") + f'''
 <main>
 
 <section class="case-hero" id="overview">
@@ -1586,6 +1681,7 @@ def page_case(idx):
       <a href="/work/" data-trans="Work" class="is-back">&larr;<span>Work</span></a> <span>/</span>
       <span>{plain}</span>
     </div>
+    <p class="mono case-by">Case study by <a href="/experience/">Nodari Khomeriki</a> · {c["role"]}</p>
     <h1><span data-chars style="display:block">{c["headline"]}</span></h1>
     <p class="lead case-sum" data-rise=".08">{c["sub"]}</p>
     {cover}
@@ -1601,6 +1697,7 @@ def page_case(idx):
 {solution}
 {outcome}
 {gallery}
+{f'<section class="related-work pane"><div class="wrap"><h2>Related work</h2><div>{related_html}</div></div></section>' if related_html else ''}
 
 <nav class="pager" aria-label="Project navigation">
   <a class="glass hoverable prev" href="/work/{prv[0]}/" data-trans="{re.sub("&amp;", "and", prv[1])}">

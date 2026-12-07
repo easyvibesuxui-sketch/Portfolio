@@ -4197,4 +4197,13 @@ h1,h2,h3,h4,.h1,.h2,.h3,.gh1,.gh2,.gfill-h,.gpin-h,.gclients-h,.gcta-mark {
 .toolset { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,320px),1fr)); gap: var(--s4); margin-top: clamp(28px,4vh,52px); }
 .toolgrp { padding: clamp(20px,2.4vw,30px); border-radius: var(--rad); }
 .toolgrp h4 { color: var(--paper-faint); font-weight: 400; margin-bottom: 14px; }
+/* v237 · on-page SEO identity and related-work links */
+.s1 .eyebrow { font-size: clamp(13px, 1.15vw, 17px); line-height: 1.45; color: rgba(255,255,255,.82); }
+.s1 .eyebrow span { font-weight: 400; }
+.case-by { margin: 18px 0 0; color: var(--paper-faint); font-size: 13px; }
+.case-by a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.related-work > .wrap > div { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.related-work a { padding: 10px 16px; border: 1px solid var(--hair); border-radius: 999px; color: var(--paper); text-decoration: none; }
+.related-work a:hover { border-color: var(--ember); }
+
 .toolchips { display: flex; flex-wrap: wrap; gap: 8px 10px; }
