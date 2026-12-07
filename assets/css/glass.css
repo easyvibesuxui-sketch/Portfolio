@@ -4198,7 +4198,6 @@ h1,h2,h3,h4,.h1,.h2,.h3,.gh1,.gh2,.gfill-h,.gpin-h,.gclients-h,.gcta-mark {
 .toolgrp { padding: clamp(20px,2.4vw,30px); border-radius: var(--rad); }
 .toolgrp h4 { color: var(--paper-faint); font-weight: 400; margin-bottom: 14px; }
 /* v237 · on-page SEO identity and related-work links */
-.s1 .eyebrow { font-size: clamp(13px, 1.15vw, 17px); line-height: 1.45; color: rgba(255,255,255,.82); }
 .s1 .eyebrow span { font-weight: 400; }
 .case-by { margin: 18px 0 0; color: var(--paper-faint); font-size: 13px; }
 .case-by a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
