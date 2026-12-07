@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(sessionStorage.getItem('nk-seen')==='1')document.documentElement.classList.add('pre-seen')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blog — Nodari Khomeriki</title>
+<meta name="description" content="Longer notes on enterprise product design, design systems and building with AI — what was decided, why, and what it cost.">
+<meta name="theme-color" content="#EBEBEB">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.khomeriki.design/blog/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.khomeriki.design/blog/">
+<meta property="og:site_name" content="Nodari Khomeriki">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Blog — Nodari Khomeriki">
+<meta property="og:description" content="Longer notes on enterprise product design, design systems and building with AI — what was decided, why, and what it cost.">
+<meta property="og:image" content="https://www.khomeriki.design/assets/og.jpg?v=240">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nodari Khomeriki — Senior Product Designer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blog — Nodari Khomeriki">
+<meta name="twitter:description" content="Longer notes on enterprise product design, design systems and building with AI — what was decided, why, and what it cost.">
+<meta name="twitter:image" content="https://www.khomeriki.design/assets/og.jpg?v=240">
+<meta name="author" content="Nodari Khomeriki">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg?v=240" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=240">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/assets/css/glass.css?v=240">
+</head>
+
+<body data-page="blog">
+
+
+<div class="aurora" aria-hidden="true"><canvas id="fieldbg" class="fieldcv"></canvas><canvas id="nebula"></canvas><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i><i class="a5"></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="marks" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div id="cur" aria-hidden="true"></div>
+<div id="ring" aria-hidden="true"><b></b></div>
+<div id="trans" aria-hidden="true"><span></span></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/" data-trans="Home"><span class="eye eye--brand" data-eye="d" data-reach="120" style="aspect-ratio:370/480" aria-hidden="true"></span>Nodari&nbsp;<span>Khomeriki</span></a>
+    <nav class="nav-links mono" aria-label="Primary">
+      <a href="/work/" class="nav-hide" data-trans="Work"><span class="swap"><span>Work</span><span>Work</span></span></a>
+      <a href="/lab/" class="nav-hide" data-trans="AI Lab"><span class="swap"><span>AI Lab</span><span>AI Lab</span></span></a>
+      <a href="/blog/" aria-current="page" class="nav-hide" data-trans="Blog"><span class="swap"><span>Blog</span><span>Blog</span></span></a>
+      <a href="/experience/" class="nav-hide" data-trans="Experience"><span class="swap"><span>Experience</span><span>Experience</span></span></a>
+      <a href="/contact/" class="nav-cta mono nav-hide" data-mag=".25" data-trans="Contact">Let's create</a>
+      <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+    </nav>
+  </div>
+</header>
+
+<div id="menu" aria-hidden="true">
+  <div class="mlinks">
+    <a href="/" data-trans="Home">Home</a>
+    <a href="/work/" data-trans="Work">Work</a>
+    <a href="/lab/" data-trans="AI Lab">AI Lab</a>
+    <a href="/blog/" aria-current="page" data-trans="Blog">Blog</a>
+    <a href="/experience/" data-trans="Experience">Experience</a>
+    <a href="/contact/" data-trans="Contact">Contact</a>
+  </div>
+  <div class="mfoot mono">
+    <span>contact@khomeriki.design</span>
+    <span>Tbilisi, Georgia</span>
+  </div>
+</div>
+
+<section class="phead">
+  <span class="eye eye--phead" data-eye="p1" data-reach="320" style="aspect-ratio:430/480" aria-hidden="true"></span>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="crumb mono"><a href="/" data-trans="Home" class="is-back">&larr;<span>Home</span></a> <span>/</span> <span>Blog</span></div>
+    <h1>
+      <span data-chars style="display:block">The reasoning,</span>
+      <span data-chars style="display:block" class="em">written down.</span>
+    </h1>
+    <p class="lead" data-rise=".1">Longer notes on enterprise product design, design systems and building with AI — what was decided, why, and what it cost.</p>
+  </div>
+</section>
+
+<main>
+<section class="pane bindex">
+  <div class="wrap">
+    <div class="bempty">
+      <div class="bempty-eye" aria-hidden="true"><span class="eye eye--bempty" data-eye="b" data-reach="200" style="aspect-ratio:644/480" aria-hidden="true"></span></div>
+      <div>
+        <h2>Nothing published yet</h2>
+        <p class="bempty-lede">The first articles are being written.</p>
+        <p>Until then, the case studies hold the detailed work: the problem, the decisions and what shipped.</p>
+        <div class="bempty-actions">
+          <a class="btn btn--fill mono" href="/work/" data-trans="Work">See the work</a>
+          <a class="btn ghost mono" href="/lab/" data-trans="AI Lab">AI Lab</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pane cta">
+  <div class="wrap">
+    <div class="slab mono tick" style="justify-content:center">Contact</div>
+    <a class="big" href="/contact/" data-cur="write" data-trans="Contact">Let's build<br><em>something real.</em></a>
+    <div style="margin-top:44px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap" data-rise=".1">
+      <a class="btn mono" href="/contact/" data-mag=".25" data-trans="Contact">Start a project</a>
+      <a class="btn ghost mono" href="mailto:contact@khomeriki.design">contact@khomeriki.design</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="peek-row" aria-hidden="true"><span class="eye pk pk--1" data-eye="d" data-reach="160" style="aspect-ratio:370/480" aria-hidden="true"></span><span class="eye pk pk--2" data-eye="c" style="aspect-ratio:425/480" aria-hidden="true"></span><span class="eye pk pk--3" data-eye="p1" data-reach="260" style="aspect-ratio:430/480" aria-hidden="true"></span><span class="eye pk pk--4" data-eye="b" style="aspect-ratio:644/480" aria-hidden="true"></span></div>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h2 class="mono">Navigate</h2>
+        <ul class="mono">
+          <li><a href="/">Home</a></li>
+          <li><a href="/work/">Work</a></li>
+          <li><a href="/lab/">AI Lab</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/experience/">Experience</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="mono">Enquiry</h2>
+        <ul class="mono">
+          <li><a href="mailto:contact@khomeriki.design">contact@khomeriki.design</a></li>
+          <li><a href="tel:+99599460466">+995 99 460466</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="mono">Elsewhere</h2>
+        <ul class="mono">
+          <li><a href="https://www.linkedin.com/in/nodari-khomeriki" target="_blank" rel="me noopener">LinkedIn</a></li>
+          <li><a href="https://dribbble.com/SimpleVibes" target="_blank" rel="me noopener">Dribbble</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="mono">Based in</h2>
+        <ul class="mono"><li>Tbilisi, Georgia</li><li>Working globally</li><li>Open to work</li></ul>
+      </div>
+    </div>
+    <div class="fmark" aria-hidden="true">NK</div>
+    <div class="fbar mono">
+      <span>© 2026 Nodari Khomeriki · <span lang="ka">ნოდარი ხომერიკი</span></span>
+      <span>Designed &amp; built in Tbilisi</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/gsap.min.js"></script>
+<script src="/assets/js/ScrollTrigger.min.js"></script>
+<script src="/assets/js/lenis.min.js"></script>
+<script src="/assets/js/glass.js?v=240"></script>
+<script src="/assets/js/eyes.js?v=240" defer></script>
+<script src="/assets/js/nebula.js?v=240" defer></script>
+<script src="/assets/js/peek.js?v=240" defer></script>
+</body>
+</html>

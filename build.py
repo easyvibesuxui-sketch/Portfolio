@@ -13,9 +13,10 @@ import os, json, re, shutil, struct, sys, glob, html
 from cases import CASES
 from cv import ROLES as CV_ROLES, EDUCATION, CERTS, LANGUAGES, TOOLS
 from lab import LAB
+from blog import published_posts as blog_published_posts, show_drafts as blog_show_drafts
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-V = "239"                       # cache-buster for css/js
+V = "240"                       # cache-buster for css/js
 
 SITE = "https://www.khomeriki.design"   # apex 307s to www, so www is canonical
 EMAIL = "contact@khomeriki.design"
@@ -28,6 +29,7 @@ PORTFOLIO_URL = "/assets/cv/Nodari_Khomeriki_Portfolio.pdf"
 NAV = [
     ("work",       "/work/",       "Work"),
     ("lab",        "/lab/",        "AI Lab"),
+    ("blog",       "/blog/",       "Blog"),
     ("experience", "/experience/", "Experience"),
     ("contact",    "/contact/",    "Contact"),
 ]
@@ -568,6 +570,7 @@ def footer(peek=True):
           <li><a href="/">Home</a></li>
           <li><a href="/work/">Work</a></li>
           <li><a href="/lab/">AI Lab</a></li>
+          <li><a href="/blog/">Blog</a></li>
           <li><a href="/experience/">Experience</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
@@ -626,7 +629,7 @@ def cta(title="Let's build<br><em>something real.</em>"):
 '''
 
 
-PHEAD_EYE = {"Work": "c", "AI Lab": "b", "Experience": "p1", "Contact": "d"}
+PHEAD_EYE = {"Work": "c", "AI Lab": "b", "Blog": "p1", "Experience": "p1", "Contact": "d"}
 
 
 def phead(eyebrow, line1, line2, lead, crumb="Home"):
@@ -1015,6 +1018,313 @@ def page_lab():
 ''' + cta("Want one<br><em>of these built?</em>") + '''
 </main>
 ''' + footer()
+
+
+# ---------------------------------------------------------------- blog
+BLOG_LEDE = ("Longer notes on enterprise product design, design systems and building "
+             "with AI — what was decided, why, and what it cost.")
+BLOG_FEED = "/blog/feed.xml"
+# Pages that are built but must stay out of sitemap.xml (drafts, empty index).
+SITEMAP_SKIP = set()
+
+
+def blog_posts():
+    """Posts that get pages in this build: published ones, plus drafts when
+    previewing with BLOG_DRAFTS=1."""
+    return blog_published_posts(include_drafts=blog_show_drafts())
+
+
+def blog_tags(tags):
+    return "".join(f'<span class="wtag">{html.escape(t)}</span>' for t in tags)
+
+
+def reading_time(body):
+    text = html.unescape(re.sub(r"<[^>]+>", " ", body or ""))
+    words = len(re.findall(r"[\w’'-]+", text))
+    return f"{max(1, round(words / 220))} min read"
+
+
+def blog_date(post):
+    import datetime
+    d = datetime.date.fromisoformat(post["date"])
+    return f"{d:%b} {d.day}, {d.year}"
+
+
+def blog_abs(url):
+    return url if url.startswith("http") else SITE + url
+
+
+def blog_head_links(posts):
+    """RSS autodiscovery, only once there is something in the feed."""
+    if not any(not p.get("draft") for p in posts):
+        return ""
+    return (f'<link rel="alternate" type="application/rss+xml" '
+            f'title="Nodari Khomeriki — Blog" href="{BLOG_FEED}">\n')
+
+
+def blog_prose(body):
+    """Author HTML → reading-column HTML. Code blocks and tables scroll on
+    their own (never the page) and can be reached with the keyboard."""
+    body = re.sub(r"<pre(?![^>]*tabindex)", '<pre tabindex="0"', body)
+    return re.sub(r"(<table\b.*?</table>)",
+                  r'<div class="btable" role="region" tabindex="0" aria-label="Table">\1</div>',
+                  body, flags=re.S)
+
+
+def blog_row(post):
+    slug = html.escape(post["slug"], quote=True)
+    cover = ""
+    if post.get("cover"):
+        cover = (f'<img src="{html.escape(post["cover"], quote=True)}?v={V}" '
+                 f'alt="{html.escape(post.get("cover_alt", ""), quote=True)}" '
+                 f'loading="lazy" width="800" height="600">')
+    draft = '<span class="bdraft">Draft</span>' if post.get("draft") else ""
+    return f'''      <li class="bpost">
+        <a class="bpost-a" href="/blog/{slug}/" data-trans="Blog">
+          <span class="bpost-meta mono">{draft}<time datetime="{post["date"]}">{blog_date(post)}</time><span>{reading_time(post["body"])}</span></span>
+          <span class="bpost-copy"><span class="bpost-title">{html.escape(post["title"])}</span><span class="bpost-dek">{html.escape(post["description"])}</span><span class="wtags mono">{blog_tags(post.get("tags", []))}</span></span>
+          <span class="bpost-cover">{cover}</span>
+        </a>
+      </li>'''
+
+
+def page_blog():
+    posts = blog_posts()
+    if posts:
+        n = len(posts)
+        body = f'''<section class="pane bindex" aria-labelledby="bindex-h">
+  <div class="wrap">
+    <h2 class="slab mono tick" id="bindex-h">{n} article{"s" if n != 1 else ""}</h2>
+    <ul class="blist" role="list">
+{chr(10).join(blog_row(p) for p in posts)}
+    </ul>
+  </div>
+</section>'''
+    else:
+        body = f'''<section class="pane bindex">
+  <div class="wrap">
+    <div class="bempty">
+      <div class="bempty-eye" aria-hidden="true">{eye("b", "eye--bempty", 200)}</div>
+      <div>
+        <h2>Nothing published yet</h2>
+        <p class="bempty-lede">The first articles are being written.</p>
+        <p>Until then, the case studies hold the detailed work: the problem, the decisions and what shipped.</p>
+        <div class="bempty-actions">
+          <a class="btn btn--fill mono" href="/work/" data-trans="Work">See the work</a>
+          <a class="btn ghost mono" href="/lab/" data-trans="AI Lab">AI Lab</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>'''
+    public = [p for p in posts if not p.get("draft")]
+    if not public:
+        SITEMAP_SKIP.add("blog/index.html")
+    return head(
+        "Blog — Nodari Khomeriki",
+        meta_desc(BLOG_LEDE),
+        "/blog/", "blog", blog_head_links(posts),
+        noindex=not public) + nav("blog") + phead(
+        "Blog", "The reasoning,", "written down.", BLOG_LEDE
+    ) + f'''
+<main>
+{body}
+''' + cta() + '''
+</main>
+''' + footer()
+
+
+def blog_post_ld(post):
+    url = f'{SITE}/blog/{post["slug"]}/'
+    posting = {
+        "@type": "BlogPosting",
+        "@id": url + "#article",
+        "mainEntityOfPage": url,
+        "url": url,
+        "headline": post["title"],
+        "description": post["description"],
+        "datePublished": post["date"],
+        "dateModified": post.get("updated") or post["date"],
+        "author": {"@type": "Person", "@id": SITE + "/#person", "name": "Nodari Khomeriki", "url": SITE + "/"},
+        "publisher": {"@id": SITE + "/#person"},
+        "isPartOf": {"@id": SITE + "/#website"},
+        "keywords": ", ".join(post.get("tags", [])),
+        "wordCount": len(re.findall(r"[\w’'-]+", html.unescape(re.sub(r"<[^>]+>", " ", post["body"])))),
+        "inLanguage": "en",
+    }
+    if post.get("cover"):
+        posting["image"] = blog_abs(post["cover"])
+    crumbs = {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "/blog/"},
+            {"@type": "ListItem", "position": 3, "name": post["title"], "item": url},
+        ],
+    }
+    data = {"@context": "https://schema.org", "@graph": [posting, crumbs]}
+    return ('<script type="application/ld+json">'
+            + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+            + '</script>\n')
+
+
+def page_blog_post(post):
+    posts = blog_posts()
+    i = posts.index(post)
+    title = html.escape(post["title"])
+    tags = post.get("tags", [])
+    kicker = html.escape(post.get("kicker") or (tags[0] if tags else "Article"))
+
+    cover = ""
+    if post.get("cover"):
+        cap = (f'<figcaption>{html.escape(post["caption"])}</figcaption>'
+               if post.get("caption") else "")
+        cover = f'''
+  <figure class="bcover">
+    <img src="{html.escape(post["cover"], quote=True)}?v={V}" alt="{html.escape(post.get("cover_alt", ""), quote=True)}" width="1600" height="900" fetchpriority="high">
+    {cap}
+  </figure>'''
+
+    by_slug = {p[0]: p for p in PROJECTS}
+    rel = [by_slug[s] for s in post.get("related", []) if s in by_slug and s in CASES][:3]
+    related = ""
+    if rel:
+        related = f'''
+<section class="pane brel" aria-labelledby="brel-h">
+  <div class="wrap">
+    <h2 class="slab mono tick" id="brel-h">Related case studies</h2>
+    <div class="wgrid">
+{cards(rel, reveal=False)}
+    </div>
+  </div>
+</section>'''
+
+    def pager_link(p, cls, label):
+        return (f'<a class="glass hoverable {cls}" href="/blog/{p["slug"]}/" data-trans="Blog">'
+                f'<span class="k mono">{label}</span><span class="t">{html.escape(p["title"])}</span></a>')
+    older = pager_link(posts[i + 1], "prev", "&larr; Older") if i + 1 < len(posts) else '<span class="pager-empty" aria-hidden="true"></span>'
+    newer = pager_link(posts[i - 1], "next", "Newer &rarr;") if i > 0 else '<span class="pager-empty" aria-hidden="true"></span>'
+    n = len(posts)
+
+    draft = ('<p class="bdraft-note mono" role="note">Draft preview — not published, '
+             'not in the sitemap or feed.</p>') if post.get("draft") else ""
+    if post.get("draft"):
+        SITEMAP_SKIP.add(f'blog/{post["slug"]}/index.html')
+
+    og = blog_abs(post["cover"]) + f"?v={V}" if post.get("cover") else None
+    return head(
+        f"{title} — Nodari Khomeriki",
+        html.escape(meta_desc(post["description"]), quote=True),
+        f'/blog/{post["slug"]}/', "blog",
+        blog_post_ld(post) + blog_head_links(posts)
+        + f'<meta property="article:published_time" content="{post["date"]}">\n'
+        + f'<meta property="article:author" content="{SITE}/">\n',
+        og_image=og, og_alt=html.escape(post.get("cover_alt") or post["title"], quote=True),
+        og_type="article", noindex=bool(post.get("draft"))) + nav("blog") + f'''
+<main>
+<article class="barticle" lang="en">
+  <header class="bhero">
+    <div class="wrap">
+      <div class="crumb mono">
+        <a href="/" data-trans="Home">Home</a> <span>/</span>
+        <a href="/blog/" data-trans="Blog" class="is-back">&larr;<span>Blog</span></a> <span>/</span>
+        <span aria-current="page">{title}</span>
+      </div>
+      {draft}
+      <p class="bkicker mono tick">{kicker}</p>
+      <h1 class="bh1">{title}</h1>
+      <p class="bdek">{html.escape(post["description"])}</p>
+      <p class="bmeta mono"><span class="bmeta-author">Nodari Khomeriki</span><span aria-hidden="true">·</span><time datetime="{post["date"]}">{blog_date(post)}</time><span aria-hidden="true">·</span><span>{reading_time(post["body"])}</span></p>
+    </div>
+  </header>{cover}
+  <div class="bbody">
+    <div class="wrap">
+      <div class="bprose">
+{blog_prose(post["body"])}
+      </div>
+      {f'<div class="btags wtags mono">{blog_tags(tags)}</div>' if tags else ""}
+      <section class="bauthor" aria-labelledby="bauthor-h">
+        <div class="bauthor-eye" aria-hidden="true">{eye("c", "eye--bauthor", 120)}</div>
+        <div>
+          <h2 id="bauthor-h">Nodari Khomeriki</h2>
+          <p>Senior product and UX designer in Tbilisi, Georgia: B2B SaaS, fintech and design systems.</p>
+          <div class="bauthor-links mono">
+            <a href="/experience/" data-trans="Experience">Experience</a>
+            <a href="https://www.linkedin.com/in/nodari-khomeriki" target="_blank" rel="me noopener">LinkedIn</a>
+            <a href="/contact/" data-trans="Contact">Contact</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</article>
+{related}
+
+<nav class="pager bpager" aria-label="Article navigation">
+  {older}
+  <a class="pager-up mono" href="/blog/" data-trans="Blog">All {n} article{"s" if n != 1 else ""}</a>
+  {newer}
+</nav>
+''' + cta() + '''
+</main>
+''' + footer()
+
+
+def write_blog_feed():
+    """RSS 2.0 of the published posts (never drafts), newest first."""
+    import datetime
+    from email.utils import format_datetime
+    from xml.sax.saxutils import escape
+    posts = blog_published_posts()
+    items = []
+    for p in posts:
+        when = datetime.datetime.combine(datetime.date.fromisoformat(p["date"]),
+                                         datetime.time(9), tzinfo=datetime.timezone.utc)
+        link = f'{SITE}/blog/{p["slug"]}/'
+        cats = "".join(f"<category>{escape(t)}</category>" for t in p.get("tags", []))
+        items.append(f'''    <item>
+      <title>{escape(p["title"])}</title>
+      <link>{link}</link>
+      <guid isPermaLink="true">{link}</guid>
+      <description>{escape(p["description"])}</description>
+      <pubDate>{format_datetime(when)}</pubDate>
+      <author>{EMAIL} (Nodari Khomeriki)</author>{cats}
+    </item>''')
+    last = ""
+    if posts:
+        when = datetime.datetime.combine(datetime.date.fromisoformat(posts[0]["date"]),
+                                         datetime.time(9), tzinfo=datetime.timezone.utc)
+        last = f"\n    <lastBuildDate>{format_datetime(when)}</lastBuildDate>"
+    feed = f'''<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Nodari Khomeriki — Blog</title>
+    <link>{SITE}/blog/</link>
+    <atom:link href="{SITE}{BLOG_FEED}" rel="self" type="application/rss+xml"/>
+    <description>{escape(BLOG_LEDE)}</description>
+    <language>en</language>{last}
+{chr(10).join(items)}
+  </channel>
+</rss>
+'''
+    path = os.path.join(ROOT, BLOG_FEED.lstrip("/"))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(feed)
+    print(f"  {BLOG_FEED.lstrip('/'):26} {len(posts):>7} items")
+
+
+def prune_blog_dirs(keep):
+    """Delete /blog/<slug>/ folders that no longer belong to the build
+    (a post renamed, unpublished, or a draft from an earlier preview)."""
+    base = os.path.join(ROOT, "blog")
+    if not os.path.isdir(base):
+        return
+    for name in os.listdir(base):
+        full = os.path.join(base, name)
+        if os.path.isdir(full) and name not in keep:
+            shutil.rmtree(full)
+            print(f"  removed stale blog/{name}/")
 
 
 # ================================================================ EXPERIENCE
@@ -1719,6 +2029,7 @@ PAGES = {
     "index.html":            page_home,
     "work/index.html":       page_work,
     "lab/index.html":        page_lab,
+    "blog/index.html":       page_blog,
     "experience/index.html": page_experience,
     "contact/index.html":    page_contact,
     "404.html":              page_404,
@@ -1728,7 +2039,7 @@ def write_sitemap():
     """sitemap.xml + robots.txt, generated so they can never miss a page."""
     urls = []
     for path in PAGES:
-        if path == "404.html":
+        if path == "404.html" or path in SITEMAP_SKIP:
             continue
         urls.append(SITE + "/" + path[:-len("index.html")])
     body = "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)
@@ -1744,6 +2055,10 @@ def main():
     for i, (slug, *_rest) in enumerate(PROJECTS):
         if slug in CASES:
             PAGES[f"work/{slug}/index.html"] = (lambda i=i: page_case(i))
+    posts = blog_posts()
+    for post in posts:
+        PAGES[f'blog/{post["slug"]}/index.html'] = (lambda post=post: page_blog_post(post))
+    prune_blog_dirs({p["slug"] for p in posts})
 
     for path, fn in PAGES.items():
         full = os.path.join(ROOT, path)
@@ -1753,6 +2068,7 @@ def main():
             f.write(html)
         print(f"  {path:26} {len(html):>7,} bytes")
     write_sitemap()
+    write_blog_feed()
     print(f"\n{len(PAGES)} pages · {len(PROJECTS)} projects · {len(CASES)} case studies · assets v{V}")
 
 if __name__ == "__main__":

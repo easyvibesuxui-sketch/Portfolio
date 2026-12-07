@@ -24,6 +24,7 @@ A hand-rolled **static site**. No framework, no bundler, no npm. Python generate
 build.py        generator: NAV, PROJECTS list, SERVICES, page_* functions, PAGES map, V (cache-buster)
 cases.py        CASES — long-form case study per project slug
 lab.py          LAB — AI Lab entries (sorted by `added`, newest first)
+blog.py         POSTS — blog articles for /blog/ (newest first; `draft=True` never ships)
 cv.py           ROLES, EDUCATION, CERTS, LANGUAGES for /experience
 assets/css/glass.css   all styles (light-theme overrides near the end, ~line 2650)
 assets/js/      glass.js (main), eyes.js (hero gaze), peek.js (small eyes around the site),
@@ -42,6 +43,8 @@ _headers        legacy (Netlify-style), not used by Vercel
 ```bash
 python3 build.py                 # regenerate every page; prints page/byte counts
 python3 -m http.server 8000      # preview locally at http://localhost:8000
+BLOG_DRAFTS=1 python3 build.py   # preview build incl. draft posts (noindex) — never commit it
+python3 -m unittest tests.test_blog_build   # blog build checks
 ```
 
 `build.py` itself needs `Pillow` and `numpy` (`pip install Pillow numpy`). Without them it runs without errors but writes different cover markup for some case studies, so run `git status` after a build and check that no unexpected `work/*/index.html` changed.
@@ -51,6 +54,7 @@ Tools need `numpy`, `opencv-python`, `Pillow`, and `ffmpeg` for the video grader
 ## Common tasks
 
 - **Add/edit a project card:** `PROJECTS` in `build.py`. Its case study lives in `CASES[slug]` in `cases.py`.
+- **Add a blog post:** add a dict to `POSTS` in `blog.py` (fields in its docstring), body is simple HTML, cover in `assets/blog/`. `python3 build.py` writes `/blog/`, `/blog/<slug>/`, `blog/feed.xml` and the sitemap entries.
 - **Add an AI Lab entry:** copy a block in `lab.py`, add `assets/lab/<slug>.jpg`. Lab cards show a **real screenshot of the project's live site set into the laptop mockup** (1200×600 JPG): `tools/lab_mockup/shoot.mjs` then `compose.py` (see its docstring). Bump `V` when replacing an image.
 - **Rename/move a page:** add a permanent redirect in `vercel.json`, don't break old URLs.
 - **New page:** add a `page_*` function and register it in `PAGES`.

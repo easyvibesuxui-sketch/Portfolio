@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Nodari Khomeriki — Blog</title>
+    <link>https://www.khomeriki.design/blog/</link>
+    <atom:link href="https://www.khomeriki.design/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Longer notes on enterprise product design, design systems and building with AI — what was decided, why, and what it cost.</description>
+    <language>en</language>
+
+  </channel>
+</rss>
