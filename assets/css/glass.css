@@ -757,7 +757,7 @@ a.glass:hover::before, .glass.hoverable:hover::before,
 .reveal-foot { position: relative; z-index: 1; }
 .foot { position: relative; background: var(--ink-2); padding: clamp(48px,7vh,84px) var(--gut) calc(var(--pad)*.9); }
 .fgrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: clamp(24px,3.4vw,52px); }
-.fgrid h4 { color: var(--paper-faint); font-weight: 400; margin-bottom: var(--s4); }
+.fgrid h4, .fgrid h2 { color: var(--paper-faint); font-weight: 400; margin-bottom: var(--s4); }
 .fgrid ul { list-style: none; display: grid; gap: 10px; }
 .fgrid a { position: relative; display: inline-block; min-height: 24px; }
 .fgrid a::after { content:''; position:absolute; left:0; bottom:-2px; width:100%; height:1px; background: var(--ember);
@@ -884,7 +884,7 @@ a.glass:hover::before, .glass.hoverable:hover::before,
 .ccards { display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
           gap: var(--s4); margin-top: clamp(32px,5vh,56px); }
 .ccard { padding: clamp(20px,2.4vw,32px); border-radius: var(--rad); display: block; }
-.ccard h4 { color: var(--paper-faint); font-weight: 400; margin-bottom: 12px; }
+.ccard h4, .ccard h2 { color: var(--paper-faint); font-weight: 400; margin-bottom: 12px; }
 .ccard .v { font-weight: 600; font-size: clamp(1rem,1.5vw,1.25rem); letter-spacing: -.02em;
             word-break: break-word; }
 .ccard .m { margin-top: 8px; color: var(--paper-faint); }
@@ -2765,7 +2765,7 @@ h1,h2,h3,h4,.h1,.h2,.h3,.gh1,.gh2,.gfill-h,.gpin-h,.gclients-h,.gcta-mark {
 /* inner pages inherit the same ground */
 .phead, .csec, .foot, .pane, .nf { background: transparent; }
 .foot { background: var(--dark); color: #fff; }
-.foot a, .foot h4 { color: rgba(255,255,255,.72); }
+.foot a, .foot h4, .foot h2 { color: rgba(255,255,255,.72); }
 .foot a:hover { color: #fff; }
 .fmark { color: rgba(255,255,255,.06); }
 .shot.is-browser, .cover, .gal figure, .labshot { background: #e2e2e2; }
@@ -4001,8 +4001,8 @@ h1,h2,h3,h4,.h1,.h2,.h3,.gh1,.gh2,.gfill-h,.gpin-h,.gclients-h,.gcta-mark {
   --paper-faint: rgba(255,255,255,.66);
   --ember-ink: #ff4d8a;          /* 5.2:1 on #212121 */
 }
-.foot, .foot a, .foot li, .foot h4 { color: var(--paper-mute); }
-.foot h4, .fbar, .fbar span { color: var(--paper-faint); }
+.foot, .foot a, .foot li, .foot h4, .foot h2 { color: var(--paper-mute); }
+.foot h4, .foot h2, .fbar, .fbar span { color: var(--paper-faint); }
 .foot a:hover { color: #fff; }
 .fmark { color: rgba(255,255,255,.06); }
 .s6--dark .snum { color: var(--ember-ink); }

@@ -15,7 +15,7 @@ from cv import ROLES as CV_ROLES, EDUCATION, CERTS, LANGUAGES, TOOLS
 from lab import LAB
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-V = "238"                       # cache-buster for css/js
+V = "239"                       # cache-buster for css/js
 
 SITE = "https://www.khomeriki.design"   # apex 307s to www, so www is canonical
 EMAIL = "contact@khomeriki.design"
@@ -563,7 +563,7 @@ def footer(peek=True):
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <h4 class="mono">Navigate</h4>
+        <h2 class="mono">Navigate</h2>
         <ul class="mono">
           <li><a href="/">Home</a></li>
           <li><a href="/work/">Work</a></li>
@@ -573,21 +573,21 @@ def footer(peek=True):
         </ul>
       </div>
       <div>
-        <h4 class="mono">Enquiry</h4>
+        <h2 class="mono">Enquiry</h2>
         <ul class="mono">
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
           <li><a href="tel:{PHONE_HREF}">{PHONE}</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="mono">Elsewhere</h4>
+        <h2 class="mono">Elsewhere</h2>
         <ul class="mono">
           <li><a href="https://www.linkedin.com/in/nodari-khomeriki" target="_blank" rel="me noopener">LinkedIn</a></li>
           <li><a href="https://dribbble.com/SimpleVibes" target="_blank" rel="me noopener">Dribbble</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="mono">Based in</h4>
+        <h2 class="mono">Based in</h2>
         <ul class="mono"><li>Tbilisi, Georgia</li><li>Working globally</li><li>Open to work</li></ul>
       </div>
     </div>
@@ -1203,31 +1203,31 @@ def page_contact():
     <div class="ccards">
       <a class="ccard glass hoverable" href="mailto:{EMAIL}" data-glass-in>
         <img class="cico" src="/assets/contact/email.webp?v={V}" alt="" width="88" height="88" loading="lazy">
-        <h4 class="mono">Email</h4>
+        <h2 class="mono">Email</h2>
         <div class="v">{EMAIL.replace("@", "@<wbr>")}</div>
         <div class="m mono">Best for project enquiries</div>
       </a>
       <a class="ccard glass hoverable" href="tel:{PHONE_HREF}" data-glass-in>
         <img class="cico" src="/assets/contact/phone.webp?v={V}" alt="" width="88" height="88" loading="lazy">
-        <h4 class="mono">Phone</h4>
+        <h2 class="mono">Phone</h2>
         <div class="v">{PHONE}</div>
         <div class="m mono">Tbilisi · GMT+4</div>
       </a>
       <a class="ccard glass hoverable" href="https://www.linkedin.com/in/nodari-khomeriki" target="_blank" rel="me noopener" data-glass-in>
         <img class="cico" src="/assets/contact/linkedin.webp?v={V}" alt="" width="88" height="88" loading="lazy">
-        <h4 class="mono">LinkedIn</h4>
+        <h2 class="mono">LinkedIn</h2>
         <div class="v">nodari-khomeriki</div>
         <div class="m mono">Roles and referrals</div>
       </a>
       <a class="ccard glass hoverable" href="https://dribbble.com/SimpleVibes" target="_blank" rel="me noopener" data-glass-in>
         <img class="cico" src="/assets/contact/dribbble.webp?v={V}" alt="" width="88" height="88" loading="lazy">
-        <h4 class="mono">Dribbble</h4>
+        <h2 class="mono">Dribbble</h2>
         <div class="v">SimpleVibes</div>
         <div class="m mono">Explorations and shots</div>
       </a>
       <div class="ccard glass hoverable ccard--docs" data-glass-in>
         <img class="cico" src="/assets/contact/cv.webp?v={V}" alt="" width="88" height="88" loading="lazy">
-        <h4 class="mono">CV &amp; portfolio</h4>
+        <h2 class="mono">CV &amp; portfolio</h2>
         <div class="v"><a href="{CV_URL}" download="Nodari_Khomeriki_Senior_Product_Designer_CV.pdf">CV · PDF</a></div>
         <div class="v"><a href="{PORTFOLIO_URL}" download="Nodari_Khomeriki_Portfolio.pdf">Portfolio · PDF</a></div>
         <div class="m mono">For recruiters and hiring teams</div>
