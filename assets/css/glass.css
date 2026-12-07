@@ -4199,6 +4199,8 @@ h1,h2,h3,h4,.h1,.h2,.h3,.gh1,.gh2,.gfill-h,.gpin-h,.gclients-h,.gcta-mark {
 .toolgrp h4 { color: var(--paper-faint); font-weight: 400; margin-bottom: 14px; }
 /* v237 · on-page SEO identity and related-work links */
 .s1 .eyebrow span { font-weight: 400; }
+/* the name made the line long enough to run under the right-hand creature */
+.s1 h1.eyebrow { max-width: 480px; margin-left: auto; margin-right: auto; text-wrap: balance; }
 .case-by { margin: 18px 0 0; color: var(--paper-faint); font-size: 13px; }
 .case-by a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .related-work > .wrap > div { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
