@@ -85,6 +85,17 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "khomeriki.design"
+        }
+      ],
+      "destination": "https://www.khomeriki.design/:path*",
+      "permanent": true
+    },
+    {
       "source": "/craft",
       "destination": "/lab/",
       "permanent": true

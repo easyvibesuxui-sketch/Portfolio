@@ -1,0 +1,102 @@
+# Nodari Khomeriki — khomeriki.design
+
+> Senior product and UX designer in Tbilisi, Georgia: B2B SaaS, fintech and design systems. Portfolio of case studies, an AI Lab of products he designed and built with AI, and a design blog.
+
+- Name: Nodari Khomeriki (ნოდარი ხომერიკი). Role: Senior Product Designer, currently at syniotec.
+- Based in Tbilisi, Georgia. Languages: Georgian, English, Russian, German.
+- Contact: contact@khomeriki.design · https://www.khomeriki.design/contact/
+- LinkedIn: https://www.linkedin.com/in/nodari-khomeriki-401151b2/ · Dribbble: https://dribbble.com/SimpleVibes
+- CV (PDF): https://www.khomeriki.design/assets/cv/Nodari_Khomeriki_Senior_Product_Designer_CV.pdf
+
+## Services
+
+- Product & UX design: Discovery, flows, prototypes and the research to justify them. End-to-end ownership from problem to release.
+- Design systems: Token architecture, component libraries and the documentation that keeps a team consistent as it grows.
+- Fintech & data visualisation: Dashboards, reporting and trading-grade density. Making high-stakes numbers readable at a glance.
+- AI product interfaces: Interaction patterns for models that are probabilistic — trust, transparency, correction and graceful failure.
+- Mobile & web apps: iOS, Android and responsive web experiences built to survive real usage, not just the case study.
+- Web & brand: Marketing sites and the visual layer around a product — card families, campaign pages — specified so engineering builds them as designed.
+
+## Case studies
+
+- [IOKA](https://www.khomeriki.design/work/ioka/): Real estate. Dubai property portal. Off-plan, resale and rental in one search.
+- [SEU](https://www.khomeriki.design/work/seu/): Education. Georgian National University. Institutional site across faculties, admissions and research.
+- [SEU · Student](https://www.khomeriki.design/work/seu-student/): EdTech. Student portal. Registration, credits, library and surveys behind one login.
+- [SEU · Registry](https://www.khomeriki.design/work/seu-admin/): EdTech. Staff console. One student record, thirty departments editing it.
+- [Syniotec · SAM](https://www.khomeriki.design/work/syniotec-sam/): SaaS. Platform for construction companies. Equipment and people planned as one crew.
+- [Syniotec · RAM](https://www.khomeriki.design/work/syniotec-ram/): SaaS. Platform for rental companies. Planning board, overuse alerts and AI-read handovers.
+- [Syniotec · SAM Mobile](https://www.khomeriki.design/work/syniotec-sam-mobile/): Field app. Smart Asset Manager on site. Shifts, transport, workshop and equipment.
+- [Syniotec · RAM Mobile](https://www.khomeriki.design/work/syniotec-ram-mobile/): Field app. Rental Asset Manager on site. Fleet, contracts, tasks and handover in four tabs.
+- [Syniotec · Design System](https://www.khomeriki.design/work/syniotec-ds/): Design system. The Figma library behind SAM. 42 pages of foundations, components and page layouts.
+- [Halyk Bank Georgia](https://www.khomeriki.design/work/halyk-bank/): Fintech. Internet bank. The deposit-opening flow, rebuilt around the choice rather than the form.
+- [Halyk · Onboarding](https://www.khomeriki.design/work/halyk-onboarding/): Fintech. Mobile app registration. Three fields, two state lookups and seven ways it can end.
+- [Halyk · Open Banking](https://www.khomeriki.design/work/halyk-open-banking/): Fintech. Consent portal for inter-bank access. Permission by scope, account and currency.
+- [Halyk · Cards](https://www.khomeriki.design/work/halyk-cards/): Brand. Card family for Halyk Bank Georgia. Credit, debit, gold, platinum and business.
+- [VEON](https://www.khomeriki.design/work/veon/): Data viz. Chart and table set for a seven-market telecom group. Four themes, one geometry.
+- [Deutsche Bank](https://www.khomeriki.design/work/deutsche-bank/): Data viz. One chart grammar for analysts reading forty a day.
+- [Barclays](https://www.khomeriki.design/work/barclays-bank/): Data viz. Charting tool for bank employees. Publishable output without a designer in the loop.
+- [Neuro Pilot](https://www.khomeriki.design/work/neuro-pilot/): Health. Georgian-language mental wellbeing app. Psychoeducation, self-assessment and guided practice.
+- [Chat Bar](https://www.khomeriki.design/work/chat-bar/): Social. Check in to a bar, see who else is there. Location-based social, without a map of people.
+- [Opla Delivery](https://www.khomeriki.design/work/opla-delivery/): Mobile. Courier app. Two piles that empty, and the day’s pay behind them.
+- [Opla Fulfilment](https://www.khomeriki.design/work/opla-fulfilment/): Mobile. In-store picking. A list that counts down and a receipt that admits shortfalls.
+- [Tichera](https://www.khomeriki.design/work/tichera/): Marketplace. Tutoring marketplace plus both dashboards — calendar, classroom, notifications.
+- [Meetsland](https://www.khomeriki.design/work/meetsland/): Social. Online dating platform. Profiles, matching, in-app video and the safety layer under it.
+- [MVB Club](https://www.khomeriki.design/work/mvb-redesign/): Web. London online-coaching business. One scrolling page that ends in an application.
+- [MVB Club Quiz](https://www.khomeriki.design/work/mvb-quiz/): Web. Four-question onboarding quiz for a coaching service. Campaign, not form.
+- [Marketcolor](https://www.khomeriki.design/work/marketcolor/): Web. London content agency. A thirteen-year commission log instead of a portfolio.
+- [Miniso Georgia](https://www.khomeriki.design/work/miniso/): Retail. 1100 results a section. Curated entrances and a basket built to grow.
+- [Home Market](https://www.khomeriki.design/work/home-market/): Retail. Android tablet grocery app. Reorder first, and a barcode scanner for the fridge.
+- [Assorti](https://www.khomeriki.design/work/asorti/): Retail. Confectionery e-commerce. Cakes, pastries and made-to-order.
+- [Villey](https://www.khomeriki.design/work/villey/): Product. Virtual farms mapped onto real ones in Africa. The farm asks, the owner answers.
+- [Barlepie](https://www.khomeriki.design/work/barlepie/): Data viz. Chart templates you can fill, style and embed. No designer, no developer.
+- [11 Corners](https://www.khomeriki.design/work/11-corners/): Travel. Georgian tour marketplace. Sells a season first, a catalogue last.
+- [Tales with Tails](https://www.khomeriki.design/work/tales/): Editorial. Georgian myth archive. Found by map, by region or by word.
+- [Mult Georgia](https://www.khomeriki.design/work/mult-georgia/): Retail. Georgian multi-vendor marketplace. Groceries to smartphones, one shelf.
+
+## AI Lab (products designed and built with AI)
+
+- [AI Lab](https://www.khomeriki.design/lab/)
+- [Hadal House](https://easyvibesuxui-sketch.github.io/Test/): Editorial site. A field guide to the ocean read as a descent: scroll from the sunlit surface to the bottom of the Challenger Deep, 10,935 m down, and meet the animals of each zone, the giants first, then the myths sailors told about what they saw.
+- [MyPoker.ge](https://easyvibesuxui-sketch.github.io/Mypoker/): E-commerce concept. A Georgian shop for poker gear and board games — chips, cards, tables — that opens on a numbered wall of monochrome textures instead of a product grid, sells whole table kits for a game night, and lets you add items straight from labels on the scene.
+- [PostCraft AI](https://postcraft-ai-alpha.vercel.app/): AI SaaS. A social-post generator: type one topic, pick the platform, and get four image variants, a caption and a hashtag set sized for Instagram, TikTok, YouTube Shorts, X, Facebook or LinkedIn — with the image turned into a short loop for Reels in one click.
+- [Space Odyssey](https://easyvibesuxui-sketch.github.io/Space-odyssey/): 3D game. A space shooter in the browser. Fly a fighter against enemy fleets that come for your homeworld in waves, then land, walk your base on foot and spend what you earned on turrets before the next wave.
+- [Waves of Hell](https://easyvibesuxui-sketch.github.io/Horror-game/): Horror shooter. A first-person wave shooter set in a dark station. Demons come in waves that never stop; between them you buy weapons and ammo at the armory, and a black dog fights beside you — if she goes down, you hold E to bring her back.
+- [Sovereign](https://easyvibesuxui-sketch.github.io/Game-Risk/): Strategy game. A campaign of conquest on an old-atlas map — five realms, forty-two lands, one crown. Pick a people, place armies, attack, trade cards for reinforcements, and play against rivals at three temperaments.
+- [Boutique Raider](https://easyvibesuxui-sketch.github.io/Shoprider/): Arcade game. A 3D runner through a luxury mall. Grab every shopping bag on the floor, dash past the Karens who want your manager, and make it to checkout — seven levels, each one adding a piece to the outfit.
+- [SEU Development](https://easyvibesuxui-sketch.github.io/Seu-development-refresh/): Concept redesign. A concept redesign for a Tbilisi residential developer — five projects from finished homes in Saburtalo to the new district in Varketili, an apartment search that starts from the view out of the window, and a 360° look inside before anyone books a visit.
+- [IBSU — Applicants, animated cut](https://easyvibesuxui-sketch.github.io/IBSU-Landing/c/): Landing page. The same IBSU admissions landing page re-shot as an animated film: it opens on two children reading in a library of glowing marbles, the scroll plays the story forward age by age, and the page arrives at programmes, admission steps and the grant calculator.
+- [IBSU — Applicants](https://easyvibesuxui-sketch.github.io/IBSU-Landing/b/): Landing page. An admissions landing page for International Black Sea University that opens as a story: a child grows up through the scroll, age by age, until the page arrives at the first day at university — then turns into programmes, admission steps and a grant calculator.
+- [Lust Photography](https://lustyphotography.com/): AI studio. An AI photography studio with a Tuscan film look — sensual reels and stills of fictional muses, AI photoshoots for brands, and a web studio that builds creators their own platforms. Three businesses, one aesthetic, one page.
+- [UXAudit AI](https://uxaudit-ai.easyvibesuxui.workers.dev/): SaaS. Paste a URL and get a senior-level UX and CRO audit in about thirty seconds — graded against WCAG 2.1 and Nielsen’s ten heuristics, with every finding ranked by impact divided by effort so you know what to do first.
+- [Gifty](https://askgifty.com/gifts/): AI search. A gift finder you describe a person to, not a product. You write “my dad who won’t stop talking about coffee” the way you’d text a friend, and it reads the sentence for meaning rather than matching keywords.
+- [Inverse](https://inverse-xi.vercel.app/ka): B2B services + platform. A Tbilisi stocktaking firm, and the tool its own counters use. A worker photographs a shelf, the system reads the still, counts what it can see per SKU and says how sure it is — then a person decides.
+- [Two Hearts](https://www.brideinvitation.com/): Product. A Georgian platform for digital wedding invitations. Pick a template, write your own words, send one link — and the replies come back as a list instead of ninety separate text messages.
+- [საგანძურის მარათონი — Treasure Marathon](https://easyvibesuxui-sketch.github.io/TBCLegend/): Campaign concept. A campaign concept for TBC that turns four money habits into four noble houses. A treasure shatters into coins across the kingdom, the houses race to collect them, and a quiz tells you which one you have been all along.
+- [Maison Ondine](https://easyvibesuxui-sketch.github.io/EroticAD/): Lingerie e-commerce. A lingerie house where the shop mechanics are the product. Hold-to-reveal instead of an age-gate button, motion backgrounds behind the collection, and a score written for the site rather than licensed onto it — the video and the music are both mine, made with AI tools.
+- [TerraMech](https://easyvibesuxui-sketch.github.io/minigame/): Brand site. A site for a fictional heavy-plant maker whose company history is locked. You run an arcade shift on the yard — catch the loads, keep hazards out of the bucket — and your salvage total unseals the six pages of the record one at a time.
+- [NAMI](https://easyvibesuxui-sketch.github.io/SPa/): Hospitality. A bathhouse and mountain garden at 2,025 m on the Goderdzi Pass — twelve saunas, four waters and a ritual timetable where something begins every half hour. Georgian-rooted, written to be read slowly.
+- [Chalet](https://easyvibesuxui-sketch.github.io/Chalet/): Marketing site. A landing page for a fictional alpine villa atelier, built around one idea: the hero is an ink blueprint of a chalet that draws itself in as you scroll. Fourteen sections, a build sequence from survey to first fire, and a preloader that says ‘drawing the blueprint’.
+- [khomeriki.design](https://khomeriki.design): Portfolio. This site. A portfolio with no framework and no page builder — a Python script generates thirty static pages from one shell, and the motion runs on custom WebGL and GSAP.
+- [GA Logistics](https://easyvibesuxui-sketch.github.io/GALogisticsRedesign/): Redesign. A redesign for a New Jersey trucking carrier — 200 power units, 48 states, eight services and one dispatch desk. The brief was not to make a haulage company look like a tech startup, but to make ten years of real capacity legible to a broker deciding in thirty seconds.
+- [IBSU — International Admission](https://romanibsu.netlify.app/): Concept. A fourth answer to the IBSU brief, this time for the students arriving from abroad: twenty-six English-taught degrees, the documents you have to notarise, and the five steps between an enquiry and a residence permit.
+- [Syniotec — Devices](https://easyvibesuxui-sketch.github.io/Land-Game-IBSu-/): Product site. A showroom for seven telematics units that go on construction machinery — wired boxes reading the CAN bus, self-powered trackers, and passive tags with no battery at all. The hardware counterpart to the Syniotec platform I design, built as a scroll narrative where the exploded parts assemble as you read.
+- [My ToolKit](https://my-toolkits.com/): AI-built · Ad-funded. Thirty-four browser utilities — JSON formatter, HEIC converter, PDF merge, hash generator, colour and contrast checker — every one of them running on the user's own device. Front end, tooling logic, copy, translations into nine languages and the SEO were all produced with AI; my job was deciding what to build and what the rules were.
+- [myclacks](https://myclacks.com/): AI-built · Ad-funded. Financial calculators — mortgage, loan, compound interest, retirement, tax, salary, debt-to-income — in fourteen languages across the US, Canada, UK and EU, wrapped in three dozen guides that do the actual ranking. Built, written, localised and optimised with AI.
+- [Belly Bell](https://belly-bell.com/en/): AI-built · Ad-funded. Pregnancy and fertility calculators — due date, ovulation, fertile window, contraction timer, week-by-week tracking — in six languages, with an editorial layer around them. The narrowest of the three, and the one where the writing had to be handled most carefully.
+- [ClassyGreens](https://www.classygreens.com/): AI-operated. A visual atelier that runs itself. Every image, every film, every line of copy and the site around them are generated — and the publishing keeps going week after week without a photographer, a studio or a shoot day. The closest thing I have to a proof that an entire brand can be operated by one person and a set of models.
+- [IBSU — The Ink Gallery](https://ibsu-ink-gallery.netlify.app/): Playable. A university prospectus you walk through. An ink stickman crosses a hand-drawn hall lined with six doors — Programs, Fees, Admission, Tuition, Relocation, International — and pushing one open takes you to that part of IBSU admissions.
+- [IBSU — Entrant](https://ibsu-entrant-cd-b8aa2ec2e0.netlify.app/): Concept. An admissions site aimed squarely at school-leavers rather than at the university. Five scroll chapters — Vision, Programs, Admission, Funding, Apply — that end on the Georgian national-exam steps, because that is the actual decision an applicant has to make.
+- [IBSU — Wisdom, carved in stone](https://merry-blini-9467f3.netlify.app/): Concept. The same brief taken the opposite way: marble instead of night, a serif voice, and the institution's numbers doing the talking. Built as a counter-proposal so the choice between the two was a decision rather than the first idea.
+
+## Blog
+
+- [Blog](https://www.khomeriki.design/blog/)
+- [A B2B SaaS design system that holds](https://www.khomeriki.design/blog/b2b-saas-design-system/): How I documented components, states and page patterns for a six-module B2B SaaS platform, so new requirements could join a shared system.
+- [Equipment rental software UX at the gate](https://www.khomeriki.design/blog/equipment-rental-software-ux/): How I designed rental software around overuse alerts, handover evidence and billing, the moments where equipment rental operations can lose money.
+- [Open banking consent UX](https://www.khomeriki.design/blog/open-banking-consent-ux/): How I designed a bank consent flow around three clear data scopes, named institutions and individual account choices.
+
+## Pages
+
+- [Work](https://www.khomeriki.design/work/)
+- [Experience & CV](https://www.khomeriki.design/experience/)
+- [Contact](https://www.khomeriki.design/contact/)

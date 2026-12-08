@@ -2088,6 +2088,38 @@ def write_sitemap():
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     print(f"  sitemap.xml                {len(urls):>7} urls")
 
+def write_llms():
+    """llms.txt (llmstxt.org): who Nodari is and what is on the site, for AI assistants."""
+    clean = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", str(s)))).strip()
+    p = person_node()
+    lines = [
+        "# Nodari Khomeriki — khomeriki.design", "",
+        f"> {p['description']} Portfolio of case studies, an AI Lab of products he designed and built with AI, and a design blog.", "",
+        f"- Name: Nodari Khomeriki (ნოდარი ხომერიკი). Role: {p['jobTitle']}, currently at syniotec.",
+        f"- Based in Tbilisi, Georgia. Languages: Georgian, English, Russian, German.",
+        f"- Contact: {EMAIL} · {SITE}/contact/",
+        "- LinkedIn: https://www.linkedin.com/in/nodari-khomeriki-401151b2/ · Dribbble: https://dribbble.com/SimpleVibes",
+        f"- CV (PDF): {SITE}/assets/cv/Nodari_Khomeriki_Senior_Product_Designer_CV.pdf", "",
+        "## Services", "",
+    ]
+    lines += [f"- {clean(name)}: {clean(desc)}" for name, desc in SERVICES]
+    lines += ["", "## Case studies", ""]
+    for slug, title_, cat, _tags, blurb in PROJECTS:
+        if slug in CASES:
+            lines.append(f"- [{clean(title_)}]({SITE}/work/{slug}/): {clean(cat)}. {clean(blurb)}")
+    lines += ["", "## AI Lab (products designed and built with AI)", "", f"- [AI Lab]({SITE}/lab/)"]
+    for e in LAB:
+        lines.append(f"- [{clean(e['title'])}]({e['live']}): {clean(e['kind'])}. {clean(e['blurb'])}")
+    posts = [q for q in blog_posts() if not q.get("draft")]
+    if posts:
+        lines += ["", "## Blog", "", f"- [Blog]({SITE}/blog/)"]
+        lines += [f"- [{clean(q['title'])}]({SITE}/blog/{q['slug']}/): {clean(q['description'])}" for q in posts]
+    lines += ["", "## Pages", "", f"- [Work]({SITE}/work/)", f"- [Experience & CV]({SITE}/experience/)",
+              f"- [Contact]({SITE}/contact/)", ""]
+    with open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+    print(f"  llms.txt                   {len(lines):>7} lines")
+
 def main():
     for i, (slug, *_rest) in enumerate(PROJECTS):
         if slug in CASES:
@@ -2105,6 +2137,7 @@ def main():
             f.write(html)
         print(f"  {path:26} {len(html):>7,} bytes")
     write_sitemap()
+    write_llms()
     write_blog_feed()
     print(f"\n{len(PAGES)} pages · {len(PROJECTS)} projects · {len(CASES)} case studies · assets v{V}")
 
