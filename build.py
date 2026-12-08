@@ -16,7 +16,7 @@ from lab import LAB
 from blog import published_posts as blog_published_posts, show_drafts as blog_show_drafts
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-V = "242"                       # cache-buster for css/js
+V = "243"                       # cache-buster for css/js
 
 SITE = "https://www.khomeriki.design"   # apex 307s to www, so www is canonical
 EMAIL = "contact@khomeriki.design"
@@ -381,7 +381,7 @@ def person_node():
         "alumniOf": {"@type": "CollegeOrUniversity", "name": "Georgian Technical University", "url": "https://www.gtu.edu.ge/"},
         "knowsLanguage": ["ka", "en", "ru", "de"],
         "knowsAbout": ["Product design", "UX design", "UI design", "Design systems", "B2B SaaS", "Fintech", "Open banking", "Data visualisation", "Mobile app design", "Usability testing", "Figma", "AI product interfaces", "AI-assisted prototyping"],
-        "sameAs": ["https://www.linkedin.com/in/nodari-khomeriki", "https://dribbble.com/SimpleVibes"],
+        "sameAs": ["https://www.linkedin.com/in/nodari-khomeriki-401151b2/", "https://dribbble.com/SimpleVibes"],
     }
 
 
@@ -402,28 +402,19 @@ def person_ld():
 
 
 def build_case_og(slug, title):
-    """Create a 1200×630 branded share card; Pillow remains optional."""
+    """Path of the case's 1200×630 share card, assets/og/<slug>.jpg.
+
+    The cards are made by tools/build_og.py --cases in the site og.jpg
+    style. A case without a card gets one drawn here (needs Pillow and
+    tools/fonts/); without them the page falls back to the site og.jpg."""
     dest = os.path.join(ROOT, "assets", "og", f"{slug}.jpg")
-    source = os.path.join(ROOT, "assets", "projects", f"{slug}.jpg")
-    if os.path.exists(dest) or not os.path.exists(source):
-        return dest if os.path.exists(dest) else None
+    if os.path.exists(dest):
+        return dest
     try:
-        from PIL import Image, ImageDraw, ImageFont
-        canvas = Image.new("RGB", (1200, 630), "#EBEBEB")
-        image = Image.open(source).convert("RGB")
-        image.thumbnail((1080, 510), Image.Resampling.LANCZOS)
-        canvas.paste(image, ((1200-image.width)//2, (510-image.height)//2))
-        draw = ImageDraw.Draw(canvas)
-        draw.rectangle((0, 510, 1200, 630), fill="#EBEBEB")
-        try:
-            regular = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 23)
-            bold = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 24)
-        except OSError:
-            regular = bold = ImageFont.load_default()
-        draw.text((40, 550), html.unescape(title)[:56], font=bold, fill="#3F3F3F")
-        draw.text((40, 592), "Nodari Khomeriki · khomeriki.design", font=regular, fill="#3F3F3F")
-        os.makedirs(os.path.dirname(dest), exist_ok=True)
-        canvas.save(dest, quality=88, optimize=True)
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        from build_og import case_card_file
+        project = next(p for p in PROJECTS if p[0] == slug)
+        case_card_file(slug, project[1], project[3])
         return dest
     except Exception:
         return None
@@ -621,7 +612,7 @@ def footer(peek=True):
       <div>
         <h2 class="mono">Elsewhere</h2>
         <ul class="mono">
-          <li><a href="https://www.linkedin.com/in/nodari-khomeriki" target="_blank" rel="me noopener">LinkedIn</a></li>
+          <li><a href="https://www.linkedin.com/in/nodari-khomeriki-401151b2/" target="_blank" rel="me noopener">LinkedIn</a></li>
           <li><a href="https://dribbble.com/SimpleVibes" target="_blank" rel="me noopener">Dribbble</a></li>
         </ul>
       </div>
@@ -1287,7 +1278,7 @@ def page_blog_post(post):
           <p>Senior product and UX designer in Tbilisi, Georgia: B2B SaaS, fintech and design systems.</p>
           <div class="bauthor-links mono">
             <a href="/experience/" data-trans="Experience">Experience</a>
-            <a href="https://www.linkedin.com/in/nodari-khomeriki" target="_blank" rel="me noopener">LinkedIn</a>
+            <a href="https://www.linkedin.com/in/nodari-khomeriki-401151b2/" target="_blank" rel="me noopener">LinkedIn</a>
             <a href="/contact/" data-trans="Contact">Contact</a>
           </div>
         </div>
@@ -1560,7 +1551,7 @@ def page_contact():
         <div class="v">{PHONE}</div>
         <div class="m mono">Tbilisi · GMT+4</div>
       </a>
-      <a class="ccard glass hoverable" href="https://www.linkedin.com/in/nodari-khomeriki" target="_blank" rel="me noopener" data-glass-in>
+      <a class="ccard glass hoverable" href="https://www.linkedin.com/in/nodari-khomeriki-401151b2/" target="_blank" rel="me noopener" data-glass-in>
         <img class="cico" src="/assets/contact/linkedin.webp?v={V}" alt="" width="88" height="88" loading="lazy">
         <h2 class="mono">LinkedIn</h2>
         <div class="v">nodari-khomeriki</div>
@@ -1719,6 +1710,45 @@ def shot(url, alt, i, host=None, plain=False):
     return (f'<figure class="shot is-browser" data-glass-in>'
             f'<span class="chrome" aria-hidden="true">{bar}</span>'
             f'<img src="{url}" alt="{alt}" loading="lazy"></figure>')
+
+
+# Cases from one client or one product family always show each other first.
+RELATED_GROUPS = [
+    {"syniotec-sam", "syniotec-ram", "syniotec-sam-mobile", "syniotec-ram-mobile", "syniotec-ds"},
+    {"halyk-bank", "halyk-onboarding", "halyk-open-banking", "halyk-cards"},
+    {"deutsche-bank", "barclays-bank", "veon", "barlepie"},
+    {"seu", "seu-student", "seu-admin"},
+    {"opla-delivery", "opla-fulfilment"},
+    {"mvb-redesign", "mvb-quiz"},
+]
+RELATED_MAX = 3
+
+
+def related_cases(slug):
+    """The 3 closest other case studies, for the "Related work" links.
+
+    Ranked by: same group above, then same industry (PROJECTS badge), then
+    shared tags (a rare tag like "Design system" counts for more than
+    "Brand & Web", which half the projects carry), then distance in
+    PROJECTS order, so ties go to the neighbouring cases."""
+    import math
+    order = [p[0] for p in PROJECTS if p[0] in CASES]
+    info = {p[0]: (p[2], {t.strip() for t in p[3].split("|") if t.strip()}) for p in PROJECTS}
+    df = {}
+    for _, tags in info.values():
+        for t in tags:
+            df[t] = df.get(t, 0) + 1
+    group = next((g for g in RELATED_GROUPS if slug in g), set())
+    badge, tags = info[slug]
+    me = order.index(slug)
+
+    def score(other):
+        obadge, otags = info[other]
+        return ((100 if other in group else 0)
+                + (20 if obadge == badge else 0)
+                + sum(10 * math.log(len(info) / df[t]) for t in tags & otags),
+                -abs(order.index(other) - me))
+    return sorted((s for s in order if s != slug), key=score, reverse=True)[:RELATED_MAX]
 
 
 def page_case(idx):
@@ -1998,14 +2028,7 @@ def page_case(idx):
     meta = "".join(f'<div><dt class="mono">{k}</dt><dd>{v}</dd></div>' for k, v in
                    [("Role", c["role"]), ("Timeline", c["timeline"]), ("Team", c["team"])])
 
-    related_groups = [
-        {"syniotec-sam", "syniotec-ram", "syniotec-sam-mobile", "syniotec-ram-mobile", "syniotec-ds"},
-        {"halyk-bank", "halyk-onboarding", "halyk-open-banking", "halyk-cards"},
-        {"deutsche-bank", "barclays-bank", "veon", "barlepie"},
-        {"seu", "seu-student", "seu-admin"},
-    ]
-    related_slugs = next((group for group in related_groups if slug in group), set())
-    related = [p for p in PROJECTS if p[0] in related_slugs and p[0] != slug]
+    related = [p for p in PROJECTS if p[0] in set(related_cases(slug))]
     related_html = ''.join(f'<a href="/work/{p[0]}/">{p[1]}</a>' for p in related)
 
     seo_title = CASE_SEO_TITLES.get(slug, f"{plain} — {badge} case study | Nodari Khomeriki")

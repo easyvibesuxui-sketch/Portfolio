@@ -253,7 +253,7 @@ page(f"""
       <a href="mailto:contact@khomeriki.design">contact@khomeriki.design</a>
       <span>+995 99 460466</span>
       <a href="https://www.{SITE}">{SITE}</a>
-      <a href="https://www.linkedin.com/in/nodari-khomeriki">linkedin.com/in/nodari-khomeriki</a>
+      <a href="https://www.linkedin.com/in/nodari-khomeriki-401151b2/">linkedin.com/in/nodari-khomeriki-401151b2</a>
       <a href="https://dribbble.com/SimpleVibes">dribbble.com/SimpleVibes</a>
     </div>
   </div>
