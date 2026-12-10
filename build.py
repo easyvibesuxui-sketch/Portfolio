@@ -16,7 +16,7 @@ from lab import LAB
 from blog import published_posts as blog_published_posts, show_drafts as blog_show_drafts
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-V = "243"                       # cache-buster for css/js
+V = "245"                       # cache-buster for css/js
 
 SITE = "https://www.khomeriki.design"   # apex 307s to www, so www is canonical
 EMAIL = "contact@khomeriki.design"
@@ -574,7 +574,7 @@ def nav(page):
   </div>
 </header>
 
-<div id="menu" aria-hidden="true">
+<div id="menu" aria-hidden="true" inert>
   <div class="mlinks">
     <a href="/" data-trans="Home">Home</a>
 {mlinks}  </div>

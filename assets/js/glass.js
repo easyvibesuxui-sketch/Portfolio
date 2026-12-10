@@ -727,13 +727,20 @@
     const links = maskLines($('.mlinks'));
     gsap.set(links, { yPercent: 110 });
     let open = false;
+    // While the panel covers the page, what is behind it must not take
+    // focus either; while it is shut, the panel itself must not.
+    const behind = $$('body > main, body > footer');
 
     const toggle = (want = !open) => {
       open = want;
       btn.classList.toggle('x', open);
       btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       panel.classList.toggle('open', open);
       panel.setAttribute('aria-hidden', String(!open));
+      panel.inert = !open;
+      behind.forEach((el) => { el.inert = open; });
+      if (!open && panel.contains(document.activeElement)) btn.focus();
       if (lenis) open ? lenis.stop() : lenis.start();
       gsap.to(panel, { clipPath: open ? 'inset(0 0 0% 0)' : 'inset(0 0 100% 0)',
         duration: .8, ease: 'expo.inOut' });

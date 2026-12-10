@@ -270,7 +270,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
    NAV
    ============================================================ */
 .nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+  /* above #menu (950): the burger turns into the X that closes the open
+     panel, so it has to stay on top of it */
+  position: fixed; top: 0; left: 0; right: 0; z-index: 960;
   display: flex; align-items: center; justify-content: space-between;
   padding: clamp(16px,2.2vw,26px) var(--gut);
 }
@@ -793,8 +795,11 @@ a.glass:hover::before, .glass.hoverable:hover::before,
 .mfoot { display: flex; justify-content: space-between; gap: var(--s5); flex-wrap: wrap; color: var(--paper-faint); }
 .burger { min-width: 44px; min-height: 40px; display: grid; place-items: center; gap: 5px; }
 .burger i { display: block; width: 20px; height: 1.5px; background: currentColor; transition: transform .45s var(--ease); }
-.burger.x i:first-child { transform: translateY(3.25px) rotate(45deg); }
-.burger.x i:last-child  { transform: translateY(-3.25px) rotate(-45deg); }
+/* the two grid rows stretch to fill the 40px button, so the lines sit
+   22.5px apart (centres at 8.75 and 31.25px); each moves half of that to
+   meet in the middle and form the X */
+.burger.x i:first-child { transform: translateY(11.25px) rotate(45deg); }
+.burger.x i:last-child  { transform: translateY(-11.25px) rotate(-45deg); }
 @media (min-width: 861px) { .burger { display: none; } }
 
 /* ============================================================
@@ -4211,6 +4216,13 @@ h1,h2,h3,h4,.h1,.h2,.h3,.gh1,.gh2,.gfill-h,.gpin-h,.gclients-h,.gcta-mark {
 .related-work > .wrap > div { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .related-work a { padding: 10px 16px; border: 1px solid var(--hair); border-radius: 999px; color: var(--paper); text-decoration: none; }
 .related-work a:hover { border-color: var(--ember); }
+/* phones: the section above already ends in ~93px of padding and the pager
+   below starts with ~68px, so the pane's own 110px top + bottom left a
+   ~180px gap on each side. Let the neighbours set the rhythm (~70px). */
+@media (max-width: 760px) { .related-work { padding-top: 0; padding-bottom: 0; } }
+/* the frosted fields sit on a mid-grey (~#898C91 over the #EBEBEB ground):
+   #3F3F3F text there is 3.1:1, the dark-band ink #212121 is 4.8:1 */
+.field input, .field textarea, .field select { color: #212121; }
 .role-cases { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: calc(var(--s2) * -1); }
 .role-cases a { padding: 6px 12px; border: 1px solid var(--hair); border-radius: 999px; color: var(--paper-mute); text-decoration: none; }
 .role-cases a:hover, .role-cases a:focus-visible { border-color: var(--ember); color: var(--paper); }
