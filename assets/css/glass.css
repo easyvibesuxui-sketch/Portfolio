@@ -5,6 +5,11 @@
    ============================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Martian+Mono:wght@300;400;500&display=swap');
+/* Georgian glyphs (footer name, Georgian quotes in cases): self-hosted Noto Sans Georgian,
+   Georgian range only, so Latin text keeps Poppins / Inter / Martian Mono. */
+@font-face { font-family: 'Noto Sans Georgian'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url(/assets/fonts/noto-sans-georgian.woff2) format('woff2');
+  unicode-range: U+0589, U+10A0-10FF, U+1C90-1CBA, U+1CBD-1CBF, U+205A, U+2D00-2D2F, U+2E31; }
 
 /* ---------- tokens ------------------------------------------------ */
 :root {
@@ -98,8 +103,8 @@
   --rad: 26px;
   --rad-sm: 14px;
 
-  --sans: 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
-  --mono: 'Martian Mono', ui-monospace, SFMono-Regular, monospace;
+  --sans: 'Inter', 'Noto Sans Georgian', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'Martian Mono', 'Noto Sans Georgian', ui-monospace, SFMono-Regular, monospace;
 
   --ease:    cubic-bezier(.16,1,.3,1);
   --ease-io: cubic-bezier(.76,0,.24,1);
@@ -2654,7 +2659,7 @@ a.glass:hover::before, .glass.hoverable:hover::before,
    actually decide what a site looks like.
    ════════════════════════════════════════════════════════════════════ */
 :root {
-  --sans: 'Poppins', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'Poppins', 'Noto Sans Georgian', -apple-system, 'Helvetica Neue', Arial, sans-serif;
 
   --ink:        #ebebeb;   /* the ground is now light            */
   --ink-2:      #f4f4f4;
