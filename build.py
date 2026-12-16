@@ -9,7 +9,7 @@ never drift apart between pages.
 
     python3 build.py
 """
-import os, json, re, shutil, struct, sys, glob, html
+import os, json, re, shutil, struct, sys, glob, html, datetime
 from cases import CASES
 from cv import ROLES as CV_ROLES, EDUCATION, CERTS, LANGUAGES, TOOLS
 from lab import LAB
@@ -623,7 +623,7 @@ def footer(peek=True):
     </div>
     <div class="fmark" aria-hidden="true">NK</div>
     <div class="fbar mono">
-      <span>© 2026 Nodari Khomeriki · <span lang="ka">ნოდარი ხომერიკი</span></span>
+      <span>© {datetime.date.today().year} Nodari Khomeriki · <span lang="ka">ნოდარი ხომერიკი</span></span>
       <span>Designed &amp; built in Tbilisi</span>
     </div>
   </div>
