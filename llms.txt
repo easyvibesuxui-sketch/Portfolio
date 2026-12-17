@@ -91,6 +91,7 @@
 ## Blog
 
 - [Blog](https://www.khomeriki.design/blog/)
+- [Construction software UX: plan the crew](https://www.khomeriki.design/blog/construction-software-ux/): Why construction software should plan the excavator, the qualified driver and the lorry together, and how that shaped SAM on desktop and on site.
 - [A B2B SaaS design system that holds](https://www.khomeriki.design/blog/b2b-saas-design-system/): How I documented components, states and page patterns for a six-module B2B SaaS platform, so new requirements could join a shared system.
 - [Equipment rental software UX at the gate](https://www.khomeriki.design/blog/equipment-rental-software-ux/): How I designed rental software around overuse alerts, handover evidence and billing, the moments where equipment rental operations can lose money.
 - [Open banking consent UX](https://www.khomeriki.design/blog/open-banking-consent-ux/): How I designed a bank consent flow around three clear data scopes, named institutions and individual account choices.

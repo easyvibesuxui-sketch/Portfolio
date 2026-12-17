@@ -6,7 +6,15 @@
     <atom:link href="https://www.khomeriki.design/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Longer notes on enterprise product design, design systems and building with AI — what was decided, why, and what it cost.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 07 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Construction software UX: plan the crew</title>
+      <link>https://www.khomeriki.design/blog/construction-software-ux/</link>
+      <guid isPermaLink="true">https://www.khomeriki.design/blog/construction-software-ux/</guid>
+      <description>Why construction software should plan the excavator, the qualified driver and the lorry together, and how that shaped SAM on desktop and on site.</description>
+      <pubDate>Thu, 17 Dec 2026 09:00:00 +0000</pubDate>
+      <author>contact@khomeriki.design (Nodari Khomeriki)</author><category>Construction software</category><category>B2B SaaS</category><category>UX design</category>
+    </item>
     <item>
       <title>A B2B SaaS design system that holds</title>
       <link>https://www.khomeriki.design/blog/b2b-saas-design-system/</link>

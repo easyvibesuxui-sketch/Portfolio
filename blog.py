@@ -31,6 +31,53 @@ import os
 POSTS = [
     # Same-day posts keep this list order (the sort is stable).
     {
+        "slug": 'construction-software-ux',
+        "title": 'Construction software UX: plan the crew',
+        "date": "2026-12-17",
+        "description": 'Why construction software should plan the excavator, the qualified driver and the lorry together, and how that shaped SAM on desktop and on site.',
+        "tags": ['Construction software', 'B2B SaaS', 'UX design'],
+        "cover": None,
+        "cover_alt": "",
+        "body": """
+<p>Construction software UX runs into a planning problem that no screen can hide. Nobody schedules an excavator. A foreman schedules an excavator, a driver who is allowed to operate it and a lorry to move it, and all three have to be free in the same slot. I have worked on syniotec’s Smart Asset Manager (SAM) as a senior UX/UI designer since July 2021, alongside two product managers, four developers and the field operations team. SAM is a platform for construction firms. It covers projects, requests, crews, equipment, warehouses, personnel, dispatch and the workshop. The <a href="/work/syniotec-sam/">SAM case study</a> shows the screens. This article explains the decisions behind them.</p>
+<h2>Construction software UX starts with one question</h2>
+<p>Construction software tends to come as one of two products. Fleet tools plan machines. Workforce tools plan people. A construction company needs both at once, because the question on site is simple: can this job happen on Tuesday?</p>
+<p>If you plan the machine in one tool and the operator in another, the schedule only works while somebody in the office remembers who holds which certificate. Once any one part gets planned on its own, the plan turns into fiction. SAM has eight object types, and six departments edit the same week. So the first design question came before any engineering question: what does a planner assign?</p>
+<h2>Make the crew the thing you assign</h2>
+<p>In SAM, the planning surface takes equipment and personnel in the same action. The crew becomes the object a planner assigns to a project. Customers define their own crew types, because a road-building crew and a pipeline crew have different shapes. Any template we fixed in advance would have been wrong for most of the market.</p>
+<p>This moves knowledge out of people’s heads and into the system, where the software can check it. Does the crew include someone qualified for that machine? Is everyone free that week? The planner still makes the call. They no longer have to make it from memory.</p>
+<h2>Treat qualifications as a scheduling constraint</h2>
+<p>A certificate that expires next month is a scheduling fact. In many companies it lives in a personnel file, where planners never look. In SAM, certificates, their expiry dates and their status sit in the scheduling view, next to the assignment. When the planner sees the expiry at the moment of booking, you avoid the kind of mistake that only surfaces when an inspector arrives on site.</p>
+<p>The same view shows absence and holiday. A planner gets one answer about availability instead of three systems agreeing by accident.</p>
+<h2>Give every request an identity</h2>
+<p>A request for a resource used to exist only as a conversation. You cannot queue, prioritise or measure a phone call. In SAM, a site can ask for a machine, equipment or people, and the request carries its own status from raised to approved. The foreman can check where the ask has got to without phoning the office again.</p>
+<p>I redesigned the request itself as part of a larger round on SAM. It starts from a pre-filled form with a map for the delivery point, so dispatchers and foremen answer fewer questions the system already knows. A request can go out on its own or join a bulk request. On the project profile, resources and open requests now share one table with a status bar, filters and sorting. Project information and its requests became one interface instead of two.</p>
+<p>STRABAG’s divisional planning described the effect in its own words: “SAM suggests suitable devices for the machine inquiries. That saves a lot of time and phone calls.”</p>
+<h2>Test navigation with the people who use it</h2>
+<p>As syniotec added modules, the sidebar grew into a list of everything the product could do. I regrouped it around the four things a planner thinks in: projects, equipment, personnel and collaboration. The result is a compact, collapsible rail that shows either icons or module names.</p>
+<p>We tested the navigation and request variants in A/B tests with construction users before the redesign shipped. A design review would have chosen between the variants on taste. I would rather let the people who plan sites every week pick between two working versions than guess on their behalf.</p>
+<h2>Use time and place as the two lenses</h2>
+<p>Everything in SAM resolves to time or place. A project is a location with a duration. A machine is a position with a schedule. An employee is availability with certificates attached. The calendar and the map therefore repeat across projects, equipment and personnel as shared views. A user learns them once and reads every part of the product with them.</p>
+<p>Geofences hang off the same map. A project or a warehouse gets a boundary, and a machine that leaves it raises an alarm. Security turns into a property of a place the user has already drawn, so nobody needs a separate tool for it.</p>
+<h2>Design for machines you did not sell</h2>
+<p>A construction company buys its fleet over twenty years from a dozen suppliers. SAM reads cross-manufacturer telematics and the AEMP 2.0 standard, so customers do not have to re-equip before they can start. The design consequence is uneven data. A machine that reports only its position has to sit beside one that reports hours, fuel and fault codes, and the sparse one must not look broken.</p>
+<p>For me this was the harder discipline. Each time an interface assumed rich telematics, it shut out the customer with a mixed, twenty-year-old fleet. That customer is most of the market.</p>
+<h2>Put the phone where the work happens</h2>
+<p>SAM’s original research found that field staff routed around the software because a phone call was faster. The desktop rebuild answered that for dispatchers and the office. The person driving to Hamburg with a machine on the back needed something else, and since 2022 I have also designed <a href="/work/syniotec-sam-mobile/">SAM mobile</a> for them.</p>
+<p>Nobody opens that app to manage assets. People open it to start a shift or to prove they delivered something. So the home screen works as a launcher of large tiles: look up equipment, add or edit it, configure its telematics, move it, track time, send it to the workshop. Tiles a role cannot use appear greyed out. Hiding them would leave people asking colleagues what they are missing.</p>
+<p>Time tracking opens on one sentence, such as “your shift starts in nine minutes”, and one full-width button. Leave requests sit beneath it with a plain status, pending or approved. A delivery shows a map, the time left and the ETA to the next stop, with a single confirm action in reach of a thumb. The bottom bar holds four tabs: Home, Fleet, Projects and Crew. The client is a German operation and crews call the workshop the Werkstatt, so the interface calls it that too.</p>
+<p>Technical inspections follow the same rule. An examiner completes the VDBUM protocol on a phone at the machine, with photographs and a signature, and SAM files it back into the equipment profile as a PDF. The proof stays with the asset instead of in somebody’s folder. Stehnle, a SAM customer, reports spending 45% less time on its yearly technical inspection paperwork. That figure describes the product our whole team built, not my design work alone.</p>
+<h2>One vocabulary across desktop and mobile</h2>
+<p>Different people built SAM’s six modules in different quarters. A shared library keeps them reading as one product: a named palette with its own status colours, buttons and inputs drawn in every state, tables in three densities and one administration page layout that every module is assembled into. The mobile app shares the same tokens, states and component behaviour, so a status in a driver’s hand means what it means on a dispatcher’s timeline. I wrote up that library in the <a href="/work/syniotec-ds/">syniotec design system case study</a> and in <a href="/blog/b2b-saas-design-system/">an earlier article on B2B SaaS design systems</a>.</p>
+<h2>What I would bring to the next construction product</h2>
+<p>Start with the question the site asks, then check whether your data model can answer it. If the real question is whether a job can happen on Tuesday, a product that plans only machines or only people answers half of it. For SAM, joining the two halves was worth more than improving either one.</p>
+<p>Then follow the record back to where it starts. In SAM, shifts, transports, workshop jobs and equipment changes get entered on site. Before that, the platform ran a few hours out of date at the moments when accuracy mattered most.</p>
+<p>STRABAG manages more than 12,000 employees in SAM and is rolling it out to all 13 of its German directorates, under a six-year contract signed after almost three years as a partner. syniotec and its customers published those figures. They describe the product a team built, not design work alone.</p>
+<p>The full story, with screens, is in the <a href="/work/syniotec-sam/">SAM case study</a>. If you are building software for construction, rental or field teams and want a designer who does field research with dispatchers and site managers, <a href="/contact/">get in touch</a>.</p>
+""",
+        "related": ['syniotec-sam', 'syniotec-sam-mobile', 'syniotec-ds'],
+    },
+    {
         "slug": 'b2b-saas-design-system',
         "title": 'A B2B SaaS design system that holds',
         "date": "2026-12-07",

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(sessionStorage.getItem('nk-seen')==='1')document.documentElement.classList.add('pre-seen')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Construction software UX: plan the crew — Nodari Khomeriki</title>
+<meta name="description" content="Why construction software should plan the excavator, the qualified driver and the lorry together, and how that shaped SAM on desktop and on site.">
+<meta name="theme-color" content="#EBEBEB">
+
+<link rel="canonical" href="https://www.khomeriki.design/blog/construction-software-ux/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.khomeriki.design/blog/construction-software-ux/">
+<meta property="og:site_name" content="Nodari Khomeriki">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Construction software UX: plan the crew — Nodari Khomeriki">
+<meta property="og:description" content="Why construction software should plan the excavator, the qualified driver and the lorry together, and how that shaped SAM on desktop and on site.">
+<meta property="og:image" content="https://www.khomeriki.design/assets/og.jpg?v=246">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Construction software UX: plan the crew">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Construction software UX: plan the crew — Nodari Khomeriki">
+<meta name="twitter:description" content="Why construction software should plan the excavator, the qualified driver and the lorry together, and how that shaped SAM on desktop and on site.">
+<meta name="twitter:image" content="https://www.khomeriki.design/assets/og.jpg?v=246">
+<meta name="author" content="Nodari Khomeriki">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://www.khomeriki.design/blog/construction-software-ux/#article","mainEntityOfPage":"https://www.khomeriki.design/blog/construction-software-ux/","url":"https://www.khomeriki.design/blog/construction-software-ux/","headline":"Construction software UX: plan the crew","description":"Why construction software should plan the excavator, the qualified driver and the lorry together, and how that shaped SAM on desktop and on site.","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Person","@id":"https://www.khomeriki.design/#person","name":"Nodari Khomeriki","url":"https://www.khomeriki.design/"},"publisher":{"@id":"https://www.khomeriki.design/#person"},"isPartOf":{"@id":"https://www.khomeriki.design/#website"},"keywords":"Construction software, B2B SaaS, UX design","wordCount":1500,"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.khomeriki.design/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.khomeriki.design/blog/"},{"@type":"ListItem","position":3,"name":"Construction software UX: plan the crew","item":"https://www.khomeriki.design/blog/construction-software-ux/"}]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="Nodari Khomeriki — Blog" href="/blog/feed.xml">
+<meta property="article:published_time" content="2026-12-17">
+<meta property="article:author" content="https://www.khomeriki.design/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg?v=246" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=246">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/assets/css/glass.css?v=246">
+</head>
+
+<body data-page="blog">
+
+
+<div class="aurora" aria-hidden="true"><canvas id="fieldbg" class="fieldcv"></canvas><canvas id="nebula"></canvas><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i><i class="a5"></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="marks" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div id="cur" aria-hidden="true"></div>
+<div id="ring" aria-hidden="true"><b></b></div>
+<div id="trans" aria-hidden="true"><span></span></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/" data-trans="Home"><span class="eye eye--brand" data-eye="d" data-reach="120" style="aspect-ratio:370/480" aria-hidden="true"></span>Nodari&nbsp;<span>Khomeriki</span></a>
+    <nav class="nav-links mono" aria-label="Primary">
+      <a href="/work/" class="nav-hide" data-trans="Work"><span class="swap"><span>Work</span><span>Work</span></span></a>
+      <a href="/lab/" class="nav-hide" data-trans="AI Lab"><span class="swap"><span>AI Lab</span><span>AI Lab</span></span></a>
+      <a href="/blog/" aria-current="page" class="nav-hide" data-trans="Blog"><span class="swap"><span>Blog</span><span>Blog</span></span></a>
+      <a href="/experience/" class="nav-hide" data-trans="Experience"><span class="swap"><span>Experience</span><span>Experience</span></span></a>
+      <a href="/contact/" class="nav-cta mono nav-hide" data-mag=".25" data-trans="Contact">Let's create</a>
+      <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+    </nav>
+  </div>
+</header>
+
+<div id="menu" aria-hidden="true" inert>
+  <div class="mlinks">
+    <a href="/" data-trans="Home">Home</a>
+    <a href="/work/" data-trans="Work">Work</a>
+    <a href="/lab/" data-trans="AI Lab">AI Lab</a>
+    <a href="/blog/" aria-current="page" data-trans="Blog">Blog</a>
+    <a href="/experience/" data-trans="Experience">Experience</a>
+    <a href="/contact/" data-trans="Contact">Contact</a>
+  </div>
+  <div class="mfoot mono">
+    <span>contact@khomeriki.design</span>
+    <span>Tbilisi, Georgia</span>
+  </div>
+</div>
+
+<main>
+<article class="barticle" lang="en">
+  <header class="bhero">
+    <div class="wrap">
+      <div class="crumb mono">
+        <a href="/" data-trans="Home">Home</a> <span>/</span>
+        <a href="/blog/" data-trans="Blog" class="is-back">&larr;<span>Blog</span></a> <span>/</span>
+        <span aria-current="page">Construction software UX: plan the crew</span>
+      </div>
+      
+      <p class="bkicker mono tick">Construction software</p>
+      <h1 class="bh1">Construction software UX: plan the crew</h1>
+      <p class="bdek">Why construction software should plan the excavator, the qualified driver and the lorry together, and how that shaped SAM on desktop and on site.</p>
+      <p class="bmeta mono"><span class="bmeta-author">Nodari Khomeriki</span><span aria-hidden="true">·</span><time datetime="2026-12-17">Dec 17, 2026</time><span aria-hidden="true">·</span><span>7 min read</span></p>
+    </div>
+  </header>
+  <div class="bbody">
+    <div class="wrap">
+      <div class="bprose">
+
+<p>Construction software UX runs into a planning problem that no screen can hide. Nobody schedules an excavator. A foreman schedules an excavator, a driver who is allowed to operate it and a lorry to move it, and all three have to be free in the same slot. I have worked on syniotec’s Smart Asset Manager (SAM) as a senior UX/UI designer since July 2021, alongside two product managers, four developers and the field operations team. SAM is a platform for construction firms. It covers projects, requests, crews, equipment, warehouses, personnel, dispatch and the workshop. The <a href="/work/syniotec-sam/">SAM case study</a> shows the screens. This article explains the decisions behind them.</p>
+<h2>Construction software UX starts with one question</h2>
+<p>Construction software tends to come as one of two products. Fleet tools plan machines. Workforce tools plan people. A construction company needs both at once, because the question on site is simple: can this job happen on Tuesday?</p>
+<p>If you plan the machine in one tool and the operator in another, the schedule only works while somebody in the office remembers who holds which certificate. Once any one part gets planned on its own, the plan turns into fiction. SAM has eight object types, and six departments edit the same week. So the first design question came before any engineering question: what does a planner assign?</p>
+<h2>Make the crew the thing you assign</h2>
+<p>In SAM, the planning surface takes equipment and personnel in the same action. The crew becomes the object a planner assigns to a project. Customers define their own crew types, because a road-building crew and a pipeline crew have different shapes. Any template we fixed in advance would have been wrong for most of the market.</p>
+<p>This moves knowledge out of people’s heads and into the system, where the software can check it. Does the crew include someone qualified for that machine? Is everyone free that week? The planner still makes the call. They no longer have to make it from memory.</p>
+<h2>Treat qualifications as a scheduling constraint</h2>
+<p>A certificate that expires next month is a scheduling fact. In many companies it lives in a personnel file, where planners never look. In SAM, certificates, their expiry dates and their status sit in the scheduling view, next to the assignment. When the planner sees the expiry at the moment of booking, you avoid the kind of mistake that only surfaces when an inspector arrives on site.</p>
+<p>The same view shows absence and holiday. A planner gets one answer about availability instead of three systems agreeing by accident.</p>
+<h2>Give every request an identity</h2>
+<p>A request for a resource used to exist only as a conversation. You cannot queue, prioritise or measure a phone call. In SAM, a site can ask for a machine, equipment or people, and the request carries its own status from raised to approved. The foreman can check where the ask has got to without phoning the office again.</p>
+<p>I redesigned the request itself as part of a larger round on SAM. It starts from a pre-filled form with a map for the delivery point, so dispatchers and foremen answer fewer questions the system already knows. A request can go out on its own or join a bulk request. On the project profile, resources and open requests now share one table with a status bar, filters and sorting. Project information and its requests became one interface instead of two.</p>
+<p>STRABAG’s divisional planning described the effect in its own words: “SAM suggests suitable devices for the machine inquiries. That saves a lot of time and phone calls.”</p>
+<h2>Test navigation with the people who use it</h2>
+<p>As syniotec added modules, the sidebar grew into a list of everything the product could do. I regrouped it around the four things a planner thinks in: projects, equipment, personnel and collaboration. The result is a compact, collapsible rail that shows either icons or module names.</p>
+<p>We tested the navigation and request variants in A/B tests with construction users before the redesign shipped. A design review would have chosen between the variants on taste. I would rather let the people who plan sites every week pick between two working versions than guess on their behalf.</p>
+<h2>Use time and place as the two lenses</h2>
+<p>Everything in SAM resolves to time or place. A project is a location with a duration. A machine is a position with a schedule. An employee is availability with certificates attached. The calendar and the map therefore repeat across projects, equipment and personnel as shared views. A user learns them once and reads every part of the product with them.</p>
+<p>Geofences hang off the same map. A project or a warehouse gets a boundary, and a machine that leaves it raises an alarm. Security turns into a property of a place the user has already drawn, so nobody needs a separate tool for it.</p>
+<h2>Design for machines you did not sell</h2>
+<p>A construction company buys its fleet over twenty years from a dozen suppliers. SAM reads cross-manufacturer telematics and the AEMP 2.0 standard, so customers do not have to re-equip before they can start. The design consequence is uneven data. A machine that reports only its position has to sit beside one that reports hours, fuel and fault codes, and the sparse one must not look broken.</p>
+<p>For me this was the harder discipline. Each time an interface assumed rich telematics, it shut out the customer with a mixed, twenty-year-old fleet. That customer is most of the market.</p>
+<h2>Put the phone where the work happens</h2>
+<p>SAM’s original research found that field staff routed around the software because a phone call was faster. The desktop rebuild answered that for dispatchers and the office. The person driving to Hamburg with a machine on the back needed something else, and since 2022 I have also designed <a href="/work/syniotec-sam-mobile/">SAM mobile</a> for them.</p>
+<p>Nobody opens that app to manage assets. People open it to start a shift or to prove they delivered something. So the home screen works as a launcher of large tiles: look up equipment, add or edit it, configure its telematics, move it, track time, send it to the workshop. Tiles a role cannot use appear greyed out. Hiding them would leave people asking colleagues what they are missing.</p>
+<p>Time tracking opens on one sentence, such as “your shift starts in nine minutes”, and one full-width button. Leave requests sit beneath it with a plain status, pending or approved. A delivery shows a map, the time left and the ETA to the next stop, with a single confirm action in reach of a thumb. The bottom bar holds four tabs: Home, Fleet, Projects and Crew. The client is a German operation and crews call the workshop the Werkstatt, so the interface calls it that too.</p>
+<p>Technical inspections follow the same rule. An examiner completes the VDBUM protocol on a phone at the machine, with photographs and a signature, and SAM files it back into the equipment profile as a PDF. The proof stays with the asset instead of in somebody’s folder. Stehnle, a SAM customer, reports spending 45% less time on its yearly technical inspection paperwork. That figure describes the product our whole team built, not my design work alone.</p>
+<h2>One vocabulary across desktop and mobile</h2>
+<p>Different people built SAM’s six modules in different quarters. A shared library keeps them reading as one product: a named palette with its own status colours, buttons and inputs drawn in every state, tables in three densities and one administration page layout that every module is assembled into. The mobile app shares the same tokens, states and component behaviour, so a status in a driver’s hand means what it means on a dispatcher’s timeline. I wrote up that library in the <a href="/work/syniotec-ds/">syniotec design system case study</a> and in <a href="/blog/b2b-saas-design-system/">an earlier article on B2B SaaS design systems</a>.</p>
+<h2>What I would bring to the next construction product</h2>
+<p>Start with the question the site asks, then check whether your data model can answer it. If the real question is whether a job can happen on Tuesday, a product that plans only machines or only people answers half of it. For SAM, joining the two halves was worth more than improving either one.</p>
+<p>Then follow the record back to where it starts. In SAM, shifts, transports, workshop jobs and equipment changes get entered on site. Before that, the platform ran a few hours out of date at the moments when accuracy mattered most.</p>
+<p>STRABAG manages more than 12,000 employees in SAM and is rolling it out to all 13 of its German directorates, under a six-year contract signed after almost three years as a partner. syniotec and its customers published those figures. They describe the product a team built, not design work alone.</p>
+<p>The full story, with screens, is in the <a href="/work/syniotec-sam/">SAM case study</a>. If you are building software for construction, rental or field teams and want a designer who does field research with dispatchers and site managers, <a href="/contact/">get in touch</a>.</p>
+
+      </div>
+      <div class="btags wtags mono"><span class="wtag">Construction software</span><span class="wtag">B2B SaaS</span><span class="wtag">UX design</span></div>
+      <section class="bauthor" aria-labelledby="bauthor-h">
+        <div class="bauthor-eye" aria-hidden="true"><span class="eye eye--bauthor" data-eye="c" data-reach="120" style="aspect-ratio:425/480" aria-hidden="true"></span></div>
+        <div>
+          <h2 id="bauthor-h">Nodari Khomeriki</h2>
+          <p>Senior product and UX designer in Tbilisi, Georgia: B2B SaaS, fintech and design systems.</p>
+          <div class="bauthor-links mono">
+            <a href="/experience/" data-trans="Experience">Experience</a>
+            <a href="https://www.linkedin.com/in/nodari-khomeriki-401151b2/" target="_blank" rel="me noopener">LinkedIn</a>
+            <a href="/contact/" data-trans="Contact">Contact</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</article>
+
+<section class="pane brel" aria-labelledby="brel-h">
+  <div class="wrap">
+    <h2 class="slab mono tick" id="brel-h">Related case studies</h2>
+    <div class="wgrid">
+
+        <a class="wcard glass hoverable" href="/work/syniotec-sam/" data-cur="view" data-trans="Syniotec · SAM" data-tags="SaaS|Data viz|Design system" style="--gf:#7a7876;--gt:#232325">
+          <i class="gslab" aria-hidden="true"></i>
+          <div class="wshot"><span class="widx mono">01</span><img src="/assets/projects/syniotec-sam.jpg?v=246" alt="Syniotec · SAM — Platform for construction companies" loading="lazy" width="800" height="600"><span class="wpeek" aria-hidden="true"><span class="eye eye--card" data-eye="c" data-reach="140" style="aspect-ratio:425/480" aria-hidden="true"></span></span></div>
+          <div class="wmeta"><h2 class="h3">Syniotec · SAM</h2></div>
+          <p class="wnote">Platform for construction companies. Equipment and people planned as one crew.</p>
+          <div class="wtags mono"><span class="wtag">SaaS</span><span class="wtag">Data viz</span><span class="wtag">Design system</span></div>
+        </a>
+
+        <a class="wcard glass hoverable" href="/work/syniotec-sam-mobile/" data-cur="view" data-trans="Syniotec · SAM Mobile" data-tags="Mobile|SaaS" style="--gf:#75736f;--gt:#1f1f21">
+          <i class="gslab" aria-hidden="true"></i>
+          <div class="wshot"><span class="widx mono">02</span><img src="/assets/projects/syniotec-sam-mobile.jpg?v=246" alt="Syniotec · SAM Mobile — Smart Asset Manager on site" loading="lazy" width="800" height="600"><span class="wpeek" aria-hidden="true"><span class="eye eye--card" data-eye="p1" data-reach="140" style="aspect-ratio:430/480" aria-hidden="true"></span></span></div>
+          <div class="wmeta"><h2 class="h3">Syniotec · SAM Mobile</h2></div>
+          <p class="wnote">Smart Asset Manager on site. Shifts, transport, workshop and equipment.</p>
+          <div class="wtags mono"><span class="wtag">Mobile</span><span class="wtag">SaaS</span><span class="wtag is-sector">Field app</span></div>
+        </a>
+
+        <a class="wcard glass hoverable" href="/work/syniotec-ds/" data-cur="view" data-trans="Syniotec · Design System" data-tags="Design system|SaaS" style="--gf:#7a7876;--gt:#26262a">
+          <i class="gslab" aria-hidden="true"></i>
+          <div class="wshot"><span class="widx mono">03</span><img src="/assets/projects/syniotec-ds.jpg?v=246" alt="Syniotec · Design System — The Figma library behind SAM" loading="lazy" width="800" height="600"><span class="wpeek" aria-hidden="true"><span class="eye eye--card" data-eye="b" data-reach="140" style="aspect-ratio:644/480" aria-hidden="true"></span></span></div>
+          <div class="wmeta"><h2 class="h3">Syniotec · Design System</h2></div>
+          <p class="wnote">The Figma library behind SAM. 42 pages of foundations, components and page layouts.</p>
+          <div class="wtags mono"><span class="wtag">Design system</span><span class="wtag">SaaS</span></div>
+        </a>
+    </div>
+  </div>
+</section>
+
+<nav class="pager bpager" aria-label="Article navigation">
+  <a class="glass hoverable prev" href="/blog/b2b-saas-design-system/" data-trans="Blog"><span class="k mono">&larr; Older</span><span class="t">A B2B SaaS design system that holds</span></a>
+  <a class="pager-up mono" href="/blog/" data-trans="Blog">All 4 articles</a>
+  <span class="pager-empty" aria-hidden="true"></span>
+</nav>
+
+<section class="pane cta">
+  <div class="wrap">
+    <div class="slab mono tick" style="justify-content:center">Contact</div>
+    <a class="big" href="/contact/" data-cur="write" data-trans="Contact">Let's build<br><em>something real.</em></a>
+    <div style="margin-top:44px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap" data-rise=".1">
+      <a class="btn mono" href="/contact/" data-mag=".25" data-trans="Contact">Start a project</a>
+      <a class="btn ghost mono" href="mailto:contact@khomeriki.design">contact@khomeriki.design</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="peek-row" aria-hidden="true"><span class="eye pk pk--1" data-eye="d" data-reach="160" style="aspect-ratio:370/480" aria-hidden="true"></span><span class="eye pk pk--2" data-eye="c" style="aspect-ratio:425/480" aria-hidden="true"></span><span class="eye pk pk--3" data-eye="p1" data-reach="260" style="aspect-ratio:430/480" aria-hidden="true"></span><span class="eye pk pk--4" data-eye="b" style="aspect-ratio:644/480" aria-hidden="true"></span></div>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h2 class="mono">Navigate</h2>
+        <ul class="mono">
+          <li><a href="/">Home</a></li>
+          <li><a href="/work/">Work</a></li>
+          <li><a href="/lab/">AI Lab</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/experience/">Experience</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="mono">Enquiry</h2>
+        <ul class="mono">
+          <li><a href="mailto:contact@khomeriki.design">contact@khomeriki.design</a></li>
+          <li><a href="tel:+99599460466">+995 99 460466</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="mono">Elsewhere</h2>
+        <ul class="mono">
+          <li><a href="https://www.linkedin.com/in/nodari-khomeriki-401151b2/" target="_blank" rel="me noopener">LinkedIn</a></li>
+          <li><a href="https://dribbble.com/SimpleVibes" target="_blank" rel="me noopener">Dribbble</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="mono">Based in</h2>
+        <ul class="mono"><li>Tbilisi, Georgia</li><li>Working globally</li><li>Open to work</li></ul>
+      </div>
+    </div>
+    <div class="fmark" aria-hidden="true">NK</div>
+    <div class="fbar mono">
+      <span>© 2026 Nodari Khomeriki · <span lang="ka">ნოდარი ხომერიკი</span></span>
+      <span>Designed &amp; built in Tbilisi</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/gsap.min.js"></script>
+<script src="/assets/js/ScrollTrigger.min.js"></script>
+<script src="/assets/js/lenis.min.js"></script>
+<script src="/assets/js/glass.js?v=246"></script>
+<script src="/assets/js/eyes.js?v=246" defer></script>
+<script src="/assets/js/nebula.js?v=246" defer></script>
+<script src="/assets/js/peek.js?v=246" defer></script>
+</body>
+</html>
