@@ -96,6 +96,16 @@
       "permanent": true
     },
     {
+      "source": "/projects-1-1/:slug(11-corners|asorti|barclays-bank|barlepie|chat-bar|deutsche-bank|halyk-bank|halyk-cards|halyk-onboarding|halyk-open-banking|home-market|ioka|marketcolor|meetsland|miniso|mult-georgia|mvb-quiz|mvb-redesign|neuro-pilot|opla-delivery|opla-fulfilment|seu|seu-admin|seu-student|syniotec-ds|syniotec-ram|syniotec-ram-mobile|syniotec-sam|syniotec-sam-mobile|tales|tichera|veon|villey)",
+      "destination": "/work/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/projects-1-1/:slug(11-corners|asorti|barclays-bank|barlepie|chat-bar|deutsche-bank|halyk-bank|halyk-cards|halyk-onboarding|halyk-open-banking|home-market|ioka|marketcolor|meetsland|miniso|mult-georgia|mvb-quiz|mvb-redesign|neuro-pilot|opla-delivery|opla-fulfilment|seu|seu-admin|seu-student|syniotec-ds|syniotec-ram|syniotec-ram-mobile|syniotec-sam|syniotec-sam-mobile|tales|tichera|veon|villey)/",
+      "destination": "/work/:slug/",
+      "permanent": true
+    },
+    {
       "source": "/craft",
       "destination": "/lab/",
       "permanent": true
