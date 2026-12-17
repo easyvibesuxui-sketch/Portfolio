@@ -525,8 +525,9 @@ def head(title, desc, path, page, ld="", og_image=None, og_alt=None, og_type="we
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{og_image}">
 <meta name="author" content="Nodari Khomeriki">
-{person_ld() if page == "home" else ""}{ld}<link rel="icon" href="/favicon.ico" sizes="32x32">
+{person_ld() if page == "home" else ""}{ld}<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/favicon.svg?v={V}" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-96.png?v={V}" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v={V}">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">

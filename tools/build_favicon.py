@@ -50,7 +50,7 @@ def circle(im, size):
 
 def main(src, circle_px=None):
     eye = eyeball(src, circle_px)
-    sizes = {16: "favicon-16.png", 32: "favicon-32.png", 48: "favicon-48.png",
+    sizes = {16: "favicon-16.png", 32: "favicon-32.png", 48: "favicon-48.png", 96: "favicon-96.png",
              192: "favicon-192.png", 512: "favicon-512.png"}
     icons = {s: circle(eye, s) for s in sizes}
     for s, name in sizes.items():
