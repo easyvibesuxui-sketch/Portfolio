@@ -89,6 +89,53 @@ class PublicBuild(unittest.TestCase):
             self.assertIn('<a href="/blog/" class="nav-hide" data-trans="Blog">', page, rel)
             self.assertIn('<li><a href="/blog/">Blog</a></li>', page, rel)
 
+    def test_case_pages_link_the_posts_that_name_them(self):
+        """Reverse lookup of post["related"]: every case a post names links
+        back to it, cases no post names have no Writing block."""
+        expected = {}
+        for p in self.posts:
+            for slug in p.get("related", []):
+                expected.setdefault(slug, []).append(p["slug"])
+        self.assertTrue(expected)
+        for case in (ROOT / "work").glob("*/index.html"):
+            slug = case.parent.name
+            page = case.read_text(encoding="utf-8")
+            linked = re.findall(r'<section class="case-writing.*?</section>', page, re.S)
+            if slug not in expected:
+                self.assertEqual(linked, [], slug)
+                continue
+            self.assertEqual(len(linked), 1, slug)
+            hrefs = re.findall(r'href="/blog/([^"/]+)/"', linked[0])
+            self.assertEqual(hrefs, expected[slug], slug)
+
+    def test_case_pages_expected_today(self):
+        # the pairs AIL-237 asked for, so a broken lookup cannot pass silently
+        pairs = {
+            "syniotec-sam": ["construction-software-ux", "b2b-saas-design-system"],
+            "syniotec-sam-mobile": ["construction-software-ux", "b2b-saas-design-system"],
+            "syniotec-ds": ["construction-software-ux", "b2b-saas-design-system"],
+            "syniotec-ram": ["equipment-rental-software-ux"],
+            "syniotec-ram-mobile": ["equipment-rental-software-ux"],
+            "halyk-open-banking": ["open-banking-consent-ux"],
+            "halyk-onboarding": ["open-banking-consent-ux"],
+            "halyk-bank": ["open-banking-consent-ux"],
+        }
+        for case, posts in pairs.items():
+            page = self.read(f"work/{case}/index.html")
+            for post in posts:
+                self.assertIn(f'href="/blog/{post}/"', page, case)
+            self.assertNotIn("/blog/draft-placeholder/", page, case)
+
+    def test_home_links_the_three_newest_posts(self):
+        page = self.read("index.html")
+        block = re.search(r'<section class="s-writing.*?</section>', page, re.S)
+        self.assertIsNotNone(block)
+        hrefs = re.findall(r'href="/blog/([^"/]+)/"', block.group(0))
+        self.assertEqual(hrefs, [p["slug"] for p in self.posts[:3]])
+        for p in self.posts[:3]:
+            self.assertIn(f'<time datetime="{p["date"]}">', block.group(0))
+        self.assertNotIn("/blog/draft-placeholder/", page)
+
 
 class EmptyBuild(unittest.TestCase):
     """No published posts yet: empty state, noindex, out of sitemap."""
@@ -154,6 +201,14 @@ class DraftPreviewBuild(unittest.TestCase):
         page = (self.tmp / "blog/index.html").read_text(encoding="utf-8")
         self.assertIn('class="blist"', page)
         self.assertIn('<span class="bdraft">Draft</span>', page)
+
+    def test_draft_never_linked_from_cases_or_home(self):
+        # draft-placeholder names syniotec-ds and syniotec-sam as related
+        for rel in ["index.html", "work/syniotec-ds/index.html", "work/syniotec-sam/index.html"]:
+            page = (self.tmp / rel).read_text(encoding="utf-8")
+            self.assertNotIn("/blog/draft-placeholder/", page, rel)
+            self.assertNotIn('class="case-writing', page, rel)
+            self.assertNotIn('class="s-writing', page, rel)
 
     def test_plain_build_after_preview_removes_draft(self):
         build(self.tmp)

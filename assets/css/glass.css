@@ -4389,3 +4389,25 @@ h1,h2,h3,h4,.h1,.h2,.h3,.gh1,.gh2,.gfill-h,.gpin-h,.gclients-h,.gcta-mark {
   .bpost-title, .bpost-cover img { transition: none; }
   .bpost-a:hover .bpost-cover img { transform: none; }
 }
+
+/* v247 · crawl path to the blog (AIL-237) ────────────────────────────
+   Case study "Writing" block (posts whose `related` names the case) and
+   the home "From the blog" list. Both reuse the /blog/ index rows. */
+.case-writing { padding-bottom: 0; }
+.case-writing .blist { margin-top: 20px; }
+.case-writing + .related-work { padding-top: clamp(48px,7vh,88px); }
+.s-writing { padding: clamp(80px,13vh,170px) var(--gut) 0; }
+.s-writing .eyebrow { color: var(--paper-faint); }
+.s-writing-h { font-weight: 600; letter-spacing: -.045em; font-size: clamp(1.9rem,5vw,4rem); margin: 14px 0 clamp(24px,4vh,44px); }
+.blist--mini .bpost-a { grid-template-columns: 176px minmax(0,1fr); padding: clamp(20px,2.4vw,30px) 0; }
+.blist--mini .bpost-title { max-width: 40ch; font-size: clamp(1.2rem,2vw,1.6rem); }
+.s-writing-all { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px;
+  font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--paper);
+  text-decoration: underline; text-decoration-color: var(--ember); text-underline-offset: 4px; }
+.s-writing-all:hover, .s-writing-all:focus-visible { color: var(--ember-ink); }
+@media (max-width: 1100px) { .blist--mini .bpost-a { grid-template-columns: 144px minmax(0,1fr); } }
+@media (max-width: 760px) {
+  .case-writing { padding-top: 0; }
+  .case-writing + .related-work { padding-top: 48px; }
+  .blist--mini .bpost-a { grid-template-columns: minmax(0,1fr); gap: 8px; padding: 20px 0; }
+}

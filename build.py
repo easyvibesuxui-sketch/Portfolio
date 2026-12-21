@@ -16,7 +16,7 @@ from lab import LAB
 from blog import published_posts as blog_published_posts, show_drafts as blog_show_drafts
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-V = "246"                       # cache-buster for css/js
+V = "247"                       # cache-buster for css/js
 
 SITE = "https://www.khomeriki.design"   # apex 307s to www, so www is canonical
 EMAIL = "contact@khomeriki.design"
@@ -849,6 +849,9 @@ def page_home():
   </div>
 </section>
 
+<!-- 7b ───────────────────────────── latest writing -->
+{home_writing()}
+
 <!-- 8 ────────────────────── footer, dark: they are peering over it -->
 {peek_row()}
 <section class="s9">
@@ -867,6 +870,7 @@ def page_home():
       <nav class="s9-nav">
         <a href="/work/" data-trans="Work">Work</a>
         <a href="/lab/" data-trans="AI Lab">AI Lab</a>
+        <a href="/blog/" data-trans="Blog">Blog</a>
         <a href="/experience/" data-trans="Experience">Experience</a>
         <a href="/contact/" data-trans="Contact">Contact</a>
       </nav>
@@ -1115,6 +1119,53 @@ def blog_row(post):
           <span class="bpost-cover">{cover}</span>
         </a>
       </li>'''
+
+
+def posts_about(slug):
+    """Published posts whose `related` names this case study, newest first.
+    Drafts never show up here, not even in a BLOG_DRAFTS=1 preview."""
+    return [p for p in blog_published_posts() if slug in p.get("related", [])]
+
+
+def case_writing(slug):
+    """"Writing" block on a case study: the posts written about it."""
+    posts = posts_about(slug)
+    if not posts:
+        return ""
+    return f'''
+<section class="case-writing pane" aria-labelledby="case-writing-h">
+  <div class="wrap">
+    <h2 id="case-writing-h">Writing</h2>
+    <ul class="blist" role="list">
+{chr(10).join(blog_row(p) for p in posts)}
+    </ul>
+  </div>
+</section>'''
+
+
+def home_writing(limit=3):
+    """Home: the newest published posts as plain title + date links."""
+    posts = blog_published_posts()
+    if not posts:
+        return ""
+    rows = "\n".join(
+        f'''      <li class="bpost">
+        <a class="bpost-a" href="/blog/{html.escape(p["slug"], quote=True)}/" data-trans="Blog">
+          <span class="bpost-meta mono"><time datetime="{p["date"]}">{blog_date(p)}</time></span>
+          <span class="bpost-copy"><span class="bpost-title">{html.escape(p["title"])}</span></span>
+        </a>
+      </li>''' for p in posts[:limit])
+    n = len(posts)
+    return f'''<section class="s-writing" aria-labelledby="s-writing-h">
+  <div class="wrap">
+    <p class="mono eyebrow">Writing</p>
+    <h2 class="s-writing-h" id="s-writing-h">From the blog.</h2>
+    <ul class="blist blist--mini" role="list">
+{rows}
+    </ul>
+    <a class="s-writing-all mono" href="/blog/" data-trans="Blog">All {n} article{"s" if n != 1 else ""} &rarr;</a>
+  </div>
+</section>'''
 
 
 def page_blog():
@@ -2069,7 +2120,7 @@ def page_case(idx):
 {insight}
 {solution}
 {outcome}
-{gallery}
+{gallery}{case_writing(slug)}
 {f'<section class="related-work pane"><div class="wrap"><h2>Related work</h2><div>{related_html}</div></div></section>' if related_html else ''}
 
 <nav class="pager" aria-label="Project navigation">
