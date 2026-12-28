@@ -9,7 +9,7 @@ never drift apart between pages.
 
     python3 build.py
 """
-import os, json, re, shutil, struct, sys, glob, html
+import os, json, re, shutil, struct, sys, glob, html, hashlib
 from cases import CASES
 from cv import ROLES as CV_ROLES, EDUCATION, CERTS, LANGUAGES, TOOLS
 from lab import LAB
@@ -2147,21 +2147,109 @@ PAGES = {
     "404.html":              page_404,
 }
 
-def write_sitemap():
-    """sitemap.xml + robots.txt, generated so they can never miss a page."""
-    urls = []
-    for path in PAGES:
-        if path == "404.html" or path in SITEMAP_SKIP:
-            continue
-        urls.append(SITE + "/" + path[:-len("index.html")])
-    body = "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)
+# <lastmod> for pages without a date of their own. Committed, not deployed:
+# path -> {"date", "hash"}. The date moves only when the page's content hash does.
+SITEMAP_DATES = "sitemap-dates.json"
+
+
+def content_hash(page):
+    """Hash of what a crawler would call the page's content: <title>, meta
+    description and <main>. Header/footer chrome and ?v= cache-busters are left
+    out, so a V bump or a nav tweak does not touch <lastmod>."""
+    parts = [re.search(r"<title>.*?</title>", page, re.S),
+             re.search(r'<meta name="description"[^>]*>', page),
+             re.search(r"<main\b.*?</main>", page, re.S)]
+    text = "\n".join(m.group(0) for m in parts if m) or page
+    text = re.sub(r"\?v=[\w.-]+", "", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
+def git_content_date(path, current):
+    """Seed for a page the manifest has not seen: the date of the newest commit
+    that changed its content (walks the committed versions of the generated HTML
+    and skips commits that only bumped ?v= or chrome). None if the page is new,
+    differs from the last committed version, or git is unavailable."""
+    import subprocess
+    try:
+        log = subprocess.run(["git", "log", "--format=%H %cs", "--", path], cwd=ROOT,
+                             capture_output=True, text=True, check=True).stdout.split()
+        commits = list(zip(log[0::2], log[1::2]))
+        if not commits:
+            return None
+        cat = subprocess.Popen(["git", "cat-file", "--batch"], cwd=ROOT,
+                               stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    try:
+        date = None
+        for sha, day in commits:               # newest first
+            cat.stdin.write(f"{sha}:{path}\n".encode())
+            cat.stdin.flush()
+            header = cat.stdout.readline().split()
+            if len(header) < 3 or header[1] != b"blob":   # "<obj> missing" etc.
+                break
+            blob = cat.stdout.read(int(header[2]) + 1)[:-1]
+            if content_hash(blob.decode("utf-8", "replace")) != current:
+                break
+            date = day
+        return date
+    finally:
+        cat.stdin.close()
+        cat.wait()
+
+
+def page_lastmod(pages):
+    """path -> YYYY-MM-DD for every sitemap page.
+    Blog posts: `updated` or `date`. /blog/: the newest post's date.
+    Everything else: SITEMAP_DATES, re-dated to today when the content hash changes."""
+    import datetime
+    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    posts = {f'blog/{p["slug"]}/index.html': p for p in blog_posts() if not p.get("draft")}
+    manifest_path = os.path.join(ROOT, SITEMAP_DATES)
+    try:
+        with open(manifest_path, encoding="utf-8") as f:
+            old = json.load(f)
+    except (OSError, ValueError):
+        old = {}
+    new, dates = {}, {}
+    for path, page in pages.items():
+        if path in posts:
+            dates[path] = posts[path].get("updated") or posts[path]["date"]
+        elif path == "blog/index.html" and posts:
+            dates[path] = max(p["date"] for p in posts.values())
+        else:
+            h = content_hash(page)
+            prev = old.get(path)
+            if prev and prev.get("hash") == h:
+                date = prev["date"]
+            elif prev:
+                date = today
+            else:
+                date = git_content_date(path, h) or today
+            new[path] = {"date": date, "hash": h}
+            dates[path] = date
+    # one entry per line, sorted: small diffs, few merge conflicts
+    body = ",\n".join(f"  {json.dumps(k)}: {json.dumps(new[k], sort_keys=True)}" for k in sorted(new))
+    with open(manifest_path, "w", encoding="utf-8") as f:
+        f.write("{\n" + body + "\n}\n")
+    return dates
+
+
+def write_sitemap(built):
+    """sitemap.xml + robots.txt, generated so they can never miss a page.
+    `built` maps each PAGES path to the HTML just written."""
+    paths = [p for p in PAGES if p != "404.html" and p not in SITEMAP_SKIP]
+    lastmod = page_lastmod({p: built[p] for p in paths})
+    body = "".join(f"  <url><loc>{SITE}/{p[:-len('index.html')]}</loc>"
+                   f"<lastmod>{lastmod[p]}</lastmod></url>\n" for p in paths)
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 + body + '</urlset>\n')
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-    print(f"  sitemap.xml                {len(urls):>7} urls")
+    print(f"  sitemap.xml                {len(paths):>7} urls")
 
 def write_llms():
     """llms.txt (llmstxt.org): who Nodari is and what is on the site, for AI assistants."""
@@ -2204,14 +2292,15 @@ def main():
         PAGES[f'blog/{post["slug"]}/index.html'] = (lambda post=post: page_blog_post(post))
     prune_blog_dirs({p["slug"] for p in posts})
 
+    built = {}
     for path, fn in PAGES.items():
         full = os.path.join(ROOT, path)
         os.makedirs(os.path.dirname(full), exist_ok=True)
-        html = fn()
+        html = built[path] = fn()
         with open(full, "w", encoding="utf-8") as f:
             f.write(html)
         print(f"  {path:26} {len(html):>7,} bytes")
-    write_sitemap()
+    write_sitemap(built)
     write_llms()
     write_blog_feed()
     print(f"\n{len(PAGES)} pages · {len(PROJECTS)} projects · {len(CASES)} case studies · assets v{V}")

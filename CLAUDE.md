@@ -34,6 +34,7 @@ assets/projects/<slug>/   case-study images, filled in filename order (01.jpg, 0
 assets/lab/<slug>.jpg     AI Lab card images
 tools/          image/video pipelines (not deployed)
 vercel.json     clean URLs, trailing slash, cache headers, redirects
+sitemap-dates.json  <lastmod> manifest (page -> content hash + date); build.py updates it, commit it with the build
 .vercelignore   keeps *.py, tools/, README.md off the deployed site
 _headers        legacy (Netlify-style), not used by Vercel
 ```
