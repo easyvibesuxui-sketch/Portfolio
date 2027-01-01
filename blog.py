@@ -31,6 +31,56 @@ import os
 POSTS = [
     # Same-day posts keep this list order (the sort is stable).
     {
+        "slug": 'ai-product-designer-workflow',
+        "title": 'My AI workflow as a product designer',
+        "date": "2027-01-01",
+        "description": 'How I split product design work with AI: I decide what to build and the rules, the model writes the code. Three live builds, what broke and the honesty rules.',
+        "tags": ['AI workflow', 'Product design', 'Prototyping'],
+        "cover": None,
+        "cover_alt": "",
+        "body": """
+<p>Most talk about an AI workflow for product designers is about speed. For me the bigger change is what I hand over at the end: a link people can use, where I used to hand over a Figma file people could only look at. During 2026 I built 31 projects with AI, and each of them has a live URL in my <a href="/lab/">AI Lab</a>. This site is one of them. My day job has not changed: I have been a senior UX designer at syniotec since July 2021, working on enterprise software for construction and rental firms. This article covers how I split the work with the models, three builds that show the split, where it went wrong, and the rules I keep so the work stays honest.</p>
+<h2>The split: I decide, the model produces</h2>
+<p>The clearest statement of the split is on the lab card for <a href="/lab/#my-toolkits">My ToolKit</a>, a set of 34 browser utilities: a JSON formatter, a HEIC converter, PDF merge, a hash generator, a colour and contrast checker and more. AI produced the front end, the tool logic, the copy, the translations into nine languages and the SEO. My job was to decide what to build and what the rules were. I don’t hand-write front-end code, and I don’t claim to.</p>
+<p>A rule, in practice, is a product decision that the code has to carry. For My ToolKit it was one promise: nothing gets uploaded. HEIC files are decoded by the device’s own graphics stack, hashes come from Web Crypto, and PDFs are assembled in memory. The site has no upload endpoint to trust, because nobody ever wrote one. I made that call. The model wrote the code that keeps it.</p>
+<p>The second rule was structural. All 34 tools share one shell: the same input panel, the same result block, the same copy and download actions. With that shell in place, a 35th tool costs the model very little to generate. Whether it belongs on the site is still my decision, and it is the part of the job that takes judgement.</p>
+<h2>Example one: this portfolio</h2>
+<p><a href="/lab/#khomeriki-design">khomeriki.design</a> has no framework and no page builder. A Python script generates every static page from one shell, so the navigation, footer and meta tags can’t drift apart. To edit content, I edit a Python list. This article is an entry in one of those lists too.</p>
+<p>The moving background is a GPU particle field. The reference implementation I started from pushed 50,000 particles through a JavaScript loop. Moving the whole simulation into a vertex shader brought it down to one draw call and 12KB, where three.js would have cost 600KB. On a portfolio, how much a page weighs is a design decision as much as an engineering one.</p>
+<p>AI got me to a running site fast. Most of the time after that went on contrast, layout drift and cache headers. A demo never has to deal with those. A site people visit can’t skip them.</p>
+<h2>Example two: an audit tool that has to show its numbers</h2>
+<p><a href="/lab/#uxaudit-ai">UXAudit AI</a> takes a URL and returns a UX and conversion audit in about thirty seconds. It grades the page against WCAG 2.1 and Nielsen’s ten heuristics and ranks each finding by impact divided by effort. It is still in progress: URL and screenshot audits run, while Flow Mode and the paid tiers are being finished.</p>
+<p>Most of the design work on this product went into rules for what the model may say. AI design feedback tends to come back as adjectives, such as “the hierarchy could be clearer”. You can’t act on that. So every finding has to carry a measurement: a 2.1:1 contrast ratio, content 69px past the fold, the exact success criterion that fails. You can argue with a measurement and you can fix it.</p>
+<p>The ranking is the second rule. Twenty findings of equal weight leave a team stuck. Three high-impact findings that need ten minutes of CSS get fixed the same afternoon.</p>
+<p>The tool also has to pass its own test. Its buttons are light blue with dark text, because white text on a mid-blue tops out at 5.2:1. That meets AA and misses AAA, so the conventional choice would have failed the product’s own audit, and the site says so. It also says that a failed audit is never charged. The failure case is where a tool like this earns trust or loses it.</p>
+<h2>Example three: six answers to one brief</h2>
+<p>Six entries in the lab answer the same brief: admissions pages for International Black Sea University (IBSU) in Tbilisi. One speaks to school-leavers in five scroll chapters. One is a marble-and-serif counter-proposal. One is a hall with six doors that an ink stickman walks through. One is for international applicants, built around the documents they have to notarise. Two tell the same story of a child growing up, one with generated frames and one as an animated film, with identical copy, structure and grant rules.</p>
+<p>Two directions for one brief are cheap for a designer to make and valuable for a client, because the question stops being “do you like it?” and becomes “which one?”. With AI writing the code, I can bring working pages to that conversation, where I used to bring mock-ups.</p>
+<p>Working versions also show their costs. The ink gallery takes about fifteen seconds to load and asks for effort before it gives anything back. That suits a school-leaver browsing at midnight and fails a parent checking tuition fees, which is why it sits beside conventional proposals and doesn’t replace them. A static mock-up would have hidden that trade.</p>
+<h2>Where it fought back</h2>
+<p>The lab cards list the problems as well as the wins. Three of them taught me the most.</p>
+<p>Tone. <a href="/lab/#belly-bell">Belly Bell</a> offers pregnancy and fertility calculators, and it is the project where I argued with the generated drafts most. AI will write in a more confident voice than a health subject deserves. The editorial rules exist to stop it: the site names Naegele’s rule, frames a due date as a window rather than a day, labels the Chinese gender predictor as entertainment with no scientific basis, and defers to a midwife or obstetrician on every page.</p>
+<p>Growth without pruning. On <a href="/lab/#myclacks">myclacks</a>, a set of financial calculators in fourteen languages, the tool list grew faster than the navigation did. Generation makes adding easy and makes pruning invisible. One percentage calculator ended up in two sections.</p>
+<p>Details at the edges. On one of the IBSU concepts, the hero headline breaks mid-word at some widths, “carved in ston / e”, because a word-break rule on the display type was set too aggressively. The lab card lists it as a known issue, so a reader doesn’t have to find it first.</p>
+<p>None of these were code problems a model could have caught by itself. Each one needed a person to decide what the product should be.</p>
+<h2>The honesty rules I keep</h2>
+<p>Building in public with AI needs rules about what you say you made. I keep three.</p>
+<ul>
+  <li><strong>Say which media is generated.</strong> The imagery on <a href="/lab/#hadal-house">Hadal House</a>, MyPoker and Space Odyssey was made with Kling, and each page says so.</li>
+  <li><strong>Leave empty numbers empty.</strong> The counters on Gifty’s landing page read zero because they are wired to real figures that have not arrived yet. On Inverse, the platform price is marked as awaiting commercial sign-off. A client might plan around a number, so it should say when it isn’t settled.</li>
+  <li><strong>Say what I didn’t do.</strong> AI wrote the code for these projects. I decided what they are for, what they must never do and when they were good enough to publish.</li>
+</ul>
+<h2>The same split in client work</h2>
+<p>This split between model and person runs through my enterprise work too. In <a href="/work/syniotec-ram/">syniotec RAM</a>, the rental platform I design, the handover at the depot gate is the document that decides return disputes. The person doing it stands in a yard with a phone and a customer waiting, and every field they have to type is a field they will guess. So the model reads tank level, soiling and visible damage from the handover photographs and proposes them. The operator confirms or corrects them and signs.</p>
+<p>The model drafts and a person signs, because the document only has value when somebody is accountable for it. I build my lab projects the same way. The model produces the code and copy, and I decide what goes live under my name. The Inverse stocktaking tool follows the same rule: the system counts what it can see on a shelf photo and says how sure it is, and nothing reaches the ledger until a person confirms it.</p>
+<h2>What changes for a product designer</h2>
+<p>The design questions move earlier and get sharper. What is this product for? Which rule must it never break? What does done mean? The model can’t answer those for you, and it will build whatever you give it, including the wrong thing.</p>
+<p>I have also taken courses on the tools: Anthropic’s Claude Code in Action and Building with the Claude API courses, and the Interaction Design Foundation’s AI for Designers course, which I finished with distinction in the top 10% of the class.</p>
+<p>You can open every project mentioned here, with its stack and my notes, in the <a href="/lab/">AI Lab</a>, and see the same model-drafts, person-signs rule in a shipped enterprise product in the <a href="/work/syniotec-ram/">RAM case study</a>. If you are hiring a product designer who can take an idea to a working, live prototype and knows where the model stops, <a href="/contact/">get in touch</a>.</p>
+""",
+        "related": ['syniotec-ram'],
+    },
+    {
         "slug": 'construction-software-ux',
         "title": 'Construction software UX: plan the crew',
         "date": "2026-12-17",

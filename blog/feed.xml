@@ -6,7 +6,15 @@
     <atom:link href="https://www.khomeriki.design/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Longer notes on enterprise product design, design systems and building with AI — what was decided, why, and what it cost.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 17 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0000</lastBuildDate>
+    <item>
+      <title>My AI workflow as a product designer</title>
+      <link>https://www.khomeriki.design/blog/ai-product-designer-workflow/</link>
+      <guid isPermaLink="true">https://www.khomeriki.design/blog/ai-product-designer-workflow/</guid>
+      <description>How I split product design work with AI: I decide what to build and the rules, the model writes the code. Three live builds, what broke and the honesty rules.</description>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0000</pubDate>
+      <author>contact@khomeriki.design (Nodari Khomeriki)</author><category>AI workflow</category><category>Product design</category><category>Prototyping</category>
+    </item>
     <item>
       <title>Construction software UX: plan the crew</title>
       <link>https://www.khomeriki.design/blog/construction-software-ux/</link>

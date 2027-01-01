@@ -91,6 +91,7 @@
 ## Blog
 
 - [Blog](https://www.khomeriki.design/blog/)
+- [My AI workflow as a product designer](https://www.khomeriki.design/blog/ai-product-designer-workflow/): How I split product design work with AI: I decide what to build and the rules, the model writes the code. Three live builds, what broke and the honesty rules.
 - [Construction software UX: plan the crew](https://www.khomeriki.design/blog/construction-software-ux/): Why construction software should plan the excavator, the qualified driver and the lorry together, and how that shaped SAM on desktop and on site.
 - [A B2B SaaS design system that holds](https://www.khomeriki.design/blog/b2b-saas-design-system/): How I documented components, states and page patterns for a six-module B2B SaaS platform, so new requirements could join a shared system.
 - [Equipment rental software UX at the gate](https://www.khomeriki.design/blog/equipment-rental-software-ux/): How I designed rental software around overuse alerts, handover evidence and billing, the moments where equipment rental operations can lose money.
