@@ -19,6 +19,11 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 V = "248"                       # cache-buster for css/js
 
 SITE = "https://www.khomeriki.design"   # apex 307s to www, so www is canonical
+# Self-hosted Umami visitor counter (cookieless). data-domains: only the live www host
+# counts, so local and preview builds send nothing.
+UMAMI_TAG = ('<script defer src="https://stats.23-88-49-185.sslip.io/script.js" '
+             'data-website-id="0e5886f5-acda-412f-9df9-3fdc83607104" '
+             'data-domains="www.khomeriki.design"></script>')
 EMAIL = "contact@khomeriki.design"
 PHONE = "+995 99 460466"
 PHONE_HREF = "+99599460466"
@@ -534,6 +539,7 @@ def head(title, desc, path, page, ld="", og_image=None, og_alt=None, og_type="we
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/assets/css/glass.css?v={V}">
+{UMAMI_TAG}
 </head>
 
 <body data-page="{page}">
