@@ -4411,3 +4411,9 @@ h1,h2,h3,h4,.h1,.h2,.h3,.gh1,.gh2,.gfill-h,.gpin-h,.gclients-h,.gcta-mark {
   .case-writing + .related-work { padding-top: 48px; }
   .blist--mini .bpost-a { grid-template-columns: minmax(0,1fr); gap: 8px; padding: 20px 0; }
 }
+
+/* v248 · end-of-case call to action (AIL-417): one line + "Email me",
+   between the case body and Related work. Two full panes back to back
+   left ~360px of empty ground between them on desktop. */
+.case-cta { padding-bottom: 0; }
+.case-cta + .related-work { padding-top: clamp(48px,7vh,88px); }

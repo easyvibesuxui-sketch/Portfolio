@@ -102,3 +102,4 @@
 - [Work](https://www.khomeriki.design/work/)
 - [Experience & CV](https://www.khomeriki.design/experience/)
 - [Contact](https://www.khomeriki.design/contact/)
+- [Design system audit](https://www.khomeriki.design/design-system-audit/): A design system audit for B2B SaaS teams whose modules have started to drift: components and states, tokens, tables and forms, and where the built product differs from the library.

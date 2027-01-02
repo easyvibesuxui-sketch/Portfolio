@@ -16,7 +16,7 @@ from lab import LAB
 from blog import published_posts as blog_published_posts, show_drafts as blog_show_drafts
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-V = "247"                       # cache-buster for css/js
+V = "248"                       # cache-buster for css/js
 
 SITE = "https://www.khomeriki.design"   # apex 307s to www, so www is canonical
 EMAIL = "contact@khomeriki.design"
@@ -657,10 +657,72 @@ def cta(title="Let's build<br><em>something real.</em>"):
 '''
 
 
+AUDIT_URL = "/design-system-audit/"
+
+
+def mailto(subject):
+    """mailto: link to EMAIL with the subject URL-encoded."""
+    from urllib.parse import quote
+    return f"mailto:{EMAIL}?subject={quote(subject, safe='')}"
+
+
+def work_with_me(style=""):
+    """"Work with me" block: home (above the closing band) and /contact/."""
+    return f'''
+<section class="pane" aria-labelledby="wwm-h"{f' style="{style}"' if style else ''}>
+  <div class="wrap">
+    <div class="grid">
+      <div class="c5"><h2 class="h2" id="wwm-h" data-chars>Work with me</h2></div>
+      <div class="c7">
+        <div data-lines>
+          <p class="lead">Contract: product areas redesigned end to end, and design systems with documented states.</p>
+          <p class="lead" style="margin-top:18px">Roles: senior or lead product designer.</p>
+        </div>
+        <div style="margin-top:40px;display:flex;gap:14px 22px;align-items:center;flex-wrap:wrap" data-rise=".1">
+          <a class="btn mono" href="{mailto("Project enquiry")}" data-mag=".25">Project enquiry</a>
+          <a class="btn ghost mono" href="{mailto("Role enquiry")}" data-mag=".25">Role enquiry</a>
+          <a class="s-writing-all mono" href="{AUDIT_URL}" style="margin-top:0">Design system audit</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+'''
+
+
+# End-of-case call to action: slug -> (line, enquiry topic, link the audit page)
+CASE_CTA = {
+    "syniotec-ds":        ("Need a design system that holds as the product grows?", "design system", True),
+    "syniotec-ram":       ("Building rental or fleet software?", "rental software", False),
+    "syniotec-sam":       ("Building construction or planning software?", "construction software", False),
+    "halyk-open-banking": ("Designing consent or open banking flows?", "open banking", False),
+    "halyk-bank":         ("Working on a banking or fintech product?", "fintech", False),
+}
+
+
+def case_cta(slug):
+    """One line and an "Email me" button, between the case body and Related work."""
+    if slug not in CASE_CTA:
+        return ""
+    line, topic, audit = CASE_CTA[slug]
+    link = (f'<a class="s-writing-all mono" href="{AUDIT_URL}" style="margin-top:0">Design system audit</a>'
+            if audit else "")
+    return f'''
+<section class="pane case-cta" aria-labelledby="case-cta-h">
+  <div class="wrap">
+    <h2 class="h3" id="case-cta-h">{line}</h2>
+    <div style="margin-top:24px;display:flex;gap:14px 22px;align-items:center;flex-wrap:wrap">
+      <a class="btn mono" href="{mailto(f"Project enquiry: {topic} (from {slug})")}" data-mag=".25">Email me</a>{link}
+    </div>
+  </div>
+</section>'''
+
+
 PHEAD_EYE = {"Work": "c", "AI Lab": "b", "Blog": "p1", "Experience": "p1", "Contact": "d"}
 
 
 def phead(eyebrow, line1, line2, lead, crumb="Home"):
+    second = f'\n      <span data-chars style="display:block" class="em">{line2}</span>' if line2 else ""
     return f'''
 <section class="phead">
   {eye(PHEAD_EYE.get(eyebrow, "c"), "eye--phead", 320)}
@@ -668,8 +730,7 @@ def phead(eyebrow, line1, line2, lead, crumb="Home"):
   <div class="wrap">
     <div class="crumb mono"><a href="/" data-trans="Home" class="is-back">&larr;<span>{crumb}</span></a> <span>/</span> <span>{eyebrow}</span></div>
     <h1>
-      <span data-chars style="display:block">{line1}</span>
-      <span data-chars style="display:block" class="em">{line2}</span>
+      <span data-chars style="display:block">{line1}</span>{second}
     </h1>
     <p class="lead" data-rise=".1">{lead}</p>
   </div>
@@ -851,6 +912,9 @@ def page_home():
 
 <!-- 7b ───────────────────────────── latest writing -->
 {home_writing()}
+
+<!-- 7c ───────────────────────────── work with me -->
+{work_with_me()}
 
 <!-- 8 ────────────────────── footer, dark: they are peering over it -->
 {peek_row()}
@@ -1625,7 +1689,7 @@ def page_contact():
     </div>
   </div>
 </section>
-
+{work_with_me("padding-top:0;padding-bottom:0")}
 <section class="pane pane--lift">
   <div class="wrap">
     <div class="slab mono tick">Enquiry</div>
@@ -2120,7 +2184,7 @@ def page_case(idx):
 {insight}
 {solution}
 {outcome}
-{gallery}{case_writing(slug)}
+{gallery}{case_writing(slug)}{case_cta(slug)}
 {f'<section class="related-work pane"><div class="wrap"><h2>Related work</h2><div>{related_html}</div></div></section>' if related_html else ''}
 
 <nav class="pager" aria-label="Project navigation">
@@ -2136,6 +2200,99 @@ def page_case(idx):
 </main>
 ''' + footer()
 
+# ================================================================ DESIGN SYSTEM AUDIT
+AUDIT_TITLE = "Design system audit for B2B SaaS teams | Nodari Khomeriki"
+AUDIT_DESC = ("A design system audit for B2B SaaS teams whose modules have started to drift: "
+              "components and states, tokens, tables and forms, and where the built product "
+              "differs from the library.")
+AUDIT_LOOK = [
+    "Components and their states: is every state drawn and documented?",
+    "Tokens: colour, type and spacing, and where the product breaks them.",
+    "Tables, forms and status: the parts B2B products use most.",
+    "Figma and code: where the built product differs from the library.",
+]
+AUDIT_GET = [
+    "A written report with the issues ranked by impact.",
+    "A fix plan your team can run, or that we run together.",
+    "A walkthrough call with your designers and developers.",
+]
+
+
+def audit_ld():
+    """WebPage (about the audit Service) + BreadcrumbList for /design-system-audit/."""
+    url = SITE + AUDIT_URL
+    page = {
+        "@type": "WebPage",
+        "@id": url + "#page",
+        "url": url,
+        "name": AUDIT_TITLE,
+        "description": AUDIT_DESC,
+        "inLanguage": "en",
+        "isPartOf": {"@id": SITE + "/#website"},
+        "about": {
+            "@type": "Service",
+            "name": "Design system audit",
+            "serviceType": "Design system audit",
+            "description": AUDIT_DESC,
+            "audience": {"@type": "BusinessAudience", "name": "B2B SaaS teams"},
+            "provider": {"@type": "Person", "@id": SITE + "/#person", "name": "Nodari Khomeriki", "url": SITE + "/"},
+        },
+    }
+    crumbs = {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Design system audit", "item": url},
+        ],
+    }
+    data = {"@context": "https://schema.org", "@graph": [page, crumbs]}
+    return ('<script type="application/ld+json">'
+            + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+            + '</script>\n')
+
+
+def page_design_system_audit():
+    """/design-system-audit/: linked from "Work with me" and the syniotec-ds case, not in the nav."""
+    def items(rows):
+        return '<ul>' + "".join(f"<li>{r}</li>" for r in rows) + '</ul>'
+
+    def block(hid, title, body, first=False):
+        gap = "" if first else ' style="margin-top:clamp(56px,9vh,110px)"'
+        return f'''
+    <div class="grid"{gap}>
+      <div class="c5"><h2 class="h3" id="{hid}">{title}</h2></div>
+      <div class="c7">{body}</div>
+    </div>'''
+
+    case = next(p for p in PROJECTS if p[0] == "syniotec-ds")
+    post = next((q for q in blog_published_posts() if q["slug"] == "b2b-saas-design-system"), None)
+    links = f'<a class="s-writing-all mono" href="/work/syniotec-ds/" style="margin-top:0">{case[1]}</a>'
+    if post:
+        links += (f'<a class="s-writing-all mono" href="/blog/b2b-saas-design-system/" style="margin-top:0">'
+                  f'{html.escape(post["title"])}</a>')
+    origin = ('<div class="bprose"><p>I built and run the syniotec design system: a 42-page Figma library '
+              'that keeps six modules of a construction SaaS reading as one product.</p></div>'
+              f'<div style="display:flex;gap:6px 22px;flex-wrap:wrap">{links}</div>')
+
+    return head(AUDIT_TITLE, AUDIT_DESC, AUDIT_URL, "audit", audit_ld()) + nav("") + phead(
+        "Design system audit", "Design system audit", "",
+        "A review of your design system and the product built on it, for B2B SaaS teams "
+        "whose modules have started to drift."
+    ) + f'''
+<main>
+
+<section class="pane" style="padding-top:clamp(40px,6vh,80px)">
+  <div class="wrap">{block("audit-look", "What I look at", '<div class="bprose">' + items(AUDIT_LOOK) + '</div>', first=True)}{block("audit-get", "What you get", '<div class="bprose">' + items(AUDIT_GET) + '</div>')}{block("audit-origin", "Where the approach comes from", origin)}
+    <div class="grid" style="margin-top:clamp(40px,6vh,72px)">
+      <div class="c7" data-rise=".1"><a class="btn btn--fill mono" href="{mailto("Project enquiry: design system audit")}" data-mag=".25">Ask about an audit</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+''' + footer()
+
+
 # ---------------------------------------------------------------- write
 PAGES = {
     "index.html":            page_home,
@@ -2144,6 +2301,7 @@ PAGES = {
     "blog/index.html":       page_blog,
     "experience/index.html": page_experience,
     "contact/index.html":    page_contact,
+    "design-system-audit/index.html": page_design_system_audit,
     "404.html":              page_404,
 }
 
@@ -2278,7 +2436,7 @@ def write_llms():
         lines += ["", "## Blog", "", f"- [Blog]({SITE}/blog/)"]
         lines += [f"- [{clean(q['title'])}]({SITE}/blog/{q['slug']}/): {clean(q['description'])}" for q in posts]
     lines += ["", "## Pages", "", f"- [Work]({SITE}/work/)", f"- [Experience & CV]({SITE}/experience/)",
-              f"- [Contact]({SITE}/contact/)", ""]
+              f"- [Contact]({SITE}/contact/)", f"- [Design system audit]({SITE}{AUDIT_URL}): {AUDIT_DESC}", ""]
     with open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
     print(f"  llms.txt                   {len(lines):>7} lines")
