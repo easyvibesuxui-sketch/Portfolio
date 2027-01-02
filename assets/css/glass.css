@@ -300,7 +300,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
    back to roughly the width of one letter gap. */
 .nav-links a { word-spacing: -.24em; }
 /* clone-swap hover (trionn nav pattern) */
-.swap { position: relative; display: block; overflow: hidden; height: 1.05em; }
+/* the box is exactly one line tall: any shorter and it cuts the letters */
+.swap { position: relative; display: block; overflow: hidden; height: 1.5em; line-height: 1.5; }
 .swap span { display: block; transition: transform .5s var(--ease); }
 .swap span + span { position: absolute; top: 100%; left: 0; color: var(--amber); }
 .swap:hover span, a:hover > .swap span { transform: translateY(-100%); }
@@ -428,7 +429,11 @@ section { position: relative; }
 .reveal-line { display: block; overflow: hidden; }
 .reveal-line > * { display: block; will-change: transform; }
 .ch { display: inline-block; will-change: transform, opacity; }
-.ww { display: inline-block; overflow: hidden; vertical-align: top; }
+/* the box is a tight line-height, so give the ink room on every side: dots of
+   the i (top), last letter pushed out by negative tracking (right), descenders
+   (bottom), hook of a leading j (left). The margins cancel it: no line moves */
+.ww { display: inline-block; overflow: hidden; vertical-align: top;
+      padding: .06em .08em .22em .06em; margin: -.06em -.08em -.22em -.06em; }
 
 /* ============================================================
    AMBIENT AURORA — the thing glass refracts
@@ -797,6 +802,8 @@ a.glass:hover::before, .glass.hoverable:hover::before,
 .mlinks { align-self: center; display: grid; gap: clamp(6px,1.4vh,16px); }
 .mlinks a { font-weight: 700; font-size: clamp(2.2rem,8vw,6rem); letter-spacing: -.045em; line-height: 1; }
 .mlinks .reveal-line > * { display: inline-block; }
+/* the same descender room as .ww, for the g in "Blog" */
+.mlinks .reveal-line { --room: calc(.18 * clamp(2.2rem,8vw,6rem)); padding-bottom: var(--room); margin-bottom: calc(-1 * var(--room)); }
 .mfoot { display: flex; justify-content: space-between; gap: var(--s5); flex-wrap: wrap; color: var(--paper-faint); }
 .burger { min-width: 44px; min-height: 40px; display: grid; place-items: center; gap: 5px; }
 .burger i { display: block; width: 20px; height: 1.5px; background: currentColor; transition: transform .45s var(--ease); }
@@ -904,18 +911,16 @@ a.glass:hover::before, .glass.hoverable:hover::before,
 .field label { color: var(--paper-faint); }
 .field input, .field textarea, .field select {
   width: 100%; min-height: 52px; padding: 14px 16px;
-  border-radius: var(--rad-sm); border: 1px solid var(--g-br);
-  background: var(--g-1); color: var(--paper);
+  border-radius: var(--rad-sm); border: 1px solid var(--paper-dim);
+  background: #fff; color: var(--dark);
   font: inherit; font-size: 1rem;
   transition: border-color .3s var(--ease), background .3s var(--ease);
 }
 .field textarea { min-height: 150px; resize: vertical; line-height: 1.5; }
-.field input::placeholder, .field textarea::placeholder { color: rgba(242,240,238,.3); }
-.field input:focus, .field textarea:focus, .field select:focus {
-  outline: none; border-color: var(--g-br-lit); background: var(--g-2);
-}
-.field :focus-visible { outline: 2px solid var(--ember-lit); outline-offset: 2px; }
-.field .err { color: #7ca5f5; min-height: 1.2em; }
+.field input::placeholder, .field textarea::placeholder { color: var(--paper-dim); opacity: 1; }
+.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--ember); }
+.field :focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+.field .err { color: var(--ember-ink); min-height: 1.2em; }
 .form-note { color: var(--paper-faint); }
 
 /* 404 ------------------------------------------------------------------ */
@@ -1206,13 +1211,10 @@ a.glass:hover::before, .glass.hoverable:hover::before,
 
 /* --- tier 1: small controls ----------------------------------------- */
 .chips span, .certbar button, .disc span, .tag,
-.field input, .field textarea, .field select, .chip, .xtoggle {
+.chip, .xtoggle {
   backdrop-filter: blur(var(--blur-1)) saturate(140%);
   -webkit-backdrop-filter: blur(var(--blur-1)) saturate(140%);
   box-shadow: inset 0 1px 0 rgba(248,250,255,.12);
-}
-.field input:focus, .field textarea:focus, .field select:focus {
-  box-shadow: inset 0 1px 0 rgba(248,250,255,.2), 0 0 0 3px rgba(36,103,239,.14);
 }
 
 /* --- meta grid: was opaque ink, now frosted cells -------------------- */
@@ -4225,9 +4227,6 @@ h1,h2,h3,h4,.h1,.h2,.h3,.gh1,.gh2,.gfill-h,.gpin-h,.gclients-h,.gcta-mark {
    below starts with ~68px, so the pane's own 110px top + bottom left a
    ~180px gap on each side. Let the neighbours set the rhythm (~70px). */
 @media (max-width: 760px) { .related-work { padding-top: 0; padding-bottom: 0; } }
-/* the frosted fields sit on a mid-grey (~#898C91 over the #EBEBEB ground):
-   #3F3F3F text there is 3.1:1, the dark-band ink #212121 is 4.8:1 */
-.field input, .field textarea, .field select { color: #212121; }
 .role-cases { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: calc(var(--s2) * -1); }
 .role-cases a { padding: 6px 12px; border: 1px solid var(--hair); border-radius: 999px; color: var(--paper-mute); text-decoration: none; }
 .role-cases a:hover, .role-cases a:focus-visible { border-color: var(--ember); color: var(--paper); }

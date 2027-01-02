@@ -16,7 +16,7 @@ from lab import LAB
 from blog import published_posts as blog_published_posts, show_drafts as blog_show_drafts
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-V = "248"                       # cache-buster for css/js
+V = "249"                       # cache-buster for css/js
 
 SITE = "https://www.khomeriki.design"   # apex 307s to www, so www is canonical
 # Self-hosted Umami visitor counter (cookieless). data-domains: only the live www host
